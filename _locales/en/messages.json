@@ -1,0 +1,22 @@
+{
+    "name": {
+        "message": "Dyslexic Pages",
+        "description": "This extension's name"
+    },
+    "desc": {
+        "message": "An accessibility suite for users with visual issues related to dyslexia.",
+        "description": "This extension's description"
+    },
+    "context-menu-side-open": {
+        "message": "Open Sidebar",
+        "description": ""
+    },
+    "context-menu-side-close": {
+        "message": "Close Sidebar",
+        "description": ""
+    },
+    "context-menu-settings": {
+        "message": "Open Settings",
+        "description": ""
+    }
+}

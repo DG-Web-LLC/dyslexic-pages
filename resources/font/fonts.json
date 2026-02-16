@@ -1,0 +1,26 @@
+[
+    {
+        "def": "dine/font-def.json",
+        "license": "dine/EULA.txt"
+    },
+    {
+        "def": "open-dyslexic/font-def.json",
+        "license": "open-dyslexic/OLF.txt"
+    },
+    {
+        "def": "sylexida-sans-medium/font-def.json",
+        "license": "sylexida-sans-medium/EULA.txt"
+    },
+    {
+        "def": "sylexida-sans-thin/font-def.json",
+        "license": "sylexida-sans-thin/EULA.txt"
+    },
+    {
+        "def": "sylexida-serif-medium/font-def.json",
+        "license": "sylexida-serif-medium/EULA.txt"
+    },
+    {
+        "def": "sylexida-serif-thin/font-def.json",
+        "license": "sylexida-serif-thin/EULA.txt"
+    }
+]

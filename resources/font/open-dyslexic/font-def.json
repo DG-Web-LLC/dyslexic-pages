@@ -1,0 +1,118 @@
+{
+    "name": "Open Dyslexic",
+    "author": {
+        "name": "Abbie Gonzalez",
+        "link": "https://opendyslexic.org/"
+    },
+    "source": "https://antijingoist.itch.io/opendyslexic",
+    "font-faces": [
+        {
+            "name": "Open Dyslexic Regular",
+            "author": {
+                "name": "Abbie Gonzalez",
+                "link": "https://opendyslexic.org/"
+            },
+            "font-family": "Open Dyslexic",
+            "src": [
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Regular.eot"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Regular.otf",
+                    "format": "opentype"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Regular.woff",
+                    "format": "woff"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Regular.woff2",
+                    "format": "woff2"
+                }
+            ],
+            "style": "normal",
+            "weight": "normal"
+        },
+        {
+            "name": "Open Dyslexic Bold",
+            "author": {
+                "name": "Abbie Gonzalez",
+                "link": "https://opendyslexic.org/"
+            },
+            "font-family": "Open Dyslexic",
+            "src": [
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold.eot"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold.otf",
+                    "format": "opentype"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold.woff",
+                    "format": "woff"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold.woff2",
+                    "format": "woff2"
+                }
+            ],
+            "style": "normal",
+            "weight": "bold"
+        },
+        {
+            "name": "Open Dyslexic Regular Italic",
+            "author": {
+                "name": "Abbie Gonzalez",
+                "link": "https://opendyslexic.org/"
+            },
+            "font-family": "Open Dyslexic",
+            "src": [
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Italic.eot"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Italic.otf",
+                    "format": "opentype"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Italic.woff",
+                    "format": "woff"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Italic.woff2",
+                    "format": "woff2"
+                }
+            ],
+            "style": "italic",
+            "weight": "normal"
+        },
+        {
+            "name": "Open Dyslexic Bold Italic",
+            "author": {
+                "name": "Abbie Gonzalez",
+                "link": "https://opendyslexic.org/"
+            },
+            "font-family": "Open Dyslexic",
+            "src": [
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold-Italic.eot"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold-Italic.otf",
+                    "format": "opentype"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold-Italic.woff",
+                    "format": "woff"
+                },
+                {
+                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold-Italic.woff2",
+                    "format": "woff2"
+                }
+            ],
+            "style": "italic",
+            "weight": "bold"
+        }
+    ]
+}

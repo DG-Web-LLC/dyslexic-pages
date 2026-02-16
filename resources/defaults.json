@@ -1,0 +1,13 @@
+{
+    "fonts": [
+        {
+            "urls": [
+                "*"
+            ],
+            "font-family": "Open Dyslexic",
+            "elements": [
+                "*"
+            ]
+        }
+    ]
+}

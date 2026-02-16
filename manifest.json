@@ -1,0 +1,57 @@
+{
+    "manifest_version" : 3,
+    "name": "__MSG_name__",
+    "version": "1.0.0",
+    "default_locale": "en",
+    "homepage_url" : "https://www.dgwebllc.com/",
+    "description": "__MSG_desc__",
+    "icons": {
+        "16": "resources/img/icon-16.png",
+        "32": "resources/img/icon-32.png",
+        "48": "resources/img/icon-48.png",
+        "128": "resources/img/icon-128.png"
+    },
+    "permissions": [
+        "activeTab",
+        "contextMenus",
+        "storage"
+    ],
+    "action": {
+        "default_icon": {
+            "16": "resources/img/icon-16.png",
+            "32": "resources/img/icon-32.png"
+        },
+        "default_title": "__MSG_name__",
+        "default_popup": "src/popup/index.html"
+    },
+    "background": {
+        "scripts": [
+            "src/main.js",
+            "src/background/context-menu.js"
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/main.js"
+            ]
+        }
+    ],
+    "options_ui": {
+        "page": "src/options/index.html",
+        "open_in_tab": true,
+        "browser_style": false
+    },
+    "sidebar_action": {
+        "default_icon": {
+            "16": "resources/img/icon-16.png",
+            "32": "resources/img/icon-32.png"
+        },
+        "default_title": "__MSG_name__",
+        "default_panel": "src/sidebar/index.html",
+        "open_at_install": false
+    }
+}
