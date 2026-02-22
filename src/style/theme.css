@@ -1,4 +1,4 @@
-[data-theme="dark"] {
+body, [data-theme="dark"] {
     --background-color: rgb(17, 27, 31);
     --font-color: rgb(238, 250, 255);
     --background-color2: rgb(23, 57, 71);
@@ -21,4 +21,10 @@
     --slider-color: rgb(246 252 255);
     --slider-color2: rgb(50, 55, 56);
     --scrollbar-color: rgb(0 59 82) rgb(246 252 255);
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--font-color);
+    scrollbar-color: var(--scrollbar-color);
 }
