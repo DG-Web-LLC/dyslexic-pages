@@ -4,7 +4,7 @@
     grid-template-columns: auto 1fr;
     grid-template-rows: auto 1fr;
     background-color: inherit;
-    --grid-column-count: 1;
+    --columns: 1;
 }
 #fonts-page > .header {
     grid-column: 1 / span 2;
@@ -55,6 +55,19 @@
 .tile-option:has(input[type="radio"]:checked) {
     background-color: var(--slider-background-color);
 }
+#columns-select {
+    display: inline-block;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+#columns {
+    padding: 5px;
+    border: 2px solid var(--font-color);
+    border-radius: 10px;
+    font: inherit;
+    color: var(--font-color);
+    background-color: var(--background-color2);
+}
 #fonts-page > .controls {
     grid-column: 1;
     grid-row: 2;
@@ -71,12 +84,17 @@
 }
 #fonts-page .font-tiles {
     display: grid;
-    grid-template-columns: repeat(var(--grid-column-count, 1), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+/* As many columns as fit, with each one wide enough for the sample text at its current size */
+#fonts-page[data-columns="auto"] .font-tiles {
+    --tile-width: calc(var(--preview-size, 32px) * 12.5 + 48px);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(18em, var(--tile-width))), 1fr));
 }
 #fonts-page .font-tiles .title {
     text-align: center;
     font-size: 2.3em;
-    grid-column: 1 / span var(--grid-column-count, 1);
+    grid-column: 1 / -1;
 }
 .font-tile {
     padding: 24px 24px 32px 24px;
@@ -91,6 +109,12 @@
 .font-tile .display, #font-name-preview {
     font-size: var(--preview-size, 32px);
     overflow: hidden;
+}
+.font-tile .display {
+    overflow-wrap: anywhere;
+}
+.font-tile .source, .font-tile .remove {
+    margin-left: 15px;
 }
 #load-sys-fonts {
     height: 100px;
@@ -112,7 +136,7 @@
     display: none;
 }
 #load-sys-fonts-container {
-    grid-column: 1 / span var(--grid-column-count, 1);
+    grid-column: 1 / -1;
 }
 .controls .font-preview {
     display: block;

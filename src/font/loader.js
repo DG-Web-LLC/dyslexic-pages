@@ -13,10 +13,13 @@ dp.font = {
         local: fetchLocalFont,
         available: fetchAvailableFonts,
         choices: fetchFontChoices,
-        user: fetchUserFont,
+        user: fetchUserFonts,
+        pagesUsing: fetchPagesUsing,
         system: fetchSystemFont,
     },
     add: addFont,
+    addUser: addUserFont,
+    removeUser: removeUserFont,
     attach: attachFont,
     detach: detachFont,
     getCurrent: getCurrentFont,
@@ -60,12 +63,12 @@ async function fetchAvailableFonts() {
 }
 
 /**
- * Lists the fonts to offer for a page: the bundled ones, plus any other font already in use as
- * the default or on a saved page. Needs src/pages.js.
+ * Lists the fonts to offer for a page: the bundled ones, the ones the user added, and any other
+ * font already in use as the default or on a saved page. Needs src/pages.js.
  */
 async function fetchFontChoices() {
     let fonts = await fetchAvailableFonts();
-    let used = [await getCurrentFont(), ...(await dp.pages.list()).map((entry) => entry.font)];
+    let used = [...await fetchUserFonts(), await getCurrentFont(), ...(await dp.pages.list()).map((entry) => entry.font)];
 
     for ( let font of used ) {
         if ( font && !fonts.some((other) => other.name === font.name) ) {
@@ -76,10 +79,44 @@ async function fetchFontChoices() {
     return fonts;
 }
 
-async function fetchUserFont(fontName = null, refresh = false) {
-    if ( typeof dp.font._cache.user === 'undefined' ) { dp.font._cache.user = {}; }
+/**
+ * Lists the fonts the user added by name.
+ */
+function fetchUserFonts() {
+    return dp.settings.get('user-fonts');
+}
 
+/**
+ * Adds a font installed on this computer to the user's list.
+ */
+async function addUserFont(font) {
+    let fonts = await fetchUserFonts();
 
+    if ( !fonts.some((other) => other.name === font.name) ) {
+        await dp.settings.set('user-fonts', [...fonts, { name: font.name, author: font.author }]);
+    }
+}
+
+/**
+ * Finds the saved pages that have this font as their own. Needs src/pages.js.
+ */
+async function fetchPagesUsing(font) {
+    return (await dp.pages.list()).filter((entry) => entry.font?.name === font.name);
+}
+
+/**
+ * Removes a font from the user's list. Anything that used it goes back to the default font.
+ */
+async function removeUserFont(font) {
+    let fonts = await fetchUserFonts();
+
+    for ( let entry of await fetchPagesUsing(font) ) {
+        await dp.pages.add(entry.address);
+    }
+    if ( (await getCurrentFont()).name === font.name ) {
+        await dp.settings.reset('current-font');
+    }
+    await dp.settings.set('user-fonts', fonts.filter((other) => other.name !== font.name));
 }
 
 async function fetchSystemFont(fontName = null, refresh = false) {

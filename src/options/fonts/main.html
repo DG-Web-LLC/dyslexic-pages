@@ -31,8 +31,18 @@
                     <rect class="icon-foreground" width="450" height="125" rx="25" x="200" y="200"/>
                     <rect class="icon-foreground" width="450" height="125" rx="25" x="200" y="350"/>
                 </svg>
-                <input id="tile-option-row" type="radio" data-i18n-aria-label="fonts_rows_label" name="tile-option" checked>
+                <input id="tile-option-row" type="radio" data-i18n-aria-label="fonts_rows_label" name="tile-option">
                 <span></span>
+            </label>
+            <label id="columns-select" hidden>
+                <span data-i18n="fonts_columns"></span>
+                <select id="columns">
+                    <option value="auto" data-i18n="fonts_columns_auto"></option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                </select>
             </label>
         </div>
     </div>

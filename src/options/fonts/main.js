@@ -11,30 +11,84 @@ const loadButton = fontsPage.querySelector('#load-sys-fonts');
 const loadAnimation = fontsPage.querySelector('#loading-sys-fonts-icon');
 const preview = fontsPage.querySelector('#font-preview');
 
-// Names already shown. Two tiles for one font would share a selection.
-const listed = new Set();
+// The tile of every font shown, by name in lower case. Two tiles for one font would share a selection.
+const tiles = new Map();
 
 async function addFonts(fonts, container) {
     let current = await dp.font.getCurrent();
 
     for ( let font of fonts ) {
-        if ( listed.has(font.name.toLowerCase()) ) {
+        let key = font.name.toLowerCase();
+        let options = { selected: font.name === current.name };
+
+        if ( container === otherFonts ) {
+            options.onRemove = removeFont;
+        }
+        if ( tiles.has(key) ) {
             continue;
         }
-        listed.add(font.name.toLowerCase());
-        container.append(await dp.fontCard.create('font-tile', font, font.name === current.name));
+        tiles.set(key, await dp.fontCard.create('font-tile', font, options));
+        container.append(tiles.get(key));
     }
     dp.fontCard.setText(preview.value);
 }
 
+/**
+ * Removes a font the user added, after asking if any saved page uses it.
+ */
+async function removeFont(font, tile) {
+    if ( (await dp.font.fetch.pagesUsing(font)).length > 0 && !confirm(dp.text('fonts_remove_confirm', font.name)) ) {
+        return;
+    }
+
+    await dp.font.removeUser(font);
+    tile.remove();
+    tiles.delete(font.name.toLowerCase());
+
+    // Shows which font took over, if this was the default one
+    let current = await dp.font.getCurrent();
+    let currentTile = tiles.get(current.name.toLowerCase());
+
+    if ( currentTile ) {
+        currentTile.querySelector('.toggle input').checked = true;
+    }
+    dp.fontCard.showCurrent(current);
+    updateSearch();
+    searchStatus.textContent = dp.text('fonts_removed', font.name);
+    searchName.focus(); // The button is gone, so keyboard users continue from here
+}
+
 preview.addEventListener('input', () => dp.fontCard.setText(preview.value));
 
-fontsPage.querySelector('#tile-option-grid').addEventListener('change', () => {
-    fontsPage.style.setProperty('--grid-column-count', 3);
-});
-fontsPage.querySelector('#tile-option-row').addEventListener('change', () => {
-    fontsPage.style.setProperty('--grid-column-count', 1);
-});
+const gridOption = fontsPage.querySelector('#tile-option-grid');
+const rowOption = fontsPage.querySelector('#tile-option-row');
+const columns = fontsPage.querySelector('#columns');
+
+/**
+ * @param {string|number} count 1 for rows, 2 to 5 for a grid, or "auto" for as many as fit
+ */
+function setColumns(count) {
+    let isGrid = String(count) !== '1';
+
+    gridOption.checked = isGrid;
+    rowOption.checked = !isGrid;
+    columns.parentElement.hidden = !isGrid;
+    if ( isGrid ) {
+        columns.value = count;
+    }
+    fontsPage.dataset.columns = count;
+    fontsPage.style.setProperty('--columns', count);
+}
+
+function changeColumns(count) {
+    setColumns(count);
+    dp.settings.set('font-columns', count);
+}
+
+gridOption.addEventListener('change', () => changeColumns(columns.value));
+rowOption.addEventListener('change', () => changeColumns(1));
+columns.addEventListener('change', () => changeColumns(columns.value));
+setColumns(await dp.settings.get('font-columns'));
 
 loadButton.addEventListener('click', () => {
     loadButton.style.display = 'none';
@@ -64,7 +118,9 @@ const getSearchName = () => searchName.value.replace(/["\\]/g, '').trim();
 
 function updateSearch() {
     let name = getSearchName();
-    let isListed = listed.has(name.toLowerCase());
+    let tile = tiles.get(name.toLowerCase());
+    // A system font can still be added, as those are only shown after loading them
+    let isListed = tile !== undefined && tile.parentElement !== sysFonts;
     let isFound = name !== '' && dp.browser.hasFont(name);
 
     addButton.disabled = !isFound || isListed;
@@ -86,9 +142,22 @@ search.addEventListener('submit', async (event) => {
     updateSearch();
 
     if ( !addButton.disabled ) {
-        await addFonts([{ name: getSearchName(), author: { name: '', link: '' } }], otherFonts);
+        let font = { name: getSearchName(), author: { name: '', link: '' } };
+        let key = font.name.toLowerCase();
+
+        try {
+            await dp.font.addUser(font);
+        } catch {
+            searchStatus.textContent = dp.text('fonts_save_error');
+            return;
+        }
+
+        tiles.get(key)?.remove();
+        tiles.delete(key);
+        await addFonts([font], otherFonts);
         searchName.value = '';
         updateSearch();
+        searchStatus.textContent = dp.text('fonts_added', font.name);
     }
 });
 
@@ -96,7 +165,7 @@ const current = await dp.font.getCurrent();
 
 dp.fontCard.showCurrent(current);
 await addFonts(await dp.font.fetch.available(), appFonts);
-// Keeps a selected system or typed font visible after the page is reopened
-await addFonts([current], otherFonts);
+// The current font may be a system font that is not on the user's list
+await addFonts([...await dp.font.fetch.user(), current], otherFonts);
 
 })();

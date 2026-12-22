@@ -506,5 +506,75 @@
     "general_reset_confirm": {
         "message": "Reset your font and theme, and clear your saved pages?",
         "description": "Asks before clearing every setting"
+    },
+    "font_source": {
+        "message": "Font website",
+        "description": "Link to the website a font comes from"
+    },
+    "font_source_label": {
+        "message": "Website for $FONT$",
+        "description": "Describes the Font website link to screen readers",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Verdana"
+            }
+        }
+    },
+    "font_remove": {
+        "message": "Remove",
+        "description": "Button that removes a font the user added"
+    },
+    "font_remove_label": {
+        "message": "Remove $FONT$",
+        "description": "Describes the Remove button to screen readers",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Verdana"
+            }
+        }
+    },
+    "fonts_columns": {
+        "message": "Columns",
+        "description": "Label of the choice of how many columns of fonts to show"
+    },
+    "fonts_columns_auto": {
+        "message": "Automatic",
+        "description": "Choice that shows as many columns as fit"
+    },
+    "fonts_added": {
+        "message": "Added $FONT$",
+        "description": "Shown after a font was added",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Verdana"
+            }
+        }
+    },
+    "fonts_removed": {
+        "message": "Removed $FONT$",
+        "description": "Shown after a font was removed",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Verdana"
+            }
+        }
+    },
+    "fonts_remove_confirm": {
+        "message": "$FONT$ is used on your saved pages. They will use the default font instead. Remove it?",
+        "description": "Asks before removing a font that saved pages use",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Verdana"
+            }
+        }
+    },
+    "fonts_save_error": {
+        "message": "This font could not be saved. Your list may be full.",
+        "description": "Shown when a font cannot be added"
     }
 }

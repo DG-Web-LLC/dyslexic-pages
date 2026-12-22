@@ -28,14 +28,18 @@ function getTemplates() {
 /**
  * @param {string} type "font-card" (popup) or "font-tile" (options page)
  * @param {object} font
- * @param {boolean} selected
- * @param {function} onSelect what choosing the font does. Makes it the default font if left out
+ * @param {object} options
+ * @param {boolean} options.selected
+ * @param {function} options.onSelect what choosing the font does. Makes it the default font if left out
+ * @param {function} options.onRemove adds a Remove button that does this ("font-tile" only)
  */
-async function createCard(type, font, selected, onSelect = dp.font.setCurrent) {
+async function createCard(type, font, { selected = false, onSelect = dp.font.setCurrent, onRemove = null } = {}) {
     let template = (await getTemplates()).getElementById(type);
     let card = document.importNode(template.content, true).firstElementChild;
     let author = card.querySelector('.author');
     let toggle = card.querySelector('.toggle input');
+    let source = card.querySelector('.source');
+    let remove = card.querySelector('.remove');
 
     dp.localize(card);
     dp.font.add(font);
@@ -47,6 +51,17 @@ async function createCard(type, font, selected, onSelect = dp.font.setCurrent) {
     author.textContent = font.author.name;
     if ( font.author.link ) {
         author.href = font.author.link;
+    }
+
+    if ( source && font.source ) {
+        source.href = font.source;
+        source.hidden = false;
+        source.setAttribute('aria-label', dp.text('font_source_label', font.name));
+    }
+    if ( remove && onRemove ) {
+        remove.hidden = false;
+        remove.setAttribute('aria-label', dp.text('font_remove_label', font.name));
+        remove.addEventListener('click', () => onRemove(font, card));
     }
 
     toggle.setAttribute('aria-label', dp.text('font_enable_label', font.name));

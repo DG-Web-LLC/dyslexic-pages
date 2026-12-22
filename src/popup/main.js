@@ -13,7 +13,7 @@ document.querySelector('#help-page').addEventListener('click', async () => {
 preview.addEventListener('input', () => dp.fontCard.setText(preview.value));
 
 for ( let font of await dp.font.fetch.choices() ) {
-    body.append(await dp.fontCard.create('font-card', font, false, dp.popup.selectFont));
+    body.append(await dp.fontCard.create('font-card', font, { onSelect: dp.popup.selectFont }));
 }
 
 dp.popup.showSelected();

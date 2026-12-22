@@ -1,5 +1,7 @@
 {
     "theme": "system",
+    "font-columns": 1,
+    "user-fonts": [],
     "current-font": {
         "name": "Open Dyslexic",
         "author": {
