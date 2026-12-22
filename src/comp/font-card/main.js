@@ -5,31 +5,40 @@ if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
 }
 
 /**
- * Shows a font with what it normally comes with, sample text and a switch to choose it. Needs <dp-toggle>
+ * Shows a font with what it normally comes with, sample text and a switch to choose it. Needs <dp-toggle>,
+ * <dp-menu>
  * and src/font/loader.js.
  *
  *   <dp-font-card></dp-font-card>           the full card
  *   <dp-font-card compact></dp-font-card>   the smaller one in the popup, without links or buttons
- *   <dp-font-card removable></dp-font-card> adds a Remove button
+ *   <dp-font-card removable></dp-font-card> adds a menu to edit or remove it, or to change its pages
+ *   <dp-font-card built-in></dp-font-card>  marks a font that comes with the extension
  *   <dp-font-card previewable></dp-font-card> can be clicked to preview the font, and is then highlighted
  *
  * Set its `font` property before adding it to the page. It also has `checked`, `previewed`
- * and `text` properties. It sends "font-select", "font-preview" and "font-remove" events, with the
- * font as the detail.
+ * and `text` properties. It sends "font-select" and "font-preview" events, and "font-edit",
+ * "font-page-add", "font-page-remove" and "font-remove" from the menu, with the font as the detail.
  */
 (() => {
 
 const TEMPLATE = new DOMParser().parseFromString(`
-    <p><span class="name"></span> <a class="author" target="_blank"></a></p>
+    <p><span class="name"></span> <span class="built-in" data-i18n="font_built_in" hidden></span> <a class="author" target="_blank"></a></p>
     <p class="origins" hidden></p>
     <p class="display"></p>
     <div>
         <span data-i18n="font_enable"></span>&nbsp;&nbsp;
         <dp-toggle name="font-toggle" data-i18n-data-tooltip="font_use"></dp-toggle>
         <a class="source" target="_blank" data-i18n="font_source" hidden></a>
-        <button class="remove text-button" data-i18n="font_remove" hidden></button>
     </div>
 `, 'text/html');
+
+// The event each menu choice sends, with its text
+const MENU = {
+    'font-edit': 'font_edit',
+    'font-page-add': 'font_page_add',
+    'font-page-remove': 'font_page_remove',
+    'font-remove': 'font_remove',
+};
 
 class FontCard extends HTMLElement {
     #toggle = null;
@@ -47,7 +56,6 @@ class FontCard extends HTMLElement {
         let content = document.importNode(TEMPLATE.body, true);
         let author = content.querySelector('.author');
         let source = content.querySelector('.source');
-        let remove = content.querySelector('.remove');
 
         this.#toggle = content.querySelector('dp-toggle');
         dp.localize(content);
@@ -71,10 +79,9 @@ class FontCard extends HTMLElement {
             source.hidden = false;
             source.setAttribute('aria-label', dp.text('font_source_label', this.font.name));
         }
+        content.querySelector('.built-in').hidden = !this.hasAttribute('built-in');
         if ( this.hasAttribute('removable') ) {
-            remove.hidden = false;
-            remove.setAttribute('aria-label', dp.text('font_remove_label', this.font.name));
-            remove.addEventListener('click', () => this.#send('font-remove'));
+            this.#addMenu(content);
         }
 
         this.replaceChildren(...content.childNodes);
@@ -82,6 +89,21 @@ class FontCard extends HTMLElement {
         this.checked = this.#checked;
         this.previewed = this.#previewed;
         this.text = this.#text;
+    }
+
+    #addMenu(content) {
+        let menu = document.createElement('dp-menu');
+
+        menu.setAttribute('label', dp.text('font_menu_label', this.font.name));
+        for ( let [value, key] of Object.entries(MENU) ) {
+            let item = document.createElement('button');
+
+            item.value = value;
+            item.textContent = dp.text(key);
+            menu.append(item);
+        }
+        menu.addEventListener('menu-select', (event) => this.#send(event.detail));
+        content.prepend(menu);
     }
 
     /**
@@ -98,7 +120,7 @@ class FontCard extends HTMLElement {
         content.querySelector('.display').replaceWith(button);
 
         this.addEventListener('click', (event) => {
-            let isOtherControl = event.target.closest('a, dp-toggle, button:not(.display)');
+            let isOtherControl = event.target.closest('a, dp-toggle, dp-menu, button:not(.display)');
             let selection = getSelection();
             let isSelectingText = !selection.isCollapsed && this.contains(selection.anchorNode);
 

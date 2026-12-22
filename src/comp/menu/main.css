@@ -1,0 +1,55 @@
+dp-menu {
+    display: inline-block;
+}
+dp-menu .menu-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+dp-menu .menu-button:hover, dp-menu .menu-button[aria-expanded="true"] {
+    background-color: var(--background-color2);
+}
+dp-menu .menu-button span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--font-color);
+}
+dp-menu [role="menu"] {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: max-content;
+    margin: 0;
+    padding: 8px;
+    border: 2px solid var(--font-color);
+    border-radius: 20px;
+    background-color: var(--background-color);
+}
+/* Not shown until it is next to its button */
+dp-menu [role="menu"]:not(.placed) {
+    opacity: 0;
+}
+dp-menu [role="menuitem"] {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    text-align: start;
+    color: var(--font-color);
+    background: none;
+    cursor: pointer;
+}
+dp-menu [role="menuitem"]:hover, dp-menu [role="menuitem"]:focus {
+    background-color: var(--background-color2);
+}

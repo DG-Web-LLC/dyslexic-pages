@@ -28,6 +28,7 @@ dp.pages = {
     fromText: getEntryFromText,
     findMatches: findMatches,
     isAllSites: isAllSites,
+    getKey: (address) => PREFIX + address,
     isSavedKey: (key) => key.startsWith(PREFIX) && key.length > PREFIX.length,
     setAllSites: setAllSites,
     isChange: (changes, area) => area === 'sync' && Object.keys(changes).some((key) => key === ALL_SITES || key.startsWith(PREFIX)),

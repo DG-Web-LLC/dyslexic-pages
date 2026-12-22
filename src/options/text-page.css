@@ -44,6 +44,29 @@
     background-color: var(--background-color2);
     cursor: pointer;
 }
+.text-button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+/* A text box, with or without a button beside it */
+.field {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+.field input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 15px;
+    border: 2px solid var(--font-color);
+    border-radius: 15px;
+    font: inherit;
+    color: var(--font-color);
+    background-color: var(--background-color);
+}
+.field input:read-only {
+    border-style: dashed;
+}
 /* A link that looks like a button */
 a.text-button {
     display: inline-block;

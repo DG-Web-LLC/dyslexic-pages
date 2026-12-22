@@ -113,13 +113,18 @@ async function saveUserFonts(fonts) {
 /**
  * Adds a font to the user's list. It is either installed on this computer, or its files are
  * saved by src/font/install.js.
+ *
+ * @returns {Promise<boolean>} false if it was already on the list
  */
 async function addUserFont(font) {
     let fonts = await fetchUserFonts();
 
-    if ( !fonts.some((other) => other.name === font.name) ) {
-        await saveUserFonts([...fonts, font]);
+    if ( fonts.some((other) => other.name.toLowerCase() === font.name.toLowerCase()) ) {
+        return false;
     }
+    await saveUserFonts([...fonts, font]);
+
+    return true;
 }
 
 /**

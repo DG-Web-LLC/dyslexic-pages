@@ -29,7 +29,8 @@ is on none of them shows nothing, rather than a guess.
 
 Users can add more on the Install Font page, through `src/font/install.js`:
 
-- **From the computer:** only the name is saved, as the browser already has the font.
+- **From the computer:** only the name is saved, as the browser already has the font. This also happens
+  when the user chooses a system font on the Fonts page, or types one on the Pages page.
 - **From a file or a font website:** the files are kept in local storage, and the font's name in synced
   storage. Google Fonts and Bunny Fonts are supported; to add another with the same kind of address,
   add it to `SERVERS`. A font is downloaded once, so web pages never contact the font website.
@@ -64,7 +65,10 @@ Reusable parts are custom HTML elements. Each has a folder in `src/comp/` with o
 |---|---|
 | `<dp-accordion>` | A section that opens and closes when its heading is clicked |
 | `<dp-toggle>` | An on/off switch. With a `name`, only one per name can be on |
-| `<dp-font-card>` | A font with sample text and a switch to choose it. Add `compact`, `removable` or `previewable` |
+| `<dp-font-editor>` | The window for a font's name, maker and websites. Opens after installing a font, or from its menu |
+| `<dp-modal>` | A window over the page, such as for editing a font |
+| `<dp-menu>` | A button with three dots that opens a list of choices |
+| `<dp-font-card>` | A font with sample text and a switch to choose it. Add `compact`, `removable`, `built-in` or `previewable` |
 | `<dp-reset-button>` | Asks first, runs the reset it is given, then reloads the settings |
 | `<dp-theme-select>` | The choice of theme for the popup and settings pages. Saves itself |
 | `<dp-to-top>` | A button that scrolls back to the top. Waits as a small tab at the right edge |

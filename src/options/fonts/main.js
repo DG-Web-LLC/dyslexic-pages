@@ -14,9 +14,14 @@ const previewTitle = fontsPage.querySelector('#font-preview-title');
 
 // The tile of every font shown, by name in lower case. Two tiles for one font would share a selection.
 const tiles = new Map();
+let systemFonts = []; // Every system font, once they are loaded
 let previewed = null; // The key in `tiles` of the font shown in the preview box, if one is chosen
 
-async function addFonts(fonts, container, isRemovable = false) {
+/**
+ * Fonts that come with the extension are marked and cannot be removed. Only the ones the user
+ * added have a Remove button.
+ */
+async function addFonts(fonts, container, { isRemovable = false, isBuiltIn = false } = {}) {
     let current = await dp.font.getCurrent();
 
     for ( let font of fonts ) {
@@ -29,6 +34,7 @@ async function addFonts(fonts, container, isRemovable = false) {
         let tile = document.createElement('dp-font-card');
 
         tile.toggleAttribute('removable', isRemovable);
+        tile.toggleAttribute('built-in', isBuiltIn);
         tile.toggleAttribute('previewable', true);
         tile.font = font;
         tile.text = preview.value;
@@ -64,6 +70,24 @@ function setPreviewFont(font) {
 }
 
 /**
+ * Puts a removed font back in its place among the system fonts, if it is one of them.
+ */
+async function returnToSystem(font) {
+    let index = systemFonts.findIndex((other) => other.name.toLowerCase() === font.name.toLowerCase());
+
+    if ( index === -1 ) {
+        return;
+    }
+    await addFonts([systemFonts[index]], sysFonts);
+
+    let next = systemFonts.slice(index + 1)
+        .map((other) => tiles.get(other.name.toLowerCase()))
+        .find((tile) => tile?.parentElement === sysFonts);
+
+    sysFonts.insertBefore(tiles.get(font.name.toLowerCase()), next ?? null);
+}
+
+/**
  * Removes a font the user added, after asking if any saved page uses it.
  */
 async function removeFont(font) {
@@ -79,6 +103,8 @@ async function removeFont(font) {
     if ( previewed === font.name.toLowerCase() ) {
         setPreviewFont(null);
     }
+
+    await returnToSystem(font);
 
     // Shows which font took over, if this was the default one
     let current = await dp.font.getCurrent();
@@ -101,6 +127,17 @@ fontsPage.addEventListener('font-select', async (event) => {
     await dp.font.setCurrent(event.detail);
     dp.font.showInPage(event.detail);
     showPreviewName();
+
+    // A system font the user chooses is kept with the installed ones
+    if ( event.target.parentElement === sysFonts ) {
+        try {
+            await dp.font.addUser(event.detail);
+            await showInstalled(event.detail);
+            status.textContent = dp.text('fonts_moved', event.detail.name);
+        } catch {
+            status.textContent = dp.text('install_error_save', event.detail.name);
+        }
+    }
 });
 fontsPage.addEventListener('font-preview', (event) => {
     setPreviewFont(event.target.previewed ? event.detail : null);
@@ -144,7 +181,8 @@ loadButton.addEventListener('click', () => {
     // Lets the animation appear before the work starts
     setTimeout(async () => {
         try {
-            await addFonts(Object.values(await dp.font.fetch.system()), sysFonts);
+            systemFonts = Object.values(await dp.font.fetch.system());
+            await addFonts(systemFonts, sysFonts);
         } catch (err) {
             console.error(err);
             loadButton.style.display = '';
@@ -154,14 +192,50 @@ loadButton.addEventListener('click', () => {
     }, 100);
 });
 
-// Sent by the Install Font page. A system font of the same name moves to the installed ones
-document.addEventListener('font-install', async (event) => {
-    let key = event.detail.name.toLowerCase();
+/**
+ * Shows a font the user added. A system font moves from its own section to the installed ones.
+ */
+async function showInstalled(font) {
+    let key = font.name.toLowerCase();
+    let isFocused = tiles.get(key)?.contains(document.activeElement);
 
     tiles.get(key)?.remove();
     tiles.delete(key);
-    await addFonts([event.detail], installedFonts, true);
-});
+    await addFonts([font], installedFonts, { isRemovable: true });
+
+    if ( isFocused ) {
+        tiles.get(key).querySelector('input').focus({ preventScroll: true });
+    }
+}
+
+/**
+ * Shows a font's new details on the card it already has.
+ */
+async function showChanged(previous, font) {
+    let oldKey = previous.name.toLowerCase();
+    let oldTile = tiles.get(oldKey);
+    let isPreviewed = previewed === oldKey;
+
+    tiles.delete(oldKey);
+    if ( font.name !== previous.name ) {
+        dp.font.unload(previous);
+    }
+    await addFonts([font], installedFonts, { isRemovable: true });
+    oldTile.replaceWith(tiles.get(font.name.toLowerCase()));
+
+    if ( isPreviewed ) {
+        setPreviewFont(font);
+    }
+    dp.font.showInPage(await dp.font.getCurrent());
+    await showPreviewName();
+    tiles.get(font.name.toLowerCase()).querySelector('.menu-button').focus({ preventScroll: true });
+}
+
+// Sent by <dp-font-editor>
+document.addEventListener('font-change', (event) => showChanged(event.detail.previous, event.detail.font));
+
+// Sent by the Install Font and Pages pages
+document.addEventListener('font-install', (event) => showInstalled(event.detail));
 
 fontsPage.querySelector('#reset-fonts').action = async () => {
     await dp.settings.reset(['current-font', 'user-fonts', 'font-columns']);
@@ -172,9 +246,12 @@ const current = await dp.font.getCurrent();
 
 dp.font.showInPage(current);
 await showPreviewName();
-await addFonts(await dp.font.fetch.available(), installedFonts);
-// The current font may be a system font that is not on the user's list
-await addFonts([...await dp.font.fetch.user(), current], installedFonts, true);
+await addFonts(await dp.font.fetch.available(), installedFonts, { isBuiltIn: true });
+// The current font may be a system font chosen before those were kept on the user's list
+if ( await dp.font.canInstall(current.name) ) {
+    await dp.font.addUser(current).catch(console.error);
+}
+await addFonts([...await dp.font.fetch.user(), current], installedFonts, { isRemovable: true });
 await dp.font.prune(); // Browser sync can remove a font on this device without its files
 
 })();

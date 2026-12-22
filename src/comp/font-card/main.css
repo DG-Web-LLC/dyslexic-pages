@@ -37,10 +37,26 @@ dp-font-card button.display {
     text-align: start;
     cursor: pointer;
 }
-dp-font-card .source, dp-font-card .remove {
+dp-font-card .source {
     margin-left: 15px;
 }
 
+dp-font-card dp-menu {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+/* Keeps the text clear of the menu */
+dp-font-card[removable] > p:not(.display) {
+    padding-right: 45px;
+}
+dp-font-card .built-in {
+    margin: 0 5px;
+    padding: 2px 12px;
+    border: 2px solid var(--font-color);
+    border-radius: 15px;
+    font-size: 0.85em;
+}
 dp-font-card .origins {
     font-size: 0.9em;
 }

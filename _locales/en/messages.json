@@ -512,18 +512,8 @@
         }
     },
     "font_remove": {
-        "message": "Remove",
-        "description": "Button that removes a font the user added"
-    },
-    "font_remove_label": {
-        "message": "Remove $FONT$",
-        "description": "Describes the Remove button to screen readers",
-        "placeholders": {
-            "font": {
-                "content": "$1",
-                "example": "Verdana"
-            }
-        }
+        "message": "Remove Font",
+        "description": "Menu choice that removes a font the user added"
     },
     "fonts_columns": {
         "message": "Columns",
@@ -848,5 +838,157 @@
                 "example": "Lexend"
             }
         }
+    },
+    "font_built_in": {
+        "message": "Built-in",
+        "description": "Marks a font that comes with the extension and cannot be removed"
+    },
+    "fonts_moved": {
+        "message": "$FONT$ is now in Installed Fonts",
+        "description": "Shown after choosing a system font, which moves it to the Installed Fonts section",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Verdana"
+            }
+        }
+    },
+    "font_menu_label": {
+        "message": "Options for $FONT$",
+        "description": "Describes the button with three dots on a font to screen readers",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "font_edit": {
+        "message": "Edit Font",
+        "description": "Menu choice"
+    },
+    "font_page_add": {
+        "message": "Add to Page",
+        "description": "Menu choice that uses the font on a page or website"
+    },
+    "font_page_remove": {
+        "message": "Remove from Page",
+        "description": "Menu choice that stops using the font on pages or websites"
+    },
+    "font_edit_title": {
+        "message": "Edit $FONT$",
+        "description": "Title of a window",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "font_edit_fixed": {
+        "message": "This name cannot be changed, because the font is found on your computer by its name.",
+        "description": "Shown below the name of a font"
+    },
+    "font_edit_author": {
+        "message": "Made by",
+        "description": "Label of the box for the designer of a font"
+    },
+    "font_edit_source": {
+        "message": "Font website",
+        "description": "Label of the box for the address of a font's website"
+    },
+    "font_edit_no_name": {
+        "message": "Type a name for this font.",
+        "description": "Shown if the name is empty"
+    },
+    "font_edited": {
+        "message": "Saved $FONT$",
+        "description": "Shown after editing a font",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "font_page_add_title": {
+        "message": "Add $FONT$ to a Page",
+        "description": "Title of a window",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "font_page_remove_title": {
+        "message": "Remove $FONT$ from Pages",
+        "description": "Title of a window",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "font_page_remove_help": {
+        "message": "Choose the pages that should stop using this font. They are also removed from your list on the Pages page.",
+        "description": "Explains a list of pages to choose from"
+    },
+    "font_page_none": {
+        "message": "None of your saved pages have this font as their own.",
+        "description": "Shown instead of a list of pages"
+    },
+    "font_page_removed": {
+        "message": "Removed $FONT$ from $ADDRESSES$",
+        "description": "Shown after removing a font from pages",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            },
+            "addresses": {
+                "content": "$2",
+                "example": "example.com and example.org"
+            }
+        }
+    },
+    "modal_cancel": {
+        "message": "Cancel",
+        "description": "Button that closes a window without saving"
+    },
+    "modal_close": {
+        "message": "Close",
+        "description": "Button that closes a window"
+    },
+    "modal_save": {
+        "message": "Save",
+        "description": "Button"
+    },
+    "font_edit_name": {
+        "message": "Name",
+        "description": "Label of the box for the name of a font"
+    },
+    "font_edit_link": {
+        "message": "Website of its maker",
+        "description": "Label of the box for the address of the designer's website"
+    },
+    "font_edit_bad_address": {
+        "message": "Type a web address, such as example.com, or leave the box empty.",
+        "description": "Shown if one of the websites is not a valid address"
+    },
+    "font_new_title": {
+        "message": "$FONT$ Was Added",
+        "description": "Title of the window for the details of a font that was just added",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "modal_skip": {
+        "message": "Skip",
+        "description": "Button that closes a window without changing the details of a new font"
     }
 }

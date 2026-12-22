@@ -17,7 +17,8 @@ const ERRORS = {
 };
 
 /**
- * Runs an install and says how it went.
+ * Runs an install and says how it went. If it worked, the font's details can then be changed in the
+ * same window that Edit Font opens on the Fonts page.
  *
  * @returns {Promise<boolean>} whether it worked
  */
@@ -27,6 +28,7 @@ async function install(name, status, action) {
 
         document.dispatchEvent(new CustomEvent('font-install', { detail: font }));
         status.textContent = dp.text('install_added', font.name);
+        editDetails(font, status);
 
         return true;
     } catch (err) {
@@ -34,6 +36,16 @@ async function install(name, status, action) {
 
         return false;
     }
+}
+
+async function editDetails(font, status) {
+    let changed = await document.querySelector('dp-font-editor').open(font, { isNew: true });
+
+    if ( changed ) {
+        status.textContent = dp.text('install_added', changed.name);
+    }
+    // Keyboard users continue from the section they used
+    status.closest('.accordion-content').querySelector('input:not([hidden]), button').focus();
 }
 
 /* From this computer */

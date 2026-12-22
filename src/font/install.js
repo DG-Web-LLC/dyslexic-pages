@@ -1,11 +1,11 @@
 "use strict";
 
-if ( typeof dp === 'undefined' || typeof dp.font === 'undefined' ) {
-    throw new Error('Failed to load dependency: src/font/loader.js');
+if ( typeof dp === 'undefined' || typeof dp.font === 'undefined' || typeof dp.pages === 'undefined' ) {
+    throw new Error('Failed to load dependency: src/font/loader.js and src/pages.js');
 }
 
 /**
- * Installs fonts from a file or a font server. Only the settings pages need this.
+ * Installs fonts from a file or a font server, and edits them. Only the settings pages need this.
  *
  * The font's name goes on the user's list in synced storage. Its files are too big for that, so
  * they stay in local storage: each in its own "font-file:<id>" entry, with "installed-fonts"
@@ -44,6 +44,7 @@ dp.font.canInstall = canInstall;
 dp.font.installFile = installFile;
 dp.font.installFromServer = installFromServer;
 dp.font.fetch.serverNames = fetchServerNames;
+dp.font.editUser = editUserFont;
 dp.font.prune = pruneFonts;
 
 /**
@@ -238,6 +239,58 @@ async function installFromServer(id, typedName) {
         { name, author: { name: '', link: '' }, source: server.getPage(name) },
         faces.map(({ descriptors, url }) => ({ descriptors, buffer: buffers.get(url) }))
     );
+}
+
+/**
+ * Changes a font on the user's list. Only a font with files can get another name. The default font
+ * and the saved pages that use it follow.
+ *
+ * @param {object} font as it was
+ * @param {{name: string, author: object, source: string}} details
+ * @returns {Promise<object>} the changed font
+ * @throws {InstallError}
+ */
+async function editUserFont(font, { name, author, source }) {
+    let fonts = await dp.settings.get('user-fonts');
+    let others = [...await dp.font.fetch.available(), ...fonts.filter((other) => other.name !== font.name)];
+    let current = await dp.font.getCurrent();
+    let installed = await dp.font.fetch.installed();
+    let changed = source ? { name, author, source } : { name, author };
+    let previous = { 'user-fonts': fonts };
+    // One update for everything, so nothing is left with the old name
+    let settings = { 'user-fonts': fonts.map((other) => (other.name === font.name ? changed : other)) };
+
+    if ( others.some((other) => isSame(other.name, name)) ) {
+        throw new InstallError('listed');
+    }
+    if ( current.name === font.name ) {
+        previous['current-font'] = current;
+        settings['current-font'] = { name, author };
+    }
+    for ( let entry of await dp.font.fetch.pagesUsing(font) ) {
+        previous[dp.pages.getKey(entry.address)] = entry.font;
+        settings[dp.pages.getKey(entry.address)] = { name, author };
+    }
+
+    try {
+        await dp.api.storage.sync.set(settings);
+    } catch {
+        throw new InstallError('not-saved');
+    }
+
+    let { [font.name]: faces = [], ...rest } = installed;
+
+    faces = faces.map((face) => ({ ...face, 'font-family': name }));
+    if ( name !== font.name ) {
+        try {
+            await dp.api.storage.local.set({ 'installed-fonts': { ...rest, [name]: faces } });
+        } catch {
+            await dp.api.storage.sync.set(previous);
+            throw new InstallError('not-saved');
+        }
+    }
+
+    return { ...changed, 'font-faces': faces };
 }
 
 /**

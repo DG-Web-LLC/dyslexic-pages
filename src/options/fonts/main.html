@@ -153,4 +153,28 @@
             </div>
         </dp-accordion>
     </div>
+    <dp-modal id="add-font-page">
+        <form>
+            <label for="font-page-address" data-i18n="pages_add_label"></label>
+            <div class="field"><input id="font-page-address" type="text" list="font-page-addresses" autocomplete="off" spellcheck="false" required></div>
+            <datalist id="font-page-addresses"></datalist>
+            <p role="status"></p>
+            <div class="modal-buttons">
+                <button type="button" class="text-button" data-close data-i18n="modal_cancel"></button>
+                <button class="text-button" data-i18n="pages_add"></button>
+            </div>
+        </form>
+    </dp-modal>
+    <dp-modal id="remove-font-page">
+        <form>
+            <p class="none" data-i18n="font_page_none"></p>
+            <p class="help" data-i18n="font_page_remove_help"></p>
+            <div class="choices"></div>
+            <p role="status"></p>
+            <div class="modal-buttons">
+                <button type="button" class="text-button" data-close data-i18n="modal_close"></button>
+                <button class="text-button" data-i18n="pages_remove"></button>
+            </div>
+        </form>
+    </dp-modal>
 </div>

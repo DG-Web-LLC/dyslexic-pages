@@ -1,23 +1,10 @@
-#install-font .field {
-    display: flex;
-    gap: 10px;
-    margin-top: 8px;
-}
-#install-font .field input, #font-server {
+#font-server {
     padding: 8px 15px;
     border: 2px solid var(--font-color);
     border-radius: 15px;
     font: inherit;
     color: var(--font-color);
     background-color: var(--background-color);
-}
-#install-font .field input {
-    flex: 1;
-    min-width: 0;
-}
-#install-font .text-button:disabled {
-    cursor: default;
-    opacity: 0.6;
 }
 #install-font .sample {
     margin: 0.5em 0;

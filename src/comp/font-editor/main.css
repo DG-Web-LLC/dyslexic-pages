@@ -1,0 +1,13 @@
+dp-font-editor .sample {
+    margin: 0 0 15px;
+    font-size: 32px;
+    line-height: 1.4;
+    overflow: hidden;
+}
+dp-font-editor .field {
+    margin-bottom: 15px;
+}
+dp-font-editor #font-editor-fixed {
+    margin-top: -8px;
+    font-size: 0.9em;
+}

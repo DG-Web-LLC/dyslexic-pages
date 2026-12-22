@@ -32,6 +32,9 @@ function createFontSelect(entry, fonts) {
         if ( font !== undefined ) {
             try {
                 await dp.pages.add(entry.address, font);
+                if ( select.value === OTHER ) {
+                    await keepFont(font);
+                }
                 status.textContent = font
                     ? dp.text('pages_font_changed', entry.address, font.name)
                     : dp.text('pages_font_changed_default', entry.address);
@@ -43,6 +46,15 @@ function createFontSelect(entry, fonts) {
     });
 
     return select;
+}
+
+/**
+ * Adds a font from this computer to the installed ones on the Fonts page, now that it is used.
+ */
+async function keepFont(font) {
+    if ( await dp.font.canInstall(font.name) && await dp.font.addUser(font) ) {
+        document.dispatchEvent(new CustomEvent('font-install', { detail: font }));
+    }
 }
 
 /**
