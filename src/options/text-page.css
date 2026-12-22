@@ -1,0 +1,36 @@
+/* Shared by Pages, General, About and Support. Short lines and open spacing keep the text easy to read. */
+.text-page {
+    max-width: 44em;
+    padding: 20px 40px 60px;
+    font-size: 18px;
+    line-height: 1.7;
+}
+.text-page h1 {
+    font-size: 2em;
+}
+.text-page h2 {
+    margin: 2em 0 0.5em;
+    font-size: 1.3em;
+}
+.setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 20px;
+    border-radius: 20px;
+    background-color: var(--background-color2);
+    cursor: pointer;
+}
+.setting .toggle {
+    flex-shrink: 0;
+}
+.text-button {
+    padding: 8px 20px;
+    border: 2px solid var(--font-color);
+    border-radius: 15px;
+    font: inherit;
+    color: var(--font-color);
+    background-color: var(--background-color2);
+    cursor: pointer;
+}

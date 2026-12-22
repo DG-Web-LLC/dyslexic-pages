@@ -2,12 +2,13 @@
 
 (async () => {
 
-const form = document.querySelector('#add-page');
-const address = document.querySelector('#page-address');
-const status = document.querySelector('#saved-pages-status');
-const list = document.querySelector('#saved-pages');
-const allSites = document.querySelector('#all-sites');
-const empty = document.querySelector('#no-saved-pages');
+const page = await dp.options.getPage('pages');
+const form = page.querySelector('#add-page');
+const address = page.querySelector('#page-address');
+const status = page.querySelector('#saved-pages-status');
+const list = page.querySelector('#saved-pages');
+const allSites = page.querySelector('#all-sites');
+const empty = page.querySelector('#no-saved-pages');
 const SAVE_ERROR = 'This could not be saved. The address may be too long, or your list may be full.';
 
 const DEFAULT = 'default';

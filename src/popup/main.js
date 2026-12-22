@@ -7,7 +7,7 @@ const preview = document.querySelector('#preview');
 
 document.querySelector('#options-page').addEventListener('click', () => dp.api.runtime.openOptionsPage());
 document.querySelector('#help-page').addEventListener('click', async () => {
-    await dp.api.tabs.create({ url: dp.api.runtime.getURL('/src/options/index.html#support-page') });
+    await dp.api.tabs.create({ url: dp.api.runtime.getURL('/src/options/index.html#support') });
     window.close();
 });
 preview.addEventListener('input', () => dp.fontCard.setText(preview.value));

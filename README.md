@@ -21,6 +21,18 @@
 4. `src/content/main.css` applies the font. Icons, code and math keep their own fonts; the
    exceptions are listed in that stylesheet.
 
+## Settings pages
+
+`src/options/index.html` has only the menu and an empty element for each page. Every page has a
+folder in `src/options/` with the same name as its id:
+
+- `main.html`: what the page shows, without `<html>` or `<body>`
+- `main.css`: styles used only by that page, if it has any
+- `main.js`: its logic, starting with `await dp.options.getPage('<id>')`, which adds the HTML
+
+To add a page, create its folder, then add its menu option, empty element, stylesheet and script to
+`index.html`. Styles shared by the text pages are in `text-page.css`.
+
 ## Browsers
 
 One codebase and one `manifest.json` cover every browser. It is plain JavaScript that

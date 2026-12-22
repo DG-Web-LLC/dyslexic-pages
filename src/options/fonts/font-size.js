@@ -1,8 +1,9 @@
 "use strict";
 
-(() => {
+(async () => {
 
-const fontsPage = document.querySelector('#fonts-page');
+const page = await dp.options.getPage('fonts');
+const fontsPage = page.querySelector('#fonts-page');
 
 function setPreviewSize() {
     fontsPage.style.setProperty('--preview-size', fontSizeSlider.value + 'px');

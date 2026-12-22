@@ -1,0 +1,25 @@
+<div class="text-page">
+    <h1>Pages</h1>
+    <p>Your font is applied automatically to the pages and websites in this list. For any other page, use the button in the Dyslexic Pages popup.</p>
+    <p>Each one can have its own font. The default font is the one you choose on the <a href="#fonts">Fonts</a> page. If you save a page and its website, the page's font is used.</p>
+    <label class="setting">
+        Apply to all sites
+        <span class="toggle">
+            <input id="all-sites" type="checkbox">
+            <span class="slider"></span>
+        </span>
+    </label>
+    <p>When this is on, every site uses the default font. The list below is kept, and is used again when you turn this off.</p>
+    <h2>Add a Page</h2>
+    <form id="add-page">
+        <label for="page-address">Type a website, such as example.com, or paste the address of one page</label>
+        <div>
+            <input id="page-address" type="text" autocomplete="off" spellcheck="false" required>
+            <button class="text-button">Add</button>
+        </div>
+    </form>
+    <p id="saved-pages-status" role="status"></p>
+    <h2>Saved Pages</h2>
+    <p id="no-saved-pages" hidden>You have not saved any pages yet.</p>
+    <ul id="saved-pages"></ul>
+</div>

@@ -1,0 +1,19 @@
+.text-page details {
+    margin-bottom: 10px;
+    padding: 12px 20px;
+    border-radius: 20px;
+    background-color: var(--background-color2);
+}
+.text-page summary {
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.details-list dt {
+    font-weight: bold;
+}
+.details-list dd {
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}

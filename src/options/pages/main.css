@@ -1,0 +1,48 @@
+#add-page > div {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+#page-address {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 15px;
+    border: 2px solid var(--font-color);
+    border-radius: 15px;
+    font: inherit;
+    color: var(--font-color);
+    background-color: var(--background-color);
+}
+#saved-pages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+#saved-pages li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    background-color: var(--background-color2);
+}
+#saved-pages .address {
+    flex-basis: 100%;
+    overflow-wrap: anywhere;
+}
+#saved-pages select {
+    max-width: 11em;
+    padding: 8px;
+    border: 2px solid var(--font-color);
+    border-radius: 15px;
+    font: inherit;
+    font-size: 0.85em;
+    color: var(--font-color);
+    background-color: var(--background-color);
+}
+#saved-pages .type {
+    flex: 1;
+    font-size: 0.85em;
+}

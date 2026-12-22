@@ -2,7 +2,8 @@
 
 (async () => {
 
-const fontsPage = document.querySelector('#fonts-page');
+const page = await dp.options.getPage('fonts');
+const fontsPage = page.querySelector('#fonts-page');
 const appFonts = fontsPage.querySelector('#app-fonts');
 const otherFonts = fontsPage.querySelector('#other-fonts');
 const sysFonts = fontsPage.querySelector('#sys-fonts');

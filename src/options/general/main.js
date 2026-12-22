@@ -2,7 +2,7 @@
 
 (async () => {
 
-const page = document.querySelector('#general-page');
+const page = await dp.options.getPage('general');
 const themes = page.querySelectorAll('input[name="theme"]');
 
 themes.forEach((option) => {
@@ -28,11 +28,6 @@ dp.api.storage.onChanged.addListener((changes, area) => {
         showSettings();
     }
 });
-
-document.querySelectorAll('.version').forEach((element) => {
-    element.textContent = dp.api.runtime.getManifest().version;
-});
-document.querySelector('#browser-details').textContent = navigator.userAgent;
 
 await showSettings();
 

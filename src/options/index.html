@@ -7,8 +7,11 @@
         <link rel="stylesheet" href="/src/style/toggle.css">
         <link rel="stylesheet" href="/src/style/tooltip.css">
         <link rel="stylesheet" href="main.css">
-        <link rel="stylesheet" href="fonts.css">
-        <link rel="stylesheet" href="pages.css">
+        <link rel="stylesheet" href="text-page.css">
+        <link rel="stylesheet" href="fonts/main.css">
+        <link rel="stylesheet" href="pages/main.css">
+        <link rel="stylesheet" href="general/main.css">
+        <link rel="stylesheet" href="support/main.css">
         <script src="/src/main.js" defer></script>
         <script src="/src/settings.js" defer></script>
         <script src="/src/pages.js" defer></script>
@@ -17,10 +20,12 @@
         <script src="/src/comp/font-card.js" defer></script>
         <script src="/src/comp/tooltip.js" defer></script>
         <script src="main.js" defer></script>
-        <script src="saved-pages.js" defer></script>
-        <script src="general.js" defer></script>
-        <script src="fonts.js" defer></script>
-        <script src="font-size.js" defer></script>
+        <script src="fonts/main.js" defer></script>
+        <script src="fonts/font-size.js" defer></script>
+        <script src="pages/main.js" defer></script>
+        <script src="general/main.js" defer></script>
+        <script src="about/main.js" defer></script>
+        <script src="support/main.js" defer></script>
     </head>
     <body>
         <div class="body">
@@ -30,280 +35,33 @@
                 </div>
                 <div class="menu">
                     <label class="menu-option">
-                        <input type="radio" name="menu-group" value="fonts-menu-page">
+                        <input type="radio" name="menu-group" value="fonts">
                         <span><p>Fonts</p></span>
                     </label>
                     <label class="menu-option">
-                        <input type="radio" name="menu-group" value="saved-pages-page">
+                        <input type="radio" name="menu-group" value="pages">
                         <span><p>Pages</p></span>
                     </label>
                     <label class="menu-option">
-                        <input type="radio" name="menu-group" value="general-page">
+                        <input type="radio" name="menu-group" value="general">
                         <span><p>General</p></span>
                     </label>
                     <label class="menu-option">
-                        <input type="radio" name="menu-group" value="about-page">
+                        <input type="radio" name="menu-group" value="about">
                         <span><p>About</p></span>
                     </label>
                     <label class="menu-option">
-                        <input type="radio" name="menu-group" value="support-page">
+                        <input type="radio" name="menu-group" value="support">
                         <span><p>Support</p></span>
                     </label>
                 </div>
             </div>
             <div class="right-panel">
-                <div class="menu-page" id="fonts-menu-page">
-                    <div id="fonts-page">
-                        <div class="header">
-                            <h1 class="title">Dyslexic Pages Fonts</h1>
-                            <div class="tile-options">
-                                <label class="tile-option" data-tooltip="Grid View">
-                                    <svg class="tile-option-icon" viewBox="0 0 700 500" aria-hidden="true">
-                                        <rect class="icon-background" width="650" height="475" rx="25" x="25" y="25"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="50" y="50"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="50" y="200"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="50" y="350"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="212" y="50"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="212" y="200"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="212" y="350"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="362" y="50"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="362" y="200"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="362" y="350"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="525" y="50"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="525" y="200"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="525" y="350"/>
-                                    </svg>
-                                    <input id="tile-option-grid" type="radio" aria-label="Show fonts in a grid" name="tile-option">
-                                    <span></span>
-                                </label>
-                                <label class="tile-option" data-tooltip="Row View">
-                                    <svg class="tile-option-icon" viewBox="0 0 700 525" aria-hidden="true">
-                                        <rect class="icon-background" width="650" height="475" rx="25" x="25" y="25"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="50" y="50"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="50" y="200"/>
-                                        <rect class="icon-foreground" width="125" height="125" rx="25" x="50" y="350"/>
-                                        <rect class="icon-foreground" width="450" height="125" rx="25" x="200" y="50"/>
-                                        <rect class="icon-foreground" width="450" height="125" rx="25" x="200" y="200"/>
-                                        <rect class="icon-foreground" width="450" height="125" rx="25" x="200" y="350"/>
-                                    </svg>
-                                    <input id="tile-option-row" type="radio" aria-label="Show fonts in rows" name="tile-option" checked>
-                                    <span></span>
-                                </label>
-                            </div>
-                        </div>
-                        <div class="controls">
-                            <label class="font-preview">
-                                <p>Preview</p>
-                                <textarea id="font-preview" maxlength="500"></textarea>
-                            </label>
-                            <label class="font-size-select" data-tooltip="Text Size">
-                                <select id="font-size-select">
-                                    <option disabled></option>
-                                    <option>8px</option>
-                                    <option>12px</option>
-                                    <option>14px</option>
-                                    <option>20px</option>
-                                    <option>24px</option>
-                                    <option selected>32px</option>
-                                    <option>40px</option>
-                                    <option>64px</option>
-                                    <option>96px</option>
-                                    <option>120px</option>
-                                    <option>184px</option>
-                                    <option>280px</option>
-                                </select>
-                            </label>
-                            <label class="font-size-slider" data-tooltip="Text Size">
-                                <input id="font-size-slider" type="range" min="8" max="300" value="32">
-                            </label>
-                        </div>
-                        <div class="content custom-scroll-bar">
-                            <div id="app-fonts" class="font-tiles">
-                                <h2 class="title">Application Fonts</h2>
-                            </div>
-                            <div id="other-fonts" class="font-tiles">
-                                <h2 class="title">Other Fonts</h2>
-                                <form id="font-search">
-                                    <label for="font-name">Type the name of any font installed on this computer</label>
-                                    <div>
-                                        <input id="font-name" type="text" maxlength="100" autocomplete="off" spellcheck="false">
-                                        <button id="add-font" disabled>Add Font</button>
-                                    </div>
-                                    <p id="font-status" role="status"></p>
-                                    <p id="font-name-preview" class="display" hidden></p>
-                                </form>
-                            </div>
-                            <div id="sys-fonts" class="font-tiles">
-                                <h2 class="title">System Fonts</h2>
-                                <div class="center-content" id="load-sys-fonts-container">
-                                    <input id="load-sys-fonts" type="button" value="Load System Fonts">
-                                    <svg id="loading-sys-fonts-icon" viewBox="0 0 700 500" aria-hidden="true">
-                                        <circle cx="50" cy="250" r="35" >
-                                            <animate 
-                                                attributeName="cy"
-                                                begin="0s;"
-                                                dur="2.5s"
-                                                values="250;100;255;200;275;225;250"
-                                                keyTime="0;0.95;0.96;0.97;0.98;0.99;1"
-                                                repeatCount="indefinite" />
-                                        </circle>
-                                        <circle cx="150" cy="250" r="35" >
-                                            <animate
-                                                attributeName="cy"
-                                                begin="0.10s"
-                                                dur="2.5s"
-                                                values="250;100;255;200;275;225;250"
-                                                keyTime="0;0.95;0.96;0.97;0.98;0.99;1"
-                                                repeatCount="indefinite" />
-                                        </circle>
-                                        <circle cx="250" cy="250" r="35" >
-                                            <animate
-                                                attributeName="cy"
-                                                begin="0.20s"
-                                                dur="2.5s"
-                                                values="250;100;255;200;275;225;250"
-                                                keyTime="0;0.95;0.96;0.97;0.98;0.99;1"
-                                                repeatCount="indefinite" />
-                                        </circle>
-                                        <circle cx="350" cy="250" r="35" >
-                                            <animate
-                                                attributeName="cy"
-                                                begin="0.30s"
-                                                dur="2.5s"
-                                                values="250;100;255;200;275;225;250"
-                                                keyTime="0;0.95;0.96;0.97;0.98;0.99;1"
-                                                repeatCount="indefinite" />
-                                        </circle>
-                                        <circle cx="450" cy="250" r="35" >
-                                            <animate
-                                                attributeName="cy"
-                                                begin="0.40s"
-                                                dur="2.5s"
-                                                values="250;100;255;200;275;225;250"
-                                                keyTime="0;0.95;0.96;0.97;0.98;0.99;1"
-                                                repeatCount="indefinite" />
-                                        </circle>
-                                        <circle cx="550" cy="250" r="35" >
-                                            <animate
-                                                attributeName="cy"
-                                                begin="0.50s"
-                                                dur="2.5s"
-                                                values="250;100;255;200;275;225;250"
-                                                keyTime="0;0.95;0.96;0.97;0.98;0.99;1"
-                                                repeatCount="indefinite" />
-                                        </circle>
-                                        <circle cx="650" cy="250" r="35" >
-                                            <animate
-                                                attributeName="cy"
-                                                begin="0.60s"
-                                                dur="2.5s"
-                                                values="250;100;255;200;275;225;250"
-                                                keyTime="0;0.95;0.96;0.97;0.98;0.99;1"
-                                                repeatCount="indefinite" />
-                                        </circle>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="menu-page" id="saved-pages-page">
-                    <div class="text-page">
-                        <h1>Pages</h1>
-                        <p>Your font is applied automatically to the pages and websites in this list. For any other page, use the button in the Dyslexic Pages popup.</p>
-                        <p>Each one can have its own font. The default font is the one you choose on the <a href="#fonts-menu-page">Fonts</a> page. If you save a page and its website, the page's font is used.</p>
-                        <label class="setting">
-                            Apply to all sites
-                            <span class="toggle">
-                                <input id="all-sites" type="checkbox">
-                                <span class="slider"></span>
-                            </span>
-                        </label>
-                        <p>When this is on, every site uses the default font. The list below is kept, and is used again when you turn this off.</p>
-                        <h2>Add a Page</h2>
-                        <form id="add-page">
-                            <label for="page-address">Type a website, such as example.com, or paste the address of one page</label>
-                            <div>
-                                <input id="page-address" type="text" autocomplete="off" spellcheck="false" required>
-                                <button class="text-button">Add</button>
-                            </div>
-                        </form>
-                        <p id="saved-pages-status" role="status"></p>
-                        <h2>Saved Pages</h2>
-                        <p id="no-saved-pages" hidden>You have not saved any pages yet.</p>
-                        <ul id="saved-pages"></ul>
-                    </div>
-                </div>
-                <div class="menu-page" id="general-page">
-                    <div class="text-page">
-                        <h1>General</h1>
-                        <h2 id="theme-title">Theme</h2>
-                        <p>Changes how Dyslexic Pages looks. It does not change web pages.</p>
-                        <fieldset class="choices" aria-labelledby="theme-title">
-                            <label><input type="radio" name="theme" value="system"> Same as browser</label>
-                            <label><input type="radio" name="theme" value="light"> Light</label>
-                            <label><input type="radio" name="theme" value="dark"> Dark</label>
-                        </fieldset>
-                        <h2>Reset</h2>
-                        <p>Puts every setting back to how it was when you installed Dyslexic Pages. This also clears your saved pages.</p>
-                        <button id="reset" class="text-button">Reset Settings</button>
-                    </div>
-                </div>
-                <div class="menu-page" id="about-page">
-                    <div class="text-page">
-                        <h1>About</h1>
-                        <p>Dyslexic Pages shows websites in a font that you find easier to read.</p>
-                        <p>Version <span class="version"></span></p>
-                        <h2>Your Privacy</h2>
-                        <p>Dyslexic Pages does not collect any data about you or the pages you visit.</p>
-                        <p>Your settings and the pages you save are kept in your browser. If you use browser sync, your browser copies them to your other devices.</p>
-                        <p>It needs access to websites so it can change their fonts.</p>
-                        <h2>Credits</h2>
-                        <p>OpenDyslexic was designed by <a href="https://opendyslexic.org/" target="_blank">Abbie Gonzalez</a>. It is free to use under the <a href="/resources/font/open-dyslexic/OFL.txt" target="_blank">SIL Open Font License</a>.</p>
-                        <p>Dyslexic Pages is made by <a href="https://www.dgwebllc.com/" target="_blank">DG Web LLC</a>. It is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">GNU General Public License, version 3</a>.</p>
-                    </div>
-                </div>
-                <div class="menu-page" id="support-page">
-                    <div class="text-page">
-                        <h1>Support</h1>
-                        <h2>Common Problems</h2>
-                        <details>
-                            <summary>The font on a page did not change</summary>
-                            <ul>
-                                <li>Open the Dyslexic Pages popup and choose Apply to This Page. This lasts until you reload or leave the page.</li>
-                                <li>If the page shows a different font than the one you saved for it, check whether All sites is on. It uses the default font everywhere.</li>
-                                <li>To apply the font every time, turn on an option under Apply automatically, or add the website to your <a href="#saved-pages-page">Pages</a> list.</li>
-                                <li>Reload the page. Pages that were open before you installed Dyslexic Pages need this once.</li>
-                                <li>Browsers do not let extensions change their own settings pages or their extension stores.</li>
-                                <li>Some websites block changes to parts of their pages.</li>
-                            </ul>
-                        </details>
-                        <details>
-                            <summary>Icons look like letters or boxes</summary>
-                            <p>Some websites use a font to draw their icons. Dyslexic Pages leaves the common ones alone, but it can miss some. Choose Remove from This Page in the popup to see the icons again, and tell us which website it was.</p>
-                        </details>
-                        <details>
-                            <summary>Text is cut off or does not fit</summary>
-                            <p>Some fonts are wider than others, and OpenDyslexic is one of the widest. Try another font on the <a href="#fonts-menu-page">Fonts</a> page, or choose one just for that website in your <a href="#saved-pages-page">Pages</a> list.</p>
-                        </details>
-                        <details>
-                            <summary>A font on my computer is not listed</summary>
-                            <p>Some browsers cannot list every font. Type its name under Other Fonts on the <a href="#fonts-menu-page">Fonts</a> page to add it.</p>
-                        </details>
-                        <details>
-                            <summary>My font works on one computer but not another</summary>
-                            <p>Fonts from your computer only work where they are installed. OpenDyslexic comes with Dyslexic Pages, so it works everywhere.</p>
-                        </details>
-                        <h2>Get Help</h2>
-                        <p>Contact us through <a href="https://www.dgwebllc.com/" target="_blank">dgwebllc.com</a>. Tell us the address of the website, what went wrong, and these details:</p>
-                        <dl class="details-list">
-                            <dt>Dyslexic Pages version</dt>
-                            <dd class="version"></dd>
-                            <dt>Browser</dt>
-                            <dd id="browser-details"></dd>
-                        </dl>
-                    </div>
-                </div>
+                <div class="menu-page" id="fonts"></div>
+                <div class="menu-page" id="pages"></div>
+                <div class="menu-page" id="general"></div>
+                <div class="menu-page" id="about"></div>
+                <div class="menu-page" id="support"></div>
             </div>
         </div>
     </body>
