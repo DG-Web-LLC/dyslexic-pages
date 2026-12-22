@@ -217,6 +217,50 @@
         "message": "Dyslexic Pages shows websites in a font that you find easier to read.",
         "description": "What the extension does"
     },
+    "about_features": {
+        "message": "What You Can Do",
+        "description": "Heading above a list of features"
+    },
+    "about_features_apply": {
+        "message": "Change the font on one page, on chosen <1>pages and websites</1>, or on every site.",
+        "description": "A feature. Keep the numbered tags around the words that are links"
+    },
+    "about_features_fonts": {
+        "message": "Choose from the built-in <1>fonts</1>, the fonts on your computer, or fonts you <2>install</2> from a file or the web.",
+        "description": "A feature. Keep the numbered tags around the words that are links"
+    },
+    "about_features_own": {
+        "message": "Give each page or website its own font.",
+        "description": "A feature"
+    },
+    "about_features_backup": {
+        "message": "<1>Save your settings</1> to a file, and load them in another browser.",
+        "description": "A feature. Keep the numbered tags around the words that are links"
+    },
+    "about_privacy_data": {
+        "message": "Dyslexic Pages does not collect any data about you or the pages you visit. Nothing is sent to us.",
+        "description": "Privacy text"
+    },
+    "about_privacy_storage": {
+        "message": "Your settings and the pages you save are kept in your browser. If you use browser sync, your browser copies them to your other devices. Font files you install stay in this browser.",
+        "description": "Privacy text"
+    },
+    "about_privacy_fonts": {
+        "message": "If you install a font from the web, Google Fonts or Bunny Fonts sees the font's name and your internet address when it is downloaded. This only happens when you choose Add Font. Web pages that use the font do not contact them.",
+        "description": "Part of the privacy text"
+    },
+    "about_privacy_help": {
+        "message": "When you choose Help in the popup, the address and font of the page you are on are filled in on the Support page. They are not sent anywhere. Private windows are left out.",
+        "description": "Privacy text"
+    },
+    "about_privacy_access": {
+        "message": "It needs access to websites so it can change their fonts.",
+        "description": "Privacy text"
+    },
+    "about_privacy_clear": {
+        "message": "You can clear everything on the <1>Reset</1> page.",
+        "description": "Privacy text. Keep the numbered tags around the words that are links"
+    },
     "about_version": {
         "message": "Version <1></1>",
         "description": "The version of the extension. <1></1> is replaced by the number"
@@ -224,22 +268,6 @@
     "about_privacy": {
         "message": "Your Privacy",
         "description": "Heading above the privacy text"
-    },
-    "about_privacy_data": {
-        "message": "Dyslexic Pages does not collect any data about you or the pages you visit.",
-        "description": "Privacy text"
-    },
-    "about_privacy_storage": {
-        "message": "Your settings and the pages you save are kept in your browser. If you use browser sync, your browser copies them to your other devices.",
-        "description": "Privacy text"
-    },
-    "about_privacy_fonts": {
-        "message": "If you install a font from the web, that font website sees the font's name and your internet address when it is downloaded. This only happens when you choose Add Font.",
-        "description": "Part of the privacy text"
-    },
-    "about_privacy_access": {
-        "message": "It needs access to websites so it can change their fonts.",
-        "description": "Privacy text"
     },
     "about_credits": {
         "message": "Credits",
@@ -330,8 +358,8 @@
         "description": "Heading above the contact details"
     },
     "support_contact": {
-        "message": "Contact us through <1>dgwebllc.com</1>. Tell us the address of the website, what went wrong, and these details:",
-        "description": "How to get help. The version and browser details follow it. Keep the numbered tags around the words that are links"
+        "message": "Contact us through <1>dgwebllc.com</1>. This form shows what to tell us:",
+        "description": "How to get help. A form follows it. Keep the numbered tags around the words that are links"
     },
     "support_version": {
         "message": "Dyslexic Pages version",
@@ -994,5 +1022,37 @@
     "modal_skip": {
         "message": "Skip",
         "description": "Button that closes a window without changing the details of a new font"
+    },
+    "report_address": {
+        "message": "Address of the website",
+        "description": "Label of a box in the report form"
+    },
+    "report_address_example": {
+        "message": "For example: https://example.com/news",
+        "description": "Example shown in an empty box"
+    },
+    "report_problem": {
+        "message": "What went wrong",
+        "description": "Label of a box in the report form"
+    },
+    "report_problem_example": {
+        "message": "For example: The menu at the top is cut off",
+        "description": "Example shown in an empty box"
+    },
+    "report_font": {
+        "message": "Font used on that page",
+        "description": "Label of a box in the report form"
+    },
+    "report_font_example": {
+        "message": "For example: Open Dyslexic",
+        "description": "Example shown in an empty box"
+    },
+    "report_send": {
+        "message": "Make Report",
+        "description": "Button that will open a form on our website"
+    },
+    "report_soon": {
+        "message": "Coming Soon",
+        "description": "Tooltip for a button that does not work yet, so one to three words"
     }
 }

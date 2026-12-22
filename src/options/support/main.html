@@ -25,10 +25,17 @@
     </dp-accordion>
     <h2 data-i18n="support_help"></h2>
     <p data-i18n="support_contact"><a href="https://www.dgwebllc.com/" target="_blank"></a></p>
-    <dl class="details-list">
-        <dt data-i18n="support_version"></dt>
-        <dd class="version"></dd>
-        <dt data-i18n="support_browser"></dt>
-        <dd id="browser-details"></dd>
-    </dl>
+    <form id="report">
+        <label for="report-address" data-i18n="report_address"></label>
+        <div class="field"><input id="report-address" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="report_address_example"></div>
+        <label for="report-problem" data-i18n="report_problem"></label>
+        <div class="field"><textarea id="report-problem" rows="3" data-i18n-placeholder="report_problem_example"></textarea></div>
+        <label for="report-font" data-i18n="report_font"></label>
+        <div class="field"><input id="report-font" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="report_font_example"></div>
+        <label for="report-version" data-i18n="support_version"></label>
+        <div class="field"><input id="report-version" type="text" readonly></div>
+        <label for="report-browser" data-i18n="support_browser"></label>
+        <div class="field"><textarea id="report-browser" rows="3" readonly></textarea></div>
+        <button class="text-button" aria-disabled="true" data-i18n="report_send" data-i18n-data-tooltip="report_soon"></button>
+    </form>
 </div>

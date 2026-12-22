@@ -7,6 +7,14 @@ const preview = document.querySelector('#preview');
 
 document.querySelector('#options-page').addEventListener('click', () => dp.api.runtime.openOptionsPage());
 document.querySelector('#help-page').addEventListener('click', async () => {
+    let report = dp.popup.getReport();
+
+    // Session storage is only kept in memory, and the Support page clears it
+    if ( report ) {
+        await dp.api.storage.session.set({ report });
+    } else {
+        await dp.api.storage.session.remove('report');
+    }
     await dp.api.tabs.create({ url: dp.api.runtime.getURL('/src/options/index.html#support') });
     window.close();
 });

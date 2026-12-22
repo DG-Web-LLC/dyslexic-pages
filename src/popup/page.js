@@ -16,7 +16,7 @@ const status = document.querySelector('#page-status');
 let entry = null; // The saved page or website that decides this page's font
 let font = null;  // The font this page uses, or would use
 
-dp.popup = { selectFont, showSelected };
+dp.popup = { selectFont, showSelected, getReport };
 
 /**
  * Selects the page's font in the list. The cards load separately, so main.js calls this too.
@@ -65,6 +65,21 @@ async function showFont(newEntry) {
 
 const [tab] = await dp.api.tabs.query({ active: true, currentWindow: true });
 let state = null;
+
+/**
+ * What the Support page can fill in for a report about this page, or null if there is nothing.
+ * Anything after the path is left out, as it can hold private details. Private windows and files
+ * on the computer are left out completely.
+ */
+function getReport() {
+    if ( state === null || tab.incognito || !/^https?:/.test(state.url) ) {
+        return null;
+    }
+
+    let url = new URL(state.url);
+
+    return { address: url.origin + url.pathname, font: state.applied ? font.name : '' };
+}
 
 /**
  * Sends a message to the page and shows its answer. Browser pages, extension stores and pages

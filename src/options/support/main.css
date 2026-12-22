@@ -1,8 +1,18 @@
-.details-list dt {
+/* Stands out from the page, as an example of what to send */
+#report {
+    margin-top: 20px;
+    padding: 25px 30px 30px;
+    border: 2px solid var(--font-color);
+    border-radius: 25px;
+    background-color: var(--background-color2);
+}
+#report label {
     font-weight: bold;
 }
-.details-list dd {
-    margin: 0 0 10px;
-    overflow-wrap: anywhere;
-    user-select: all;
+#report .field {
+    margin-bottom: 18px;
+}
+#report .text-button {
+    margin-top: 5px;
+    background-color: var(--background-color);
 }
