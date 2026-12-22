@@ -72,6 +72,13 @@ body {
     padding: 4px 0;
     cursor: pointer;
 }
+#always label:has(input:disabled) {
+    opacity: 0.5;
+    cursor: default;
+}
+#always label:has(input:disabled) .slider {
+    cursor: default;
+}
 #always .toggle {
     flex-shrink: 0;
 }
@@ -83,6 +90,12 @@ body {
 }
 #page-status:empty {
     margin: 0;
+}
+#font-title {
+    margin: 0;
+    padding: 0 8px 6px;
+    font-size: 1em;
+    overflow-wrap: anywhere;
 }
 .preview-area {
     height: fit-content;

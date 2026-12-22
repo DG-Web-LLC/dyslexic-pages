@@ -12,6 +12,7 @@ dp.font = {
     fetch: {
         local: fetchLocalFont,
         available: fetchAvailableFonts,
+        choices: fetchFontChoices,
         user: fetchUserFont,
         system: fetchSystemFont,
     },
@@ -56,6 +57,23 @@ async function fetchAvailableFonts() {
     let fonts = Object.values(await fetchLocalFont());
 
     return fonts.filter((font) => font.system || font['font-faces'].length > 0);
+}
+
+/**
+ * Lists the fonts to offer for a page: the bundled ones, plus any other font already in use as
+ * the default or on a saved page. Needs src/pages.js.
+ */
+async function fetchFontChoices() {
+    let fonts = await fetchAvailableFonts();
+    let used = [await getCurrentFont(), ...(await dp.pages.list()).map((entry) => entry.font)];
+
+    for ( let font of used ) {
+        if ( font && !fonts.some((other) => other.name === font.name) ) {
+            fonts.push(font);
+        }
+    }
+
+    return fonts;
 }
 
 async function fetchUserFont(fontName = null, refresh = false) {

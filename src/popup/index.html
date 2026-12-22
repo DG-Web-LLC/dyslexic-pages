@@ -14,8 +14,8 @@
         <script src="/src/font/loader.js" defer></script>
         <script src="/src/comp/font-card.js" defer></script>
         <script src="/src/comp/tooltip.js" defer></script>
-        <script src="main.js" defer></script>
         <script src="page.js" defer></script>
+        <script src="main.js" defer></script>
     </head>
     <body>
         <div class="header">
@@ -25,16 +25,23 @@
         </div>
         <div class="page-area">
             <button id="apply-font" disabled>Apply to This Page</button>
-            <fieldset id="always" hidden>
+            <fieldset id="always">
                 <legend>Apply automatically</legend>
                 <label>
+                    All sites
+                    <span class="toggle">
+                        <input id="all-sites" type="checkbox">
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label hidden>
                     This page
                     <span class="toggle">
                         <input id="always-page" type="checkbox">
                         <span class="slider"></span>
                     </span>
                 </label>
-                <label>
+                <label hidden>
                     <span>All of <span id="site-name"></span></span>
                     <span class="toggle">
                         <input id="always-site" type="checkbox">
@@ -44,6 +51,7 @@
             </fieldset>
             <p id="page-status" role="status"></p>
         </div>
+        <h2 id="font-title">Default font</h2>
         <div class="preview-area">
             <input class="input" id="preview" type="text" placeholder="Preview Font" aria-label="Preview Font">
         </div>

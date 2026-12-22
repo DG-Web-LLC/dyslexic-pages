@@ -15,64 +15,75 @@ if ( isTopPage && !['http:', 'https:', 'file:'].includes(location.protocol) ) {
 }
 
 let applied = false;  // Whether this page should use the chosen font
-let isSaved = false;  // Whether the page is on the saved list
+let fontName = null;  // The font saved for this page, or null for the default font
+let reason = 'none';  // Why the font applies automatically: 'all', 'saved' or 'none'
 let choice = null;    // What the popup button last asked for. Lasts until the page is reloaded
 let isMissing = false;
 let address = location.href;
 
 /**
- * Shows or removes the font, to match `applied`.
+ * Shows or removes the font, to match `applied` and `fontName`.
  */
 async function render() {
-    let font = applied ? (await dp.api.storage.local.get('page-font'))['page-font'] : null;
+    let saved = await dp.api.storage.local.get(['page-font', 'font-faces']);
+    let font = null;
+
+    if ( applied ) {
+        font = fontName === null
+            ? saved['page-font']
+            : { name: fontName, 'font-faces': saved['font-faces']?.[fontName] ?? [] };
+    }
 
     // A synced font may not be installed on this computer. Keep the page's own fonts then.
     isMissing = Boolean(font) && font['font-faces'].length === 0 && !dp.browser.hasFont(font.name);
 
-    if ( applied && font && !isMissing ) {
+    if ( font && !isMissing ) {
         dp.font.attach(font);
     } else {
         dp.font.detach();
     }
 }
 
-async function setApplied(value) {
-    if ( value === applied ) {
+async function setState(newApplied, newFontName) {
+    if ( newApplied === applied && newFontName === fontName ) {
         return;
     }
-    applied = value;
+    applied = newApplied;
+    fontName = newFontName;
 
     if ( isTopPage ) {
-        dp.api.runtime.sendMessage({ type: 'page-changed', applied }).catch(() => {});
+        dp.api.runtime.sendMessage({ type: 'page-changed', applied, fontName }).catch(() => {});
     }
     await render();
 }
 
 /**
- * Compares the page with the saved list. The button's choice gives way when the result changes,
- * so saving or removing the page always takes effect.
+ * Checks the "all sites" setting, then the saved list. The button's choice gives way when the
+ * result changes, so changing either of them always takes effect.
  */
 async function update() {
-    let matches = (await dp.pages.findMatches(location.href)).length > 0;
+    let [entry] = await dp.pages.findMatches(location.href);
+    let isAllSites = await dp.pages.isAllSites();
+    let newReason = isAllSites ? 'all' : entry ? 'saved' : 'none';
 
-    if ( matches !== isSaved ) {
-        isSaved = matches;
+    if ( newReason !== reason ) {
+        reason = newReason;
         choice = null;
     }
-    await setApplied(choice ?? isSaved);
+    await setState(choice ?? reason !== 'none', isAllSites ? null : entry?.font?.name ?? null);
 }
 
 async function updateFrame() {
     let state = await dp.api.runtime.sendMessage({ type: 'get-frame-state' });
 
-    await setApplied(state?.applied ?? false);
+    await setState(state?.applied ?? false, state?.fontName ?? null);
 }
 
 async function getState() {
     await update();
     await render();
 
-    return { url: location.href, applied, isMissing };
+    return { url: location.href, applied, fontName, isMissing };
 }
 
 // Errors are ignored here: they only happen in pages left open after the extension is updated.
@@ -81,7 +92,7 @@ const refresh = () => (isTopPage ? update() : updateFrame()).catch(() => {});
 dp.api.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if ( !isTopPage ) {
         if ( message.type === 'set-frame-state' ) {
-            setApplied(message.applied);
+            setState(message.applied, message.fontName);
         }
         return;
     }
@@ -96,7 +107,7 @@ dp.api.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 dp.api.storage.onChanged.addListener((changes, area) => {
-    if ( area === 'local' && 'page-font' in changes ) {
+    if ( area === 'local' && ('page-font' in changes || 'font-faces' in changes) ) {
         render();
     }
     if ( isTopPage && dp.pages.isChange(changes, area) ) {

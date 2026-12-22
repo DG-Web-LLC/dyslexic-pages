@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <title>Dyslexic Pages - Displays Web Pages in a Dyslexic Friendly Font</title>
         <link rel="stylesheet" href="/src/style/theme.css">
+        <link rel="stylesheet" href="/src/style/toggle.css">
         <link rel="stylesheet" href="/src/style/tooltip.css">
         <link rel="stylesheet" href="main.css">
         <link rel="stylesheet" href="fonts.css">
@@ -210,6 +211,16 @@
                     <div class="text-page">
                         <h1>Pages</h1>
                         <p>Your font is applied automatically to the pages and websites in this list. For any other page, use the button in the Dyslexic Pages popup.</p>
+                        <p>Each one can have its own font. The default font is the one you choose on the <a href="#fonts-menu-page">Fonts</a> page. If you save a page and its website, the page's font is used.</p>
+                        <label class="setting">
+                            Apply to all sites
+                            <span class="toggle">
+                                <input id="all-sites" type="checkbox">
+                                <span class="slider"></span>
+                            </span>
+                        </label>
+                        <p>When this is on, every site uses the default font. The list below is kept, and is used again when you turn this off.</p>
+                        <h2>Add a Page</h2>
                         <form id="add-page">
                             <label for="page-address">Type a website, such as example.com, or paste the address of one page</label>
                             <div>
@@ -260,6 +271,7 @@
                             <summary>The font on a page did not change</summary>
                             <ul>
                                 <li>Open the Dyslexic Pages popup and choose Apply to This Page. This lasts until you reload or leave the page.</li>
+                                <li>If the page shows a different font than the one you saved for it, check whether All sites is on. It uses the default font everywhere.</li>
                                 <li>To apply the font every time, turn on an option under Apply automatically, or add the website to your <a href="#saved-pages-page">Pages</a> list.</li>
                                 <li>Reload the page. Pages that were open before you installed Dyslexic Pages need this once.</li>
                                 <li>Browsers do not let extensions change their own settings pages or their extension stores.</li>
@@ -272,7 +284,7 @@
                         </details>
                         <details>
                             <summary>Text is cut off or does not fit</summary>
-                            <p>Some fonts are wider than others, and OpenDyslexic is one of the widest. Try another font on the <a href="#fonts-menu-page">Fonts</a> page.</p>
+                            <p>Some fonts are wider than others, and OpenDyslexic is one of the widest. Try another font on the <a href="#fonts-menu-page">Fonts</a> page, or choose one just for that website in your <a href="#saved-pages-page">Pages</a> list.</p>
                         </details>
                         <details>
                             <summary>A font on my computer is not listed</summary>

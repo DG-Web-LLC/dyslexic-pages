@@ -9,39 +9,63 @@ if ( typeof dp === 'undefined' ) {
  *
  * An entry is either a whole website ("example.com", which includes its subdomains) or one
  * page ("example.com/article?id=1"). Only pages contain a slash. Each entry has its own key
- * in synced storage, as a single synced value is too small to hold a long list.
+ * in synced storage, as a single synced value is too small to hold a long list. The value is
+ * the entry's own font, or true if it uses the default font.
  */
 (() => {
 
 const PREFIX = 'page:';
+const ALL_SITES = 'all-sites';
 
 dp.pages = {
     list: listPages,
     add: addPage,
     remove: removePage,
-    isPage: (entry) => entry.includes('/'),
+    isPage: (address) => address.includes('/'),
     getPage: getPageEntry,
     getSite: getSiteEntry,
     fromText: getEntryFromText,
     findMatches: findMatches,
-    isChange: (changes, area) => area === 'sync' && Object.keys(changes).some((key) => key.startsWith(PREFIX)),
+    isAllSites: isAllSites,
+    setAllSites: setAllSites,
+    isChange: (changes, area) => area === 'sync' && Object.keys(changes).some((key) => key === ALL_SITES || key.startsWith(PREFIX)),
 };
 
+/**
+ * Whether every site gets the default font. This goes before the saved entries but never
+ * changes them, so they apply again once it is turned off.
+ */
+async function isAllSites() {
+    return (await dp.api.storage.sync.get(ALL_SITES))[ALL_SITES] === true;
+}
+
+async function setAllSites(isOn) {
+    await dp.api.storage.sync.set({ [ALL_SITES]: isOn });
+}
+
+/**
+ * @returns {Promise<{address: string, font: object|null}[]>} font is null for the default font
+ */
 async function listPages() {
     let saved = await dp.api.storage.sync.get(null);
 
     return Object.keys(saved)
         .filter((key) => key.startsWith(PREFIX))
-        .map((key) => key.slice(PREFIX.length))
-        .sort();
+        .sort()
+        .map((key) => ({ address: key.slice(PREFIX.length), font: saved[key] === true ? null : saved[key] }));
 }
 
-async function addPage(entry) {
-    await dp.api.storage.sync.set({ [PREFIX + entry]: true });
+/**
+ * Saves an entry, or changes the font of a saved one. Without a font it uses the default font.
+ */
+async function addPage(address, font = null) {
+    let value = font ? { name: font.name, author: font.author } : true;
+
+    await dp.api.storage.sync.set({ [PREFIX + address]: value });
 }
 
-async function removePage(entry) {
-    await dp.api.storage.sync.remove(PREFIX + entry);
+async function removePage(address) {
+    await dp.api.storage.sync.remove(PREFIX + address);
 }
 
 /**
@@ -84,15 +108,18 @@ function getEntryFromText(text) {
 }
 
 /**
- * Finds the saved entries that cover an address.
+ * Finds the saved entries that cover an address, closest match first: the page itself, then
+ * the website, then any wider website. The first one decides the font.
  */
 async function findMatches(address) {
     let page = getPageEntry(address);
     let site = getSiteEntry(address);
 
-    return (await listPages()).filter((entry) => dp.pages.isPage(entry)
-        ? entry === page
-        : entry === site || site.endsWith(`.${entry}`));
+    return (await listPages())
+        .filter((entry) => dp.pages.isPage(entry.address)
+            ? entry.address === page
+            : entry.address === site || site.endsWith(`.${entry.address}`))
+        .sort((a, b) => dp.pages.isPage(b.address) - dp.pages.isPage(a.address) || b.address.length - a.address.length);
 }
 
 })();

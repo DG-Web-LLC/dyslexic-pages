@@ -7,15 +7,22 @@ if ( typeof dp === 'undefined' ) {
 (() => {
 
 /**
- * Saves the font that pages should use. Keeping it ready in local storage means each page does
- * a single read instead of looking up settings and font files.
+ * Saves the default font, and the font-faces of every bundled font for pages with their own.
+ * Keeping them ready in local storage means each page does a single read instead of looking up
+ * settings and font files.
  */
 async function updatePageFont() {
     let current = await dp.font.getCurrent();
-    let bundled = await dp.font.fetch.local(current.name);
-    let font = { name: current.name, 'font-faces': bundled?.['font-faces'] ?? [] };
+    let faces = {};
 
-    await dp.api.storage.local.set({ 'page-font': font });
+    for ( let font of await dp.font.fetch.available() ) {
+        faces[font.name] = font['font-faces'] ?? [];
+    }
+
+    await dp.api.storage.local.set({
+        'page-font': { name: current.name, 'font-faces': faces[current.name] ?? [] },
+        'font-faces': faces,
+    });
 }
 
 const update = () => updatePageFont().catch(console.error);

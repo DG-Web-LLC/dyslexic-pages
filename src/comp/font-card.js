@@ -29,8 +29,9 @@ function getTemplates() {
  * @param {string} type "font-card" (popup) or "font-tile" (options page)
  * @param {object} font
  * @param {boolean} selected
+ * @param {function} onSelect what choosing the font does. Makes it the default font if left out
  */
-async function createCard(type, font, selected) {
+async function createCard(type, font, selected, onSelect = dp.font.setCurrent) {
     let template = (await getTemplates()).getElementById(type);
     let card = document.importNode(template.content, true).firstElementChild;
     let author = card.querySelector('.author');
@@ -51,7 +52,7 @@ async function createCard(type, font, selected) {
     toggle.parentElement.dataset.tooltip = 'Use Font';
     toggle.checked = selected;
     toggle.addEventListener('change', async () => {
-        await dp.font.setCurrent(font);
+        await onSelect(font);
         showCurrent(font);
     });
 

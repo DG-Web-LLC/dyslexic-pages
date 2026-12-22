@@ -12,10 +12,11 @@
 ## How a font reaches a page
 
 1. Choosing a font saves `current-font` to synced storage. `src/background/page-font.js` turns
-   it into one `page-font` value in local storage, ready for pages to use.
+   it into one `page-font` value in local storage, ready for pages to use. This is the default font.
 2. `src/content/main.js` runs on every page and shows the font only if the page or its website is
    on the saved list (`src/pages.js`), or the popup button was pressed. The button's choice lasts
-   until the page is reloaded.
+   until the page is reloaded. A saved page or website can have its own font; the closest match wins.
+   "All sites" goes before the list and uses the default font everywhere, without changing the list.
 3. Frames inside a page follow that page, through `src/background/frames.js`.
 4. `src/content/main.css` applies the font. Icons, code and math keep their own fonts; the
    exceptions are listed in that stylesheet.
