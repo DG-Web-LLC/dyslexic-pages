@@ -1,0 +1,58 @@
+dp-to-top {
+    position: fixed;
+    right: var(--scrollbar-size, 0px);
+    bottom: 10px;
+    z-index: 1;
+}
+dp-to-top[hidden] {
+    display: none;
+}
+/* The tab */
+dp-to-top button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--background-color);
+    border-right-width: 0;
+    border-radius: 22px 0 0 22px;
+    color: var(--slider-color);
+    background-color: var(--slider-background-color);
+    cursor: pointer;
+}
+dp-to-top svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(-90deg); /* Points left, the way it opens */
+}
+/* The round button */
+dp-to-top[open] button {
+    width: 44px;
+    margin-right: 10px;
+    border-right-width: 2px;
+    border-radius: 22px;
+}
+dp-to-top[open] svg {
+    width: 24px;
+    height: 24px;
+    transform: none;
+}
+/* Inside the button, as the edge of the page would cut it off */
+dp-to-top button:focus-visible {
+    outline-color: var(--slider-color);
+    outline-offset: -6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    dp-to-top button, dp-to-top svg {
+        transition: 0.3s;
+    }
+}

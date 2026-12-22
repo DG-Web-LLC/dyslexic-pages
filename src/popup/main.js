@@ -10,10 +10,18 @@ document.querySelector('#help-page').addEventListener('click', async () => {
     await dp.api.tabs.create({ url: dp.api.runtime.getURL('/src/options/index.html#support') });
     window.close();
 });
-preview.addEventListener('input', () => dp.fontCard.setText(preview.value));
+preview.addEventListener('input', () => {
+    body.querySelectorAll('dp-font-card').forEach((card) => { card.text = preview.value; });
+});
+body.addEventListener('font-select', (event) => dp.popup.selectFont(event.detail));
 
 for ( let font of await dp.font.fetch.choices() ) {
-    body.append(await dp.fontCard.create('font-card', font, { onSelect: dp.popup.selectFont }));
+    let card = document.createElement('dp-font-card');
+
+    card.setAttribute('compact', '');
+    card.font = font;
+    card.text = preview.value;
+    body.append(card);
 }
 
 dp.popup.showSelected();

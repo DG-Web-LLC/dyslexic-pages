@@ -19,30 +19,32 @@ async function addFonts(fonts, container) {
 
     for ( let font of fonts ) {
         let key = font.name.toLowerCase();
-        let options = { selected: font.name === current.name };
 
-        if ( container === otherFonts ) {
-            options.onRemove = removeFont;
-        }
         if ( tiles.has(key) ) {
             continue;
         }
-        tiles.set(key, await dp.fontCard.create('font-tile', font, options));
-        container.append(tiles.get(key));
+
+        let tile = document.createElement('dp-font-card');
+
+        tile.toggleAttribute('removable', container === otherFonts);
+        tile.font = font;
+        tile.text = preview.value;
+        tile.checked = font.name === current.name;
+        tiles.set(key, tile);
+        container.append(tile);
     }
-    dp.fontCard.setText(preview.value);
 }
 
 /**
  * Removes a font the user added, after asking if any saved page uses it.
  */
-async function removeFont(font, tile) {
+async function removeFont(font) {
     if ( (await dp.font.fetch.pagesUsing(font)).length > 0 && !confirm(dp.text('fonts_remove_confirm', font.name)) ) {
         return;
     }
 
     await dp.font.removeUser(font);
-    tile.remove();
+    tiles.get(font.name.toLowerCase()).remove();
     tiles.delete(font.name.toLowerCase());
 
     // Shows which font took over, if this was the default one
@@ -50,15 +52,23 @@ async function removeFont(font, tile) {
     let currentTile = tiles.get(current.name.toLowerCase());
 
     if ( currentTile ) {
-        currentTile.querySelector('.toggle input').checked = true;
+        currentTile.checked = true;
     }
-    dp.fontCard.showCurrent(current);
+    dp.font.showInPage(current);
     updateSearch();
     searchStatus.textContent = dp.text('fonts_removed', font.name);
     searchName.focus(); // The button is gone, so keyboard users continue from here
 }
 
-preview.addEventListener('input', () => dp.fontCard.setText(preview.value));
+preview.addEventListener('input', () => {
+    tiles.forEach((tile) => { tile.text = preview.value; });
+    searchPreview.textContent = preview.value.trim() || dp.font.sampleText;
+});
+fontsPage.addEventListener('font-select', async (event) => {
+    await dp.font.setCurrent(event.detail);
+    dp.font.showInPage(event.detail);
+});
+fontsPage.addEventListener('font-remove', (event) => removeFont(event.detail));
 
 const gridOption = fontsPage.querySelector('#tile-option-grid');
 const rowOption = fontsPage.querySelector('#tile-option-row');
@@ -113,6 +123,8 @@ const searchPreview = fontsPage.querySelector('#font-name-preview');
 const searchStatus = fontsPage.querySelector('#font-status');
 const addButton = fontsPage.querySelector('#add-font');
 
+searchPreview.textContent = dp.font.sampleText;
+
 // Quotes and backslashes would break out of the CSS font name.
 const getSearchName = () => searchName.value.replace(/["\\]/g, '').trim();
 
@@ -163,7 +175,7 @@ search.addEventListener('submit', async (event) => {
 
 const current = await dp.font.getCurrent();
 
-dp.fontCard.showCurrent(current);
+dp.font.showInPage(current);
 await addFonts(await dp.font.fetch.available(), appFonts);
 // The current font may be a system font that is not on the user's list
 await addFonts([...await dp.font.fetch.user(), current], otherFonts);

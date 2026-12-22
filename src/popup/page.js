@@ -25,10 +25,8 @@ function showSelected() {
     if ( font === null ) {
         return;
     }
-    dp.fontCard.showCurrent(font);
-    document.querySelectorAll('.font-card').forEach((card) => {
-        card.querySelector('.toggle input').checked = card.querySelector('.name').textContent === font.name;
-    });
+    dp.font.showInPage(font);
+    document.querySelectorAll('dp-font-card').forEach((card) => { card.checked = card.font.name === font.name; });
 }
 
 async function selectFont(selected) {

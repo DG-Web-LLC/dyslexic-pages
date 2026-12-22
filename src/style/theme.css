@@ -49,11 +49,10 @@ a {
 }
 
 /*
- * Keyboard focus. The switches, menu and layout buttons hide their real input, so the ring
- * goes on the part that is visible.
+ * Keyboard focus. The menu and layout buttons hide their real input, so the ring goes on the
+ * part that is visible. <dp-toggle> has its own.
  */
 :focus-visible,
-.toggle input:focus-visible + .slider,
 .menu-option input:focus-visible + span,
 .tile-option:has(input:focus-visible) {
     outline: 3px solid var(--font-color);

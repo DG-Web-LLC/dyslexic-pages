@@ -22,7 +22,7 @@
     background-color: var(--background-color2);
     cursor: pointer;
 }
-.setting .toggle {
+.setting dp-toggle {
     flex-shrink: 0;
 }
 .text-button {

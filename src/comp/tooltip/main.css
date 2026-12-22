@@ -1,5 +1,5 @@
 /* Colors are the reverse of the page, so the tooltip stands out in both themes. */
-#tooltip {
+dp-tooltip {
     position: fixed;
     inset: auto;
     margin: 0;
@@ -15,7 +15,7 @@
     line-height: 1.5;
     text-align: left;
 }
-#tooltip::before {
+dp-tooltip::before {
     content: "";
     position: absolute;
     top: -5px;
@@ -25,12 +25,12 @@
     background-color: inherit;
     transform: translateX(-50%) rotate(45deg);
 }
-#tooltip.above::before {
+dp-tooltip.above::before {
     top: auto;
     bottom: -5px;
 }
 @media (prefers-reduced-motion: no-preference) {
-    #tooltip:popover-open {
+    dp-tooltip:popover-open {
         animation: tooltip-fade 0.15s ease-out;
     }
 }

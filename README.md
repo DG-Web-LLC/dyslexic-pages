@@ -33,6 +33,23 @@ folder in `src/options/` with the same name as its id:
 To add a page, create its folder, then add its menu option, empty element, stylesheet and script to
 `index.html`. Styles shared by the text pages are in `text-page.css`.
 
+## Components
+
+Reusable parts are custom HTML elements. Each has a folder in `src/comp/` with only two files:
+`main.js`, which holds its logic and any HTML, and `main.css`, which it loads by itself.
+
+| Tag | What it is |
+|---|---|
+| `<dp-toggle>` | An on/off switch. With a `name`, only one per name can be on |
+| `<dp-font-card>` | A font with sample text and a switch to choose it. Add `compact` or `removable` |
+| `<dp-theme-select>` | The choice of theme for the popup and settings pages. Saves itself |
+| `<dp-to-top>` | A button that scrolls back to the top. Waits as a small tab at the right edge |
+| `<dp-tooltip>` | Shows the `data-tooltip` text of any element. Add one per page |
+
+To use one, load `src/comp/components.js` and then the component's `main.js`, and write the tag. The
+attributes, properties and events are described at the top of each `main.js`. To add one, create its
+folder and call `dp.component.register('name', class)`, which makes `<dp-name>` available.
+
 ## Text and translations
 
 All text is in `_locales/<language>/messages.json` and is read with the browser's `i18n` API, so

@@ -1,18 +1,15 @@
-.choices {
+dp-theme-select {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin: 0;
-    padding: 0;
-    border: none;
 }
-.choices label {
+dp-theme-select label {
     padding: 8px 20px;
     border-radius: 20px;
     background-color: var(--background-color2);
     cursor: pointer;
 }
-.choices input {
+dp-theme-select input {
     width: 1.1em;
     height: 1.1em;
     margin-right: 5px;

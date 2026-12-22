@@ -199,15 +199,15 @@
         "message": "Changes how Dyslexic Pages looks. It does not change web pages.",
         "description": "Explains the theme choices"
     },
-    "general_theme_system": {
+    "theme_system": {
         "message": "Same as browser",
         "description": "A color theme"
     },
-    "general_theme_light": {
+    "theme_light": {
         "message": "Light",
         "description": "A color theme"
     },
-    "general_theme_dark": {
+    "theme_dark": {
         "message": "Dark",
         "description": "A color theme"
     },
@@ -576,5 +576,13 @@
     "fonts_save_error": {
         "message": "This font could not be saved. Your list may be full.",
         "description": "Shown when a font cannot be added"
+    },
+    "to_top": {
+        "message": "Back to Top",
+        "description": "Button that scrolls up. Shown as a tooltip, so one to three words"
+    },
+    "to_top_show": {
+        "message": "Show the Back to Top button",
+        "description": "Describes the small tab that opens the button to screen readers"
     }
 }

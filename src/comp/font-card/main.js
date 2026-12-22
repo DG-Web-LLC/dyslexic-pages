@@ -1,0 +1,109 @@
+"use strict";
+
+if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
+    throw new Error('Failed to load dependency: src/comp/components.js');
+}
+
+/**
+ * Shows a font with sample text and a switch to choose it. Needs <dp-toggle>
+ * and src/font/loader.js.
+ *
+ *   <dp-font-card></dp-font-card>           the full card
+ *   <dp-font-card compact></dp-font-card>   the smaller one in the popup, without links or buttons
+ *   <dp-font-card removable></dp-font-card> adds a Remove button
+ *
+ * Set its `font` property before adding it to the page. It also has `checked` and `text`
+ * properties. It sends "font-select" and "font-remove" events, with the font as the detail.
+ */
+(() => {
+
+const TEMPLATE = new DOMParser().parseFromString(`
+    <p><span class="name"></span> <a class="author" target="_blank"></a></p>
+    <p class="display"></p>
+    <div>
+        <span data-i18n="font_enable"></span>&nbsp;&nbsp;
+        <dp-toggle name="font-toggle" data-i18n-data-tooltip="font_use"></dp-toggle>
+        <a class="source" target="_blank" data-i18n="font_source" hidden></a>
+        <button class="remove text-button" data-i18n="font_remove" hidden></button>
+    </div>
+`, 'text/html');
+
+class FontCard extends HTMLElement {
+    #toggle = null;
+    #checked = false;
+    #text = '';
+
+    font = null;
+
+    connectedCallback() {
+        if ( this.#toggle ) {
+            return;
+        }
+
+        let content = document.importNode(TEMPLATE.body, true);
+        let author = content.querySelector('.author');
+        let source = content.querySelector('.source');
+        let remove = content.querySelector('.remove');
+
+        this.#toggle = content.querySelector('dp-toggle');
+        dp.localize(content);
+        dp.font.add(this.font);
+
+        content.querySelector('.name').textContent = this.font.name;
+        content.querySelector('.display').style.setProperty('font-family', `"${this.font.name}"`, 'important');
+        this.#toggle.setAttribute('aria-label', dp.text('font_enable_label', this.font.name));
+        this.#toggle.addEventListener('change', () => this.#send('font-select'));
+
+        author.textContent = this.font.author.name;
+        if ( this.font.author.link ) {
+            author.href = this.font.author.link;
+        }
+        if ( this.font.source && !this.hasAttribute('compact') ) {
+            source.href = this.font.source;
+            source.hidden = false;
+            source.setAttribute('aria-label', dp.text('font_source_label', this.font.name));
+        }
+        if ( this.hasAttribute('removable') ) {
+            remove.hidden = false;
+            remove.setAttribute('aria-label', dp.text('font_remove_label', this.font.name));
+            remove.addEventListener('click', () => this.#send('font-remove'));
+        }
+
+        this.replaceChildren(...content.childNodes);
+        this.checked = this.#checked;
+        this.text = this.#text;
+    }
+
+    #send(name) {
+        this.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: this.font }));
+    }
+
+    get checked() {
+        return this.#toggle?.checked ?? this.#checked;
+    }
+
+    set checked(value) {
+        this.#checked = value;
+        if ( this.#toggle ) {
+            this.#toggle.checked = value;
+        }
+    }
+
+    /**
+     * The sample text. The default text is shown if it is empty.
+     */
+    get text() {
+        return this.#text;
+    }
+
+    set text(value) {
+        this.#text = value.trim();
+        if ( this.#toggle ) {
+            this.querySelector('.display').textContent = this.#text || dp.font.sampleText;
+        }
+    }
+}
+
+dp.component.register('font-card', FontCard);
+
+})();

@@ -4,8 +4,6 @@
         <meta charset="utf-8">
         <title data-i18n="page_title"></title>
         <link rel="stylesheet" href="/src/style/theme.css">
-        <link rel="stylesheet" href="/src/style/toggle.css">
-        <link rel="stylesheet" href="/src/style/tooltip.css">
         <link rel="stylesheet" href="main.css">
         <script src="/src/main.js" defer></script>
         <script src="/src/comp/localize.js" defer></script>
@@ -13,8 +11,11 @@
         <script src="/src/pages.js" defer></script>
         <script src="/src/comp/theme.js" defer></script>
         <script src="/src/font/loader.js" defer></script>
-        <script src="/src/comp/font-card.js" defer></script>
-        <script src="/src/comp/tooltip.js" defer></script>
+        <script src="/src/comp/components.js" defer></script>
+        <script src="/src/comp/toggle/main.js" defer></script>
+        <script src="/src/comp/font-card/main.js" defer></script>
+        <script src="/src/comp/to-top/main.js" defer></script>
+        <script src="/src/comp/tooltip/main.js" defer></script>
         <script src="page.js" defer></script>
         <script src="main.js" defer></script>
     </head>
@@ -30,24 +31,15 @@
                 <legend data-i18n="popup_always"></legend>
                 <label>
                     <span data-i18n="popup_all_sites"></span>
-                    <span class="toggle">
-                        <input id="all-sites" type="checkbox">
-                        <span class="slider"></span>
-                    </span>
+                    <dp-toggle id="all-sites"></dp-toggle>
                 </label>
                 <label hidden>
                     <span data-i18n="popup_always_page"></span>
-                    <span class="toggle">
-                        <input id="always-page" type="checkbox">
-                        <span class="slider"></span>
-                    </span>
+                    <dp-toggle id="always-page"></dp-toggle>
                 </label>
                 <label hidden>
                     <span data-i18n="popup_always_site"><span id="site-name"></span></span>
-                    <span class="toggle">
-                        <input id="always-site" type="checkbox">
-                        <span class="slider"></span>
-                    </span>
+                    <dp-toggle id="always-site"></dp-toggle>
                 </label>
             </fieldset>
             <p id="page-status" role="status"></p>
@@ -58,5 +50,7 @@
         </div>
         <div class="body">
         </div>
+        <dp-to-top></dp-to-top>
+        <dp-tooltip></dp-tooltip>
     </body>
 </html>

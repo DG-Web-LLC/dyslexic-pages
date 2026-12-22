@@ -9,6 +9,7 @@ if ( typeof dp === 'undefined' ) {
 dp.font = {
     _cache: {},
     _loaded: {},
+    sampleText: 'AaBbCcDdEeFfGg',
     fetch: {
         local: fetchLocalFont,
         available: fetchAvailableFonts,
@@ -22,6 +23,7 @@ dp.font = {
     removeUser: removeUserFont,
     attach: attachFont,
     detach: detachFont,
+    showInPage: showInPage,
     getCurrent: getCurrentFont,
     setCurrent: setCurrentFont,
 };
@@ -182,6 +184,13 @@ function attachFont(font) {
 function detachFont() {
     document.documentElement.removeAttribute('data-dyslexic-pages');
     document.documentElement.style.removeProperty('--dyslexic-pages-font');
+}
+
+/**
+ * Shows one of the extension's own pages in the given font.
+ */
+function showInPage(font) {
+    document.documentElement.style.setProperty('--current-font', `"${font.name}"`);
 }
 
 function getCurrentFont() {

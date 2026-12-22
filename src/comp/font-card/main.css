@@ -1,0 +1,38 @@
+dp-font-card {
+    display: block;
+    padding: 24px 24px 32px 24px;
+    transition: 0.3s;
+    border-radius: 25px;
+    position: relative;
+}
+dp-font-card:not([compact]):hover {
+    transform: scale(1.03, 1.03);
+    background-color: var(--background-color4);
+}
+/* --preview-size is set by the page */
+dp-font-card .display {
+    font-size: var(--preview-size, 32px);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+dp-font-card .source, dp-font-card .remove {
+    margin-left: 15px;
+}
+
+/* The smaller card */
+dp-font-card[compact] {
+    border-radius: 30px;
+    padding: 15px;
+    margin: 5px;
+}
+dp-font-card[compact]:nth-child(odd) {
+    background-color: var(--background-color3);
+}
+dp-font-card[compact]:nth-child(even) {
+    background-color: var(--background-color4);
+}
+dp-font-card[compact] .display {
+    font-size: large;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
