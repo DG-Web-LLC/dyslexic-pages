@@ -21,6 +21,7 @@ dp.pages = {
     list: listPages,
     add: addPage,
     remove: removePage,
+    reset: resetPages,
     isPage: (address) => address.includes('/'),
     getPage: getPageEntry,
     getSite: getSiteEntry,
@@ -66,6 +67,15 @@ async function addPage(address, font = null) {
 
 async function removePage(address) {
     await dp.api.storage.sync.remove(PREFIX + address);
+}
+
+/**
+ * Clears the whole list and turns off "all sites".
+ */
+async function resetPages() {
+    let keys = (await listPages()).map((entry) => PREFIX + entry.address);
+
+    await dp.api.storage.sync.remove([ALL_SITES, ...keys]);
 }
 
 /**

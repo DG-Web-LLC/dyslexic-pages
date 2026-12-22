@@ -141,6 +141,8 @@ dp.api.storage.onChanged.addListener((changes, area) => {
     }
 });
 
+page.querySelector('#reset-pages').action = () => dp.pages.reset();
+
 await showPages();
 
 })();

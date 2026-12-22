@@ -211,18 +211,6 @@
         "message": "Dark",
         "description": "A color theme"
     },
-    "general_reset_title": {
-        "message": "Reset",
-        "description": "Heading above the reset button"
-    },
-    "general_reset_help": {
-        "message": "Puts every setting back to how it was when you installed Dyslexic Pages. This also clears your saved pages.",
-        "description": "Explains the reset button"
-    },
-    "general_reset": {
-        "message": "Reset Settings",
-        "description": "Button that clears every setting"
-    },
     "about_title": {
         "message": "About",
         "description": "Heading of the About page"
@@ -503,10 +491,6 @@
             }
         }
     },
-    "general_reset_confirm": {
-        "message": "Reset your font and theme, and clear your saved pages?",
-        "description": "Asks before clearing every setting"
-    },
     "font_source": {
         "message": "Font website",
         "description": "Link to the website a font comes from"
@@ -584,5 +568,101 @@
     "to_top_show": {
         "message": "Show the Back to Top button",
         "description": "Describes the small tab that opens the button to screen readers"
+    },
+    "menu_reset": {
+        "message": "Reset",
+        "description": "Settings menu item for the Reset page"
+    },
+    "general_reset": {
+        "message": "Reset General",
+        "description": "Button that resets only the settings on the General page"
+    },
+    "general_reset_confirm": {
+        "message": "Reset the theme?",
+        "description": "Asks before resetting the General page"
+    },
+    "pages_reset": {
+        "message": "Reset Pages",
+        "description": "Button that resets only the settings on the Pages page"
+    },
+    "pages_reset_confirm": {
+        "message": "Clear your list of saved pages and turn off Apply to all sites?",
+        "description": "Asks before resetting the Pages page"
+    },
+    "fonts_reset": {
+        "message": "Reset Fonts",
+        "description": "Button that resets only the settings on the Fonts page"
+    },
+    "fonts_reset_confirm": {
+        "message": "Reset your default font and layout, and remove the fonts you added? Your saved pages keep their own fonts.",
+        "description": "Asks before resetting the Fonts page"
+    },
+    "reset_this_page": {
+        "message": "Reset This Page",
+        "description": "Heading above the button that resets one page of settings"
+    },
+    "reset_done": {
+        "message": "Reset finished",
+        "description": "Shown after a reset"
+    },
+    "reset_error": {
+        "message": "This could not be reset. Try again.",
+        "description": "Shown when a reset fails"
+    },
+    "reset_title": {
+        "message": "Reset Everything",
+        "description": "Heading of the Reset page"
+    },
+    "reset_intro": {
+        "message": "This clears every setting in Dyslexic Pages and puts it back to how it was when you installed it.",
+        "description": "Introduction on the Reset page"
+    },
+    "reset_cleared": {
+        "message": "What Will Be Cleared",
+        "description": "Heading above the list of what a full reset clears"
+    },
+    "reset_cleared_font": {
+        "message": "Your default font",
+        "description": "In the list of what a full reset clears"
+    },
+    "reset_cleared_fonts": {
+        "message": "The fonts you added, and your column layout",
+        "description": "In the list of what a full reset clears"
+    },
+    "reset_cleared_pages": {
+        "message": "All your saved pages and websites, and the fonts you chose for them",
+        "description": "In the list of what a full reset clears"
+    },
+    "reset_cleared_all_sites": {
+        "message": "Apply to all sites, which will be turned off",
+        "description": "In the list of what a full reset clears. Use the same words as the switch it names"
+    },
+    "reset_cleared_theme": {
+        "message": "Your theme",
+        "description": "In the list of what a full reset clears"
+    },
+    "reset_sync": {
+        "message": "If you use browser sync, this also clears them on your other devices.",
+        "description": "Explains a full reset"
+    },
+    "reset_warning": {
+        "message": "You cannot undo this.",
+        "description": "Warning above the button that resets everything"
+    },
+    "reset_all": {
+        "message": "Reset Everything",
+        "description": "Button that clears every setting"
+    },
+    "reset_all_confirm": {
+        "message": "Clear every setting, including your fonts and saved pages? You cannot undo this.",
+        "description": "Asks before clearing every setting"
+    },
+    "reset_single": {
+        "message": "Only Need to Reset One Page?",
+        "description": "Heading above the links to pages with their own reset button"
+    },
+    "reset_single_help": {
+        "message": "<1>Fonts</1>, <2>Pages</2> and <3>General</3> each have a button that resets only the settings on that page.",
+        "description": "Points to pages with their own reset button. Keep the numbered tags around the words that are links"
     }
 }

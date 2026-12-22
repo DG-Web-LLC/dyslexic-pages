@@ -34,13 +34,15 @@ async function setSetting(name, value) {
 }
 
 /**
- * Removes one saved value, or every one if no name is given, so the default applies again.
+ * Removes saved values, so the defaults apply again.
+ *
+ * @param {string|string[]|null} names one or more settings, or null for everything
  */
-async function resetSettings(name = null) {
-    if ( name === null ) {
+async function resetSettings(names = null) {
+    if ( names === null ) {
         await dp.api.storage.sync.clear();
     } else {
-        await dp.api.storage.sync.remove(name);
+        await dp.api.storage.sync.remove(names);
     }
 }
 

@@ -55,7 +55,7 @@
 .tile-option:has(input[type="radio"]:checked) {
     background-color: var(--slider-background-color);
 }
-#columns-select {
+#columns-select:not([hidden]) {
     display: inline-block;
     margin-left: 10px;
     vertical-align: middle;
@@ -181,6 +181,11 @@
     border: none;
     background: var(--slider-color2);
     border-radius: 50%;
+}
+
+#reset-fonts {
+    clear: both;
+    padding-top: 30px;
 }
 
 /* Font search */

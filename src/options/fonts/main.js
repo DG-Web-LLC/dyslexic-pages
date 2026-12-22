@@ -173,6 +173,8 @@ search.addEventListener('submit', async (event) => {
     }
 });
 
+fontsPage.querySelector('#reset-fonts').action = () => dp.settings.reset(['current-font', 'user-fonts', 'font-columns']);
+
 const current = await dp.font.getCurrent();
 
 dp.font.showInPage(current);

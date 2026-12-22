@@ -1,0 +1,7 @@
+/* Stands out from the buttons that only reset one page */
+#reset-all .text-button {
+    padding: 12px 30px;
+    font-weight: bold;
+    color: var(--background-color);
+    background-color: var(--font-color);
+}
