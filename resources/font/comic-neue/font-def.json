@@ -1,0 +1,54 @@
+{
+    "name": "Comic Neue Light",
+    "author": {
+        "name": "Craig Rozynski and Hrant Papazian",
+        "link": "https://github.com/crozynski/comicneue"
+    },
+    "source": "https://fonts.google.com/specimen/Comic+Neue",
+    "font-faces": [
+        {
+            "font-family": "Comic Neue Light",
+            "src": [
+                {
+                    "url": "/resources/font/comic-neue/ComicNeue-Light.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "normal",
+            "weight": "normal"
+        },
+        {
+            "font-family": "Comic Neue Light",
+            "src": [
+                {
+                    "url": "/resources/font/comic-neue/ComicNeue-Bold.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "normal",
+            "weight": "bold"
+        },
+        {
+            "font-family": "Comic Neue Light",
+            "src": [
+                {
+                    "url": "/resources/font/comic-neue/ComicNeue-LightItalic.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "italic",
+            "weight": "normal"
+        },
+        {
+            "font-family": "Comic Neue Light",
+            "src": [
+                {
+                    "url": "/resources/font/comic-neue/ComicNeue-BoldItalic.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "italic",
+            "weight": "bold"
+        }
+    ]
+}

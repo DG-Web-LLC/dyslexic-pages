@@ -1,9 +1,5 @@
 [
     {
-        "def": "dine/font-def.json",
-        "license": "dine/EULA.txt"
-    },
-    {
         "def": "open-dyslexic/font-def.json",
         "license": "open-dyslexic/OFL.txt"
     },
@@ -11,19 +7,19 @@
         "def": "arial/font-def.json"
     },
     {
-        "def": "sylexida-sans-medium/font-def.json",
-        "license": "sylexida-sans-medium/EULA.txt"
+        "def": "comic-neue/font-def.json",
+        "license": "comic-neue/OFL.txt"
     },
     {
-        "def": "sylexida-sans-thin/font-def.json",
-        "license": "sylexida-sans-thin/EULA.txt"
+        "def": "josefin-slab/font-def.json",
+        "license": "josefin-slab/OFL.txt"
     },
     {
-        "def": "sylexida-serif-medium/font-def.json",
-        "license": "sylexida-serif-medium/EULA.txt"
+        "def": "kodchasan/font-def.json",
+        "license": "kodchasan/OFL.txt"
     },
     {
-        "def": "sylexida-serif-thin/font-def.json",
-        "license": "sylexida-serif-thin/EULA.txt"
+        "def": "ruluko/font-def.json",
+        "license": "ruluko/OFL.txt"
     }
 ]

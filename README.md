@@ -27,6 +27,10 @@
 cards show it as "Comes with". Each entry has a `source` link to the publisher's own list. A font that
 is on none of them shows nothing, rather than a guess.
 
+The fonts that come with the extension are listed in `resources/font/fonts.json`. Each has a folder with its
+files, its license and a `font-def.json`. The folder must also be in `web_accessible_resources` in
+`manifest.json`, or web pages cannot load it.
+
 Users can add more on the Install Font page, through `src/font/install.js`:
 
 - **From the computer:** only the name is saved, as the browser already has the font. This also happens

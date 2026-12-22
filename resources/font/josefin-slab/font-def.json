@@ -1,0 +1,32 @@
+{
+    "name": "Josefin Slab",
+    "author": {
+        "name": "Santiago Orozco",
+        "link": "https://github.com/googlefonts/josefinslab"
+    },
+    "source": "https://fonts.google.com/specimen/Josefin+Slab",
+    "font-faces": [
+        {
+            "font-family": "Josefin Slab",
+            "src": [
+                {
+                    "url": "/resources/font/josefin-slab/JosefinSlab-Variable.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "normal",
+            "weight": "100 700"
+        },
+        {
+            "font-family": "Josefin Slab",
+            "src": [
+                {
+                    "url": "/resources/font/josefin-slab/JosefinSlab-Italic-Variable.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "italic",
+            "weight": "100 700"
+        }
+    ]
+}

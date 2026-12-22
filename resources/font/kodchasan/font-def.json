@@ -1,0 +1,54 @@
+{
+    "name": "Kodchasan ExtraLight",
+    "author": {
+        "name": "Cadson Demak",
+        "link": "https://github.com/cadsondemak/Kodchasan"
+    },
+    "source": "https://fonts.google.com/specimen/Kodchasan",
+    "font-faces": [
+        {
+            "font-family": "Kodchasan ExtraLight",
+            "src": [
+                {
+                    "url": "/resources/font/kodchasan/Kodchasan-ExtraLight.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "normal",
+            "weight": "normal"
+        },
+        {
+            "font-family": "Kodchasan ExtraLight",
+            "src": [
+                {
+                    "url": "/resources/font/kodchasan/Kodchasan-SemiBold.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "normal",
+            "weight": "bold"
+        },
+        {
+            "font-family": "Kodchasan ExtraLight",
+            "src": [
+                {
+                    "url": "/resources/font/kodchasan/Kodchasan-ExtraLightItalic.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "italic",
+            "weight": "normal"
+        },
+        {
+            "font-family": "Kodchasan ExtraLight",
+            "src": [
+                {
+                    "url": "/resources/font/kodchasan/Kodchasan-SemiBoldItalic.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "italic",
+            "weight": "bold"
+        }
+    ]
+}

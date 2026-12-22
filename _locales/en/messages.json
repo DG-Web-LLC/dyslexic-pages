@@ -249,6 +249,10 @@
         "message": "OpenDyslexic was designed by <1>Abbie Gonzalez</1>. It is free to use under the <2>SIL Open Font License</2>.",
         "description": "Credits for the font. Keep the numbered tags around the words that are links"
     },
+    "about_credits_fonts": {
+        "message": "Comic Neue, Josefin Slab, Kodchasan and Ruluko come from Google Fonts. They are free to use under the same license: <1>Comic Neue</1>, <2>Josefin Slab</2>, <3>Kodchasan</3>, <4>Ruluko</4>.",
+        "description": "Each tag is a link to that font's license"
+    },
     "about_credits_app": {
         "message": "Dyslexic Pages is made by <1>DG Web LLC</1>. It is free software under the <2>GNU General Public License, version 3</2>.",
         "description": "Credits for the extension. Keep the numbered tags around the words that are links"
@@ -318,7 +322,7 @@
         "description": "A common problem. Opens to show the answer"
     },
     "support_other_computer_answer": {
-        "message": "Fonts from your computer only work where they are installed. Fonts you added from a file or the web stay in one browser, so add them again on each one. OpenDyslexic comes with Dyslexic Pages, so it works everywhere.",
+        "message": "Fonts from your computer only work where they are installed. Fonts you added from a file or the web stay in one browser, so add them again on each one. Built-in fonts other than Arial come with Dyslexic Pages, so they work everywhere.",
         "description": "An answer to a common problem"
     },
     "support_help": {

@@ -1,0 +1,21 @@
+{
+    "name": "Ruluko",
+    "author": {
+        "name": "Ana Sanfelippo, Angélica Díaz and Meme Hernández",
+        "link": "https://github.com/googlefonts/ruluko"
+    },
+    "source": "https://fonts.google.com/specimen/Ruluko",
+    "font-faces": [
+        {
+            "font-family": "Ruluko",
+            "src": [
+                {
+                    "url": "/resources/font/ruluko/Ruluko-Regular.ttf",
+                    "format": "truetype"
+                }
+            ],
+            "style": "normal",
+            "weight": "normal"
+        }
+    ]
+}

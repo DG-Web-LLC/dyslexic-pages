@@ -69,7 +69,11 @@
     "web_accessible_resources": [
         {
             "resources": [
-                "resources/font/open-dyslexic/*"
+                "resources/font/comic-neue/*",
+                "resources/font/josefin-slab/*",
+                "resources/font/kodchasan/*",
+                "resources/font/open-dyslexic/*",
+                "resources/font/ruluko/*"
             ],
             "matches": [
                 "<all_urls>"
