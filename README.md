@@ -21,6 +21,12 @@
 4. `src/content/main.css` applies the font. Icons, code and math keep their own fonts; the
    exceptions are listed in that stylesheet.
 
+## Where fonts come from
+
+`resources/font/font-origins.json` lists the fonts that systems and programs normally include. Font
+cards show it as "Comes with". Each entry has a `source` link to the publisher's own list. A font that
+is on none of them shows nothing, rather than a guess.
+
 ## Settings pages
 
 `src/options/index.html` has only the menu and an empty element for each page. Every page has a

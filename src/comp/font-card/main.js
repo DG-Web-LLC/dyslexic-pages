@@ -5,7 +5,7 @@ if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
 }
 
 /**
- * Shows a font with sample text and a switch to choose it. Needs <dp-toggle>
+ * Shows a font with what it normally comes with, sample text and a switch to choose it. Needs <dp-toggle>
  * and src/font/loader.js.
  *
  *   <dp-font-card></dp-font-card>           the full card
@@ -19,6 +19,7 @@ if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
 
 const TEMPLATE = new DOMParser().parseFromString(`
     <p><span class="name"></span> <a class="author" target="_blank"></a></p>
+    <p class="origins" hidden></p>
     <p class="display"></p>
     <div>
         <span data-i18n="font_enable"></span>&nbsp;&nbsp;
@@ -70,8 +71,28 @@ class FontCard extends HTMLElement {
         }
 
         this.replaceChildren(...content.childNodes);
+        this.#showOrigins();
         this.checked = this.#checked;
         this.text = this.#text;
+    }
+
+    /**
+     * Shows what the font normally comes with, if that is known.
+     */
+    async #showOrigins() {
+        let names = (await dp.font.fetch.origins(this.font.name)).map(({ product, optional }) =>
+            optional ? dp.text('font_origin_optional', product) : product);
+
+        if ( this.font['font-faces']?.length > 0 ) {
+            names.unshift(dp.text('name')); // The extension includes the font's files
+        }
+        if ( names.length > 0 ) {
+            let list = new Intl.ListFormat(document.documentElement.lang, { type: 'conjunction' }).format(names);
+            let origins = this.querySelector('.origins');
+
+            origins.textContent = dp.text('font_origins', list);
+            origins.hidden = false;
+        }
     }
 
     #send(name) {

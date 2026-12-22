@@ -19,6 +19,10 @@ dp-font-card .source, dp-font-card .remove {
     margin-left: 15px;
 }
 
+dp-font-card .origins {
+    font-size: 0.9em;
+}
+
 /* The smaller card */
 dp-font-card[compact] {
     border-radius: 30px;
@@ -35,4 +39,7 @@ dp-font-card[compact] .display {
     font-size: large;
     margin-top: 0;
     margin-bottom: 10px;
+}
+dp-font-card[compact] .origins {
+    margin: -8px 0 10px;
 }

@@ -664,5 +664,25 @@
     "reset_single_help": {
         "message": "<1>Fonts</1>, <2>Pages</2> and <3>General</3> each have a button that resets only the settings on that page.",
         "description": "Points to pages with their own reset button. Keep the numbered tags around the words that are links"
+    },
+    "font_origins": {
+        "message": "Comes with $PRODUCTS$",
+        "description": "Tells which systems or programs normally include a font",
+        "placeholders": {
+            "products": {
+                "content": "$1",
+                "example": "Windows, macOS, and Microsoft Office"
+            }
+        }
+    },
+    "font_origin_optional": {
+        "message": "$PRODUCT$ (optional download)",
+        "description": "A system that includes a font only as an extra download",
+        "placeholders": {
+            "product": {
+                "content": "$1",
+                "example": "Windows"
+            }
+        }
     }
 }

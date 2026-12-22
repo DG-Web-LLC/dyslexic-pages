@@ -6,6 +6,9 @@ if ( typeof dp === 'undefined' ) {
 
 (() => {
 
+// A style at the end of a font's name
+const STYLE_NAME = / (regular|plain|book|thin|light|medium|(semi|demi|extra|ultra) ?(bold|light)|bold|heavy|italic|oblique|w\d)$/;
+
 dp.font = {
     _cache: {},
     _loaded: {},
@@ -17,6 +20,7 @@ dp.font = {
         user: fetchUserFonts,
         pagesUsing: fetchPagesUsing,
         system: fetchSystemFont,
+        origins: fetchFontOrigins,
     },
     add: addFont,
     addUser: addUserFont,
@@ -148,6 +152,40 @@ async function fetchSystemFont(fontName = null, refresh = false) {
     else {
         
     }
+}
+
+/**
+ * Lists what a font normally comes with, such as Windows or Microsoft Office. The list is empty
+ * if it is not known. The names are in resources/font/font-origins.json.
+ *
+ * @returns {Promise<{product: string, optional: boolean}[]>}
+ */
+async function fetchFontOrigins(fontName) {
+    dp.font._cache.origins ??= dp.file.get('/resources/font/font-origins.json')
+        .then((response) => response.json())
+        .then((origins) => origins.map((origin) => ({
+            product: origin.product,
+            optional: origin.optional ?? false,
+            fonts: new Set(origin.fonts.map((name) => name.toLowerCase()))
+        })));
+
+    let origins = await dp.font._cache.origins;
+    let name = fontName.toLowerCase();
+    let found = [];
+
+    // Some systems list each style as a font, such as "Avenir Next Bold". Then look for "Avenir Next".
+    while ( found.length === 0 && name !== '' ) {
+        found = origins.filter((origin) => origin.fonts.has(name));
+
+        let shorter = name.replace(STYLE_NAME, '');
+
+        if ( shorter === name ) {
+            break;
+        }
+        name = shorter;
+    }
+
+    return found;
 }
 
 /**
