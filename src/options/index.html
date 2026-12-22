@@ -5,12 +5,14 @@
         <title>Dyslexic Pages - Displays Web Pages in a Dyslexic Friendly Font</title>
         <link rel="stylesheet" href="/src/style/theme.css">
         <link rel="stylesheet" href="/src/style/toggle.css">
+        <link rel="stylesheet" href="/src/style/tooltip.css">
         <link rel="stylesheet" href="main.css">
         <link rel="stylesheet" href="fonts.css">
         <script src="/src/main.js" defer></script>
         <script src="/src/settings.js" defer></script>
         <script src="/src/font/loader.js" defer></script>
         <script src="/src/comp/font-card.js" defer></script>
+        <script src="/src/comp/tooltip.js" defer></script>
         <script src="main.js" defer></script>
         <script src="fonts.js" defer></script>
         <script src="font-size.js" defer></script>
@@ -46,7 +48,7 @@
                         <div class="header">
                             <h1 class="title">Dyslexic Pages Fonts</h1>
                             <div class="tile-options">
-                                <label class="tile-option">
+                                <label class="tile-option" data-tooltip="Grid View">
                                     <svg class="tile-option-icon" viewBox="0 0 700 500" aria-hidden="true">
                                         <rect class="icon-background" width="650" height="475" rx="25" x="25" y="25"/>
                                         <rect class="icon-foreground" width="125" height="125" rx="25" x="50" y="50"/>
@@ -65,7 +67,7 @@
                                     <input id="tile-option-grid" type="radio" aria-label="Show fonts in a grid" name="tile-option">
                                     <span></span>
                                 </label>
-                                <label class="tile-option">
+                                <label class="tile-option" data-tooltip="Row View">
                                     <svg class="tile-option-icon" viewBox="0 0 700 525" aria-hidden="true">
                                         <rect class="icon-background" width="650" height="475" rx="25" x="25" y="25"/>
                                         <rect class="icon-foreground" width="125" height="125" rx="25" x="50" y="50"/>
@@ -85,7 +87,7 @@
                                 <p>Preview</p>
                                 <textarea id="font-preview" maxlength="500"></textarea>
                             </label>
-                            <label class="font-size-select">
+                            <label class="font-size-select" data-tooltip="Text Size">
                                 <select id="font-size-select">
                                     <option disabled></option>
                                     <option>8px</option>
@@ -102,7 +104,7 @@
                                     <option>280px</option>
                                 </select>
                             </label>
-                            <label class="font-size-slider">
+                            <label class="font-size-slider" data-tooltip="Text Size">
                                 <input id="font-size-slider" type="range" min="8" max="300" value="32">
                             </label>
                         </div>

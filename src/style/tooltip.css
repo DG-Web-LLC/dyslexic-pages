@@ -1,0 +1,41 @@
+/* Colors are the reverse of the page, so the tooltip stands out in both themes. */
+#tooltip {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    white-space: nowrap;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 12px;
+    overflow: visible;
+    background-color: var(--font-color);
+    color: var(--background-color);
+    font-family: var(--current-font);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+#tooltip::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: var(--arrow-left);
+    width: 10px;
+    height: 10px;
+    background-color: inherit;
+    transform: translateX(-50%) rotate(45deg);
+}
+#tooltip.above::before {
+    top: auto;
+    bottom: -5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    #tooltip:popover-open {
+        animation: tooltip-fade 0.15s ease-out;
+    }
+}
+@keyframes tooltip-fade {
+    from {
+        opacity: 0;
+    }
+}

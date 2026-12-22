@@ -5,18 +5,20 @@
         <title>Dyslexic Pages - Displays Web Pages in a Dyslexic Friendly Font</title>
         <link rel="stylesheet" href="/src/style/theme.css">
         <link rel="stylesheet" href="/src/style/toggle.css">
+        <link rel="stylesheet" href="/src/style/tooltip.css">
         <link rel="stylesheet" href="main.css">
         <script src="/src/main.js" defer></script>
         <script src="/src/settings.js" defer></script>
         <script src="/src/font/loader.js" defer></script>
         <script src="/src/comp/font-card.js" defer></script>
+        <script src="/src/comp/tooltip.js" defer></script>
         <script src="main.js" defer></script>
     </head>
     <body>
         <div class="header">
             <h1><img class="header-logo" src="/resources/img/icon.png" alt="Dyslexic Pages Icon"> Dyslexic Pages</h1>
-            <img id="help-page" class="header-logo link" src="/resources/img/help-icon.png" alt="help?">
-            <button id="options-page" class="link" title="Settings"><img class="header-logo" src="/resources/img/gear-icon.png" alt="Settings"></button>
+            <button id="help-page" class="link" aria-disabled="true" data-tooltip="Help Coming Soon"><img class="header-logo" src="/resources/img/help-icon.png" alt="Help"></button>
+            <button id="options-page" class="link" data-tooltip="Settings"><img class="header-logo" src="/resources/img/gear-icon.png" alt="Settings"></button>
         </div>
         <label class="enable-area">
             Change fonts on web pages

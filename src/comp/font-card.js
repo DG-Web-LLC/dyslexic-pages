@@ -48,6 +48,7 @@ async function createCard(type, font, selected) {
     }
 
     toggle.setAttribute('aria-label', `Enable ${font.name}`);
+    toggle.parentElement.dataset.tooltip = 'Use Font';
     toggle.checked = selected;
     toggle.addEventListener('change', async () => {
         await dp.font.setCurrent(font);
