@@ -1,0 +1,19 @@
+{
+  "name": "dyslexic-pages-web-plugin",
+  "version": "1.0.1",
+  "description": "An accessibility suite for users with visual issues related to dyslexia.",
+  "main": "src/main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DG-Web-LLC/dyslexic-pages.git"
+  },
+  "author": "devin.grinstead@dgwebllc.com",
+  "license": "GNU",
+  "bugs": {
+    "url": "https://github.com/DG-Web-LLC/dyslexic-pages/issues"
+  },
+  "homepage": "https://github.com/DG-Web-LLC/dyslexic-pages#readme"
+}
