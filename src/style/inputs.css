@@ -1,8 +1,0 @@
-input, textarea {
-    padding: 10px; /* Padding around the content */
-    border: 1px solid #ccc; /* Border style */
-    margin: 5px; /* Margin outside the border */
-}
-input {
-    width: 200px; /* Content width */
-}
