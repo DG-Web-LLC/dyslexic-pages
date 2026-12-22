@@ -36,8 +36,8 @@ To add a page, create its folder, then add its menu option, empty element, style
 ## Browsers
 
 One codebase and one `manifest.json` cover every browser. It is plain JavaScript that
-runs directly in the browser: no build step, no Node.js and no dependencies. Each browser ignores the manifest keys it does not use, so a warning
-about an unrecognized key or permission is expected.
+runs directly in the browser: no build step, no Node.js and no dependencies. Each browser ignores the manifest keys it does not use. Firefox lists them
+as warnings in `about:debugging` when you load this folder; the packaged version has none.
 
 | Browser | Minimum | Background | Sidebar |
 |---|---|---|---|
@@ -53,15 +53,23 @@ about an unrecognized key or permission is expected.
 - **Safari (Mac with Xcode):** run
   `xcrun safari-web-extension-packager <this folder>` and run the generated project in Xcode.
   Without a Mac, Apple's [web-based packager](https://developer.apple.com/documentation/safariservices/packaging-and-distributing-safari-web-extensions-with-app-store-connect)
-  accepts the zip described below through App Store Connect.
+  accepts the Chrome zip described below through App Store Connect.
 
 ### Package for the stores
 
-This zips the last commit, so commit first. The same zip works for every store.
+This zips the last commit, so commit first. It needs only git (2.38 or later) and a normal shell.
 
 ```sh
-git archive --format=zip -o dyslexic-pages.zip HEAD manifest.json LICENSE _locales resources src
+./package.sh
 ```
+
+It makes two files in `dist/`:
+
+- `dyslexic-pages-<version>-chrome.zip` for Chrome, Edge and Safari
+- `dyslexic-pages-<version>-firefox.zip` for Firefox, without the manifest entries that only
+  Chrome and Edge use, so Firefox shows no warnings
+
+To test without warnings in Firefox, load the Firefox zip in `about:debugging` instead of this folder.
 
 ### Writing cross-browser code
 
