@@ -35,7 +35,8 @@ Users can add more on the Install Font page, through `src/font/install.js`:
   add it to `SERVERS`. A font is downloaded once, so web pages never contact the font website.
 
 `resources/font/google-fonts.json` lists the names to suggest. It comes from
-<https://fonts.google.com/metadata/fonts>. Newer fonts that are not on it can still be typed.
+<https://fonts.google.com/metadata/fonts>. Only names on it can be added, so update it
+now and then to offer newer fonts.
 
 ## Settings pages
 

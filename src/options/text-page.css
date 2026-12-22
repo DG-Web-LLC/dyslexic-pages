@@ -37,3 +37,8 @@
     background-color: var(--background-color2);
     cursor: pointer;
 }
+/* A link that looks like a button */
+a.text-button {
+    display: inline-block;
+    text-decoration: none;
+}

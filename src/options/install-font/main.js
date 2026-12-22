@@ -99,6 +99,7 @@ const fileForm = page.querySelector('#font-file-form');
 const fileName = page.querySelector('#font-file-name');
 const filePreview = page.querySelector('#font-file-preview');
 const fileStatus = page.querySelector('#font-file-status');
+const fileButton = fileForm.querySelector('button');
 let file = null;
 let fileFace = null; // Shows the sample text before the font is installed
 
@@ -115,6 +116,22 @@ function closeFile() {
     fileInput.value = ''; // Lets the same file be chosen again
 }
 
+/**
+ * The file was checked when it was chosen, so only its name can still be missing or taken.
+ */
+async function updateFile() {
+    let name = dp.font.toName(fileName.value);
+    let isFree = await dp.font.canInstall(name);
+
+    if ( name !== dp.font.toName(fileName.value) ) {
+        return; // Typing went on in the meantime
+    }
+
+    fileButton.disabled = name === '' || !isFree;
+    fileStatus.textContent = isFree ? '' : dp.text('install_error_listed', name);
+}
+
+fileName.addEventListener('input', updateFile);
 page.querySelector('#choose-font-file').addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', async () => {
     let [chosen] = fileInput.files;
@@ -138,6 +155,7 @@ fileInput.addEventListener('change', async () => {
     file = chosen;
     // Turns "Lexend-Regular.ttf" into "Lexend", as a suggestion
     fileName.value = dp.font.toName(chosen.name.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ').replace(/ regular$/i, ''));
+    await updateFile();
     fileForm.hidden = false;
     fileName.focus();
 });
@@ -146,8 +164,8 @@ fileForm.addEventListener('submit', async (event) => {
 
     let name = dp.font.toName(fileName.value);
 
-    if ( name === '' || file === null ) {
-        fileName.focus();
+    await updateFile();
+    if ( fileButton.disabled || file === null ) {
         return;
     }
     if ( await install(name, fileStatus, () => dp.font.installFile(file, name)) ) {
@@ -164,6 +182,7 @@ const webNames = page.querySelector('#font-web-names');
 const webStatus = page.querySelector('#font-web-status');
 const webButton = webForm.querySelector('button');
 const server = page.querySelector('#font-server');
+let isDownloading = false;
 
 for ( let [id, { name }] of Object.entries(dp.font.servers) ) {
     server.add(new Option(name, id));
@@ -173,6 +192,29 @@ function showServer() {
     page.querySelector('#font-server-site').href = dp.font.servers[server.value].site;
 }
 
+/**
+ * Only names on the list of known fonts can be added, whatever their capital letters.
+ */
+async function updateWeb() {
+    let name = dp.font.toName(webName.value);
+    let isKnown = (await dp.font.fetch.serverNames()).some((known) => known.toLowerCase() === name.toLowerCase());
+    let isFree = await dp.font.canInstall(name);
+
+    if ( isDownloading || name !== dp.font.toName(webName.value) ) {
+        return; // Typing went on in the meantime
+    }
+
+    webButton.disabled = !isKnown || !isFree;
+    if ( !isFree ) {
+        webStatus.textContent = dp.text('install_error_listed', name);
+    } else if ( name !== '' && !isKnown ) {
+        webStatus.textContent = dp.text('font_not_found', name);
+    } else {
+        webStatus.textContent = '';
+    }
+}
+
+webName.addEventListener('input', updateWeb);
 server.addEventListener('change', showServer);
 showServer();
 
@@ -184,17 +226,20 @@ webForm.addEventListener('submit', async (event) => {
 
     let name = dp.font.toName(webName.value);
 
-    if ( name === '' || webButton.disabled ) {
-        webName.focus();
+    await updateWeb();
+    if ( webButton.disabled ) {
         return;
     }
 
+    isDownloading = true;
     webButton.disabled = true;
     webStatus.textContent = dp.text('install_web_loading');
     if ( await install(name, webStatus, () => dp.font.installFromServer(server.value, name)) ) {
         webName.value = '';
+    } else {
+        webButton.disabled = false; // To try again
     }
-    webButton.disabled = false;
+    isDownloading = false;
 });
 
 })();
