@@ -127,13 +127,27 @@
     padding: 1.5px;
     font-size: 20px;
 }
+/* Long names wrap instead of making the box's column wider */
+#font-preview-title {
+    width: 0;
+    min-width: 100%;
+    overflow-wrap: anywhere;
+}
 .controls #font-preview {
+    font-family: inherit;
     font-size: 24px;
+    width: 315px; /* Otherwise the width changes with the font */
+    box-sizing: border-box;
+    color: var(--slider-color2);
     height: 10em;
     border: 3px solid var(--background-color);
     padding: 5px;
     border-radius: 15px;
     background-color: var(--slider-background-color2);
+}
+.controls #font-preview::placeholder {
+    color: inherit;
+    opacity: 1;
 }
 .controls .font-size-select {
     background-color: inherit;

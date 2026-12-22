@@ -11,9 +11,11 @@ if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
  *   <dp-font-card></dp-font-card>           the full card
  *   <dp-font-card compact></dp-font-card>   the smaller one in the popup, without links or buttons
  *   <dp-font-card removable></dp-font-card> adds a Remove button
+ *   <dp-font-card previewable></dp-font-card> can be clicked to preview the font, and is then highlighted
  *
- * Set its `font` property before adding it to the page. It also has `checked` and `text`
- * properties. It sends "font-select" and "font-remove" events, with the font as the detail.
+ * Set its `font` property before adding it to the page. It also has `checked`, `previewed`
+ * and `text` properties. It sends "font-select", "font-preview" and "font-remove" events, with the
+ * font as the detail.
  */
 (() => {
 
@@ -32,6 +34,7 @@ const TEMPLATE = new DOMParser().parseFromString(`
 class FontCard extends HTMLElement {
     #toggle = null;
     #checked = false;
+    #previewed = false;
     #text = '';
 
     font = null;
@@ -49,6 +52,10 @@ class FontCard extends HTMLElement {
         this.#toggle = content.querySelector('dp-toggle');
         dp.localize(content);
         dp.font.add(this.font);
+
+        if ( this.hasAttribute('previewable') ) {
+            this.#addPreviewButton(content);
+        }
 
         content.querySelector('.name').textContent = this.font.name;
         content.querySelector('.display').style.setProperty('font-family', `"${this.font.name}"`, 'important');
@@ -73,7 +80,34 @@ class FontCard extends HTMLElement {
         this.replaceChildren(...content.childNodes);
         this.#showOrigins();
         this.checked = this.#checked;
+        this.previewed = this.#previewed;
         this.text = this.#text;
+    }
+
+    /**
+     * Lets a click anywhere on the card turn the preview on or off. The sample text becomes a
+     * button, so this also works with a keyboard and a screen reader.
+     */
+    #addPreviewButton(content) {
+        let button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'display';
+        button.dataset.tooltip = dp.text('font_preview');
+        button.setAttribute('aria-label', dp.text('font_preview_label', this.font.name));
+        content.querySelector('.display').replaceWith(button);
+
+        this.addEventListener('click', (event) => {
+            let isOtherControl = event.target.closest('a, dp-toggle, button:not(.display)');
+            let selection = getSelection();
+            let isSelectingText = !selection.isCollapsed && this.contains(selection.anchorNode);
+
+            if ( isOtherControl || isSelectingText ) {
+                return;
+            }
+            this.previewed = !this.previewed;
+            this.#send('font-preview');
+        });
     }
 
     /**
@@ -108,6 +142,19 @@ class FontCard extends HTMLElement {
         if ( this.#toggle ) {
             this.#toggle.checked = value;
         }
+    }
+
+    /**
+     * Whether the card is highlighted as the font being previewed. Needs the `previewable` attribute.
+     */
+    get previewed() {
+        return this.#previewed;
+    }
+
+    set previewed(value) {
+        this.#previewed = value;
+        this.classList.toggle('previewed', value);
+        this.querySelector('button.display')?.setAttribute('aria-pressed', value);
     }
 
     /**

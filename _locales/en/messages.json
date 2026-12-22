@@ -116,8 +116,14 @@
         "description": "Describes a layout button to screen readers"
     },
     "fonts_preview": {
-        "message": "Preview",
-        "description": "Label of the box for typing sample text"
+        "message": "Preview: $FONT$",
+        "description": "Above the box for typing sample text, with the font the box is shown in",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Arial"
+            }
+        }
     },
     "fonts_size": {
         "message": "Text Size",
@@ -356,6 +362,20 @@
     "font_use": {
         "message": "Use Font",
         "description": "Tooltip for the switch that chooses a font, so one to three words"
+    },
+    "font_preview": {
+        "message": "Preview Font",
+        "description": "Tooltip for a font's sample text, which shows the preview box in that font, so one to three words"
+    },
+    "font_preview_label": {
+        "message": "Preview $FONT$",
+        "description": "Describes the button that shows the preview box in a font to screen readers",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Arial"
+            }
+        }
     },
     "font_enable_label": {
         "message": "Enable $FONT$",

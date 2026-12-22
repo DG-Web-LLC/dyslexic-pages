@@ -51,7 +51,7 @@ Reusable parts are custom HTML elements. Each has a folder in `src/comp/` with o
 | Tag | What it is |
 |---|---|
 | `<dp-toggle>` | An on/off switch. With a `name`, only one per name can be on |
-| `<dp-font-card>` | A font with sample text and a switch to choose it. Add `compact` or `removable` |
+| `<dp-font-card>` | A font with sample text and a switch to choose it. Add `compact`, `removable` or `previewable` |
 | `<dp-reset-button>` | Asks first, runs the reset it is given, then reloads the settings |
 | `<dp-theme-select>` | The choice of theme for the popup and settings pages. Saves itself |
 | `<dp-to-top>` | A button that scrolls back to the top. Waits as a small tab at the right edge |

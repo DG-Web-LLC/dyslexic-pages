@@ -10,9 +10,11 @@ const sysFonts = fontsPage.querySelector('#sys-fonts');
 const loadButton = fontsPage.querySelector('#load-sys-fonts');
 const loadAnimation = fontsPage.querySelector('#loading-sys-fonts-icon');
 const preview = fontsPage.querySelector('#font-preview');
+const previewTitle = fontsPage.querySelector('#font-preview-title');
 
 // The tile of every font shown, by name in lower case. Two tiles for one font would share a selection.
 const tiles = new Map();
+let previewed = null; // The key in `tiles` of the font shown in the preview box, if one is chosen
 
 async function addFonts(fonts, container) {
     let current = await dp.font.getCurrent();
@@ -27,12 +29,38 @@ async function addFonts(fonts, container) {
         let tile = document.createElement('dp-font-card');
 
         tile.toggleAttribute('removable', container === otherFonts);
+        tile.toggleAttribute('previewable', true);
         tile.font = font;
         tile.text = preview.value;
         tile.checked = font.name === current.name;
+        tile.previewed = key === previewed;
         tiles.set(key, tile);
         container.append(tile);
     }
+}
+
+/**
+ * Names the font the preview box is shown in: the chosen one, or else the font in use.
+ */
+async function showPreviewName() {
+    let current = await dp.font.getCurrent();
+
+    previewTitle.textContent = dp.text('fonts_preview', tiles.get(previewed)?.font.name ?? current.name);
+}
+
+/**
+ * Shows the text in the preview box in this font, or in the page's own font if it is null.
+ */
+function setPreviewFont(font) {
+    previewed = font?.name.toLowerCase() ?? null;
+    tiles.forEach((tile, key) => { tile.previewed = key === previewed; });
+
+    if ( font ) {
+        preview.style.setProperty('font-family', `"${font.name}"`, 'important');
+    } else {
+        preview.style.removeProperty('font-family');
+    }
+    showPreviewName();
 }
 
 /**
@@ -46,6 +74,9 @@ async function removeFont(font) {
     await dp.font.removeUser(font);
     tiles.get(font.name.toLowerCase()).remove();
     tiles.delete(font.name.toLowerCase());
+    if ( previewed === font.name.toLowerCase() ) {
+        setPreviewFont(null);
+    }
 
     // Shows which font took over, if this was the default one
     let current = await dp.font.getCurrent();
@@ -55,11 +86,13 @@ async function removeFont(font) {
         currentTile.checked = true;
     }
     dp.font.showInPage(current);
+    showPreviewName();
     updateSearch();
     searchStatus.textContent = dp.text('fonts_removed', font.name);
     searchName.focus(); // The button is gone, so keyboard users continue from here
 }
 
+preview.placeholder = dp.font.sampleText; // The cards also show this until something is typed
 preview.addEventListener('input', () => {
     tiles.forEach((tile) => { tile.text = preview.value; });
     searchPreview.textContent = preview.value.trim() || dp.font.sampleText;
@@ -67,6 +100,10 @@ preview.addEventListener('input', () => {
 fontsPage.addEventListener('font-select', async (event) => {
     await dp.font.setCurrent(event.detail);
     dp.font.showInPage(event.detail);
+    showPreviewName();
+});
+fontsPage.addEventListener('font-preview', (event) => {
+    setPreviewFont(event.target.previewed ? event.detail : null);
 });
 fontsPage.addEventListener('font-remove', (event) => removeFont(event.detail));
 
@@ -178,6 +215,7 @@ fontsPage.querySelector('#reset-fonts').action = () => dp.settings.reset(['curre
 const current = await dp.font.getCurrent();
 
 dp.font.showInPage(current);
+await showPreviewName();
 await addFonts(await dp.font.fetch.available(), appFonts);
 // The current font may be a system font that is not on the user's list
 await addFonts([...await dp.font.fetch.user(), current], otherFonts);
