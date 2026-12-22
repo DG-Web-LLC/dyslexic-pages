@@ -132,6 +132,7 @@ form.addEventListener('submit', async (event) => {
     await showPages();
     status.textContent = dp.text(dp.pages.isPage(entry) ? 'pages_added_page' : 'pages_added_site', entry);
     address.value = '';
+    list.closest('dp-accordion').isOpen = true; // Shows the new entry
 });
 
 // Pages can also be saved from the popup while this page is open

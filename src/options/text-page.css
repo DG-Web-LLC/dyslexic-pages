@@ -12,6 +12,13 @@
     margin: 2em 0 0.5em;
     font-size: 1.3em;
 }
+/* Lines the text up with the section's heading */
+.text-page .accordion-content {
+    padding: 10px 25px;
+}
+.text-page .accordion-content > :first-child {
+    margin-top: 0;
+}
 .setting {
     display: flex;
     align-items: center;

@@ -1,3 +1,6 @@
+#pages dp-accordion {
+    margin-top: 2em;
+}
 #add-page > div {
     display: flex;
     gap: 10px;

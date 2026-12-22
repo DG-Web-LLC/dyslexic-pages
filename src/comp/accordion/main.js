@@ -11,6 +11,7 @@ if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
  *   <dp-accordion heading="System Fonts">...</dp-accordion>       starts closed
  *   <dp-accordion heading="System Fonts" open>...</dp-accordion>  starts open
  *
+ * The heading is an <h2>. Inside a section that already has one, add level="3" for a smaller <h3>.
  * Its `isOpen` property opens or closes it.
  */
 (() => {
@@ -25,7 +26,7 @@ class Accordion extends HTMLElement {
         }
 
         let summary = document.createElement('summary');
-        let heading = document.createElement('h2');
+        let heading = document.createElement(`h${this.getAttribute('level') ?? 2}`);
         let content = document.createElement('div');
 
         heading.textContent = this.getAttribute('heading');

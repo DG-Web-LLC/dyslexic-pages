@@ -16,9 +16,10 @@
         </div>
     </form>
     <p id="saved-pages-status" role="status"></p>
-    <h2 data-i18n="pages_saved"></h2>
-    <p id="no-saved-pages" hidden data-i18n="pages_empty"></p>
-    <ul id="saved-pages"></ul>
+    <dp-accordion data-i18n-heading="pages_saved" open>
+        <p id="no-saved-pages" hidden data-i18n="pages_empty"></p>
+        <ul id="saved-pages"></ul>
+    </dp-accordion>
     <h2 data-i18n="reset_this_page"></h2>
     <dp-reset-button id="reset-pages" data-i18n-label="pages_reset" data-i18n-question="pages_reset_confirm"></dp-reset-button>
 </div>
