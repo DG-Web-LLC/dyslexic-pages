@@ -155,7 +155,6 @@
     width: 100%;
     height: 2em;
     background: var(--slider-background-color2);
-    outline-color: var(--background-color);
     cursor: pointer;
     border-radius: 10px;
     transition: 0.5s;
@@ -166,7 +165,6 @@
     height: 2.5em;
     width: 2.5em;
     background: var(--slider-color2);
-    outline-color: var(--slider-background-color);
     border-radius: 50%;
 }
 .controls #font-size-slider::-moz-range-thumb {

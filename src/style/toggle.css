@@ -36,9 +36,6 @@
 .toggle input:checked + .slider {
     background-color: var(--slider-background-color);
 }
-.toggle input:focus + .slider {
-    box-shadow: 0 0 1px var(--slider-color);
-}
 .toggle input:checked + .slider:before {
     -webkit-transform: translateX(126%);
     -ms-transform: translateX(126%);

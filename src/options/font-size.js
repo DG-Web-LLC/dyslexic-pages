@@ -111,7 +111,8 @@ customSizeCombo.addEventListener('focusout', (e)=>{
 customSizeCombo.addEventListener('keyup', (e)=>{
     if (e.key == 'Enter')
     {
-        customSizeCombo.dispatchEvent(new Event('click'));
+        e.target.click();
+        customSizeCombo.focus();
     }
 });
 

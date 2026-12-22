@@ -10,6 +10,7 @@ dp.settings = {
     _cache: {},
     set: setSetting,
     get: getSetting,
+    reset: resetSettings,
 };
 
 /**
@@ -30,6 +31,13 @@ async function getSetting(name) {
 
 async function setSetting(name, value) {
     await dp.api.storage.sync.set({ [name]: value });
+}
+
+/**
+ * Removes every saved value, so the defaults apply again.
+ */
+async function resetSettings() {
+    await dp.api.storage.sync.clear();
 }
 
 })();

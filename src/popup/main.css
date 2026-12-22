@@ -37,16 +37,52 @@ body {
     height: 28px;
     width: auto;
 }
-.enable-area {
+.page-area {
+    padding: 0 8px 8px;
+}
+#apply-font {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 15px;
+    font: inherit;
+    font-weight: bold;
+    color: var(--slider-color);
+    background-color: var(--slider-background-color);
+    cursor: pointer;
+}
+#apply-font:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+#always {
+    margin: 8px 0 0;
+    padding: 0;
+    border: none;
+}
+#always legend {
+    padding: 0;
+    font-weight: bold;
+}
+#always label:not([hidden]) {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 8px;
+    padding: 4px 0;
     cursor: pointer;
 }
-.enable-area .toggle {
+#always .toggle {
     flex-shrink: 0;
+}
+#site-name {
+    overflow-wrap: anywhere;
+}
+#page-status {
+    margin: 8px 0 0;
+}
+#page-status:empty {
+    margin: 0;
 }
 .preview-area {
     height: fit-content;
@@ -55,6 +91,11 @@ body {
 }
 .preview-area .input {
     width: 100%;
+}
+/* The bar is white in both themes, so the focus ring is always dark */
+.preview-area .input:focus-visible {
+    outline-color: rgb(17, 27, 31);
+    outline-offset: -1px;
 }
 .body {
     flex: 1;

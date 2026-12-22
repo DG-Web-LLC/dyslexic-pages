@@ -12,7 +12,7 @@
     --scrollbar-color: rgb(59, 92, 106) rgb(17, 27, 31);
 }
 @media (prefers-color-scheme: light) {
-    :root {
+    :root:not([data-theme="dark"]) {
         --background-color: rgb(238, 250, 255);
         --font-color: rgb(29, 48, 55);
         --background-color2: rgb(206 240 255);
@@ -46,4 +46,16 @@ body {
 
 a {
     color: inherit;
+}
+
+/*
+ * Keyboard focus. The switches, menu and layout buttons hide their real input, so the ring
+ * goes on the part that is visible.
+ */
+:focus-visible,
+.toggle input:focus-visible + .slider,
+.menu-option input:focus-visible + span,
+.tile-option:has(input:focus-visible) {
+    outline: 3px solid var(--font-color);
+    outline-offset: 3px;
 }

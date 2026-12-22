@@ -4,21 +4,13 @@
 
 const body = document.querySelector('.body');
 const preview = document.querySelector('#preview');
-const enabled = document.querySelector('#enabled');
-
-function updateEnabledTooltip() {
-    enabled.parentElement.dataset.tooltip = enabled.checked ? 'Turn Off' : 'Turn On';
-}
 
 document.querySelector('#options-page').addEventListener('click', () => dp.api.runtime.openOptionsPage());
-preview.addEventListener('input', () => dp.fontCard.setText(preview.value));
-
-enabled.checked = await dp.settings.get('enabled');
-updateEnabledTooltip();
-enabled.addEventListener('change', () => {
-    updateEnabledTooltip();
-    return dp.settings.set('enabled', enabled.checked);
+document.querySelector('#help-page').addEventListener('click', async () => {
+    await dp.api.tabs.create({ url: dp.api.runtime.getURL('/src/options/index.html#support-page') });
+    window.close();
 });
+preview.addEventListener('input', () => dp.fontCard.setText(preview.value));
 
 const current = await dp.font.getCurrent();
 const fonts = await dp.font.fetch.available();

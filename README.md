@@ -11,10 +11,14 @@
 
 ## How a font reaches a page
 
-1. The popup and options pages save `enabled` and `current-font` to synced storage.
-2. `src/background/page-font.js` turns those into one `page-font` value in local storage.
-3. `src/content/main.js` reads it on every page and `src/content/main.css` applies it. Icons,
-   code and math keep their own fonts; the exceptions are listed in that stylesheet.
+1. Choosing a font saves `current-font` to synced storage. `src/background/page-font.js` turns
+   it into one `page-font` value in local storage, ready for pages to use.
+2. `src/content/main.js` runs on every page and shows the font only if the page or its website is
+   on the saved list (`src/pages.js`), or the popup button was pressed. The button's choice lasts
+   until the page is reloaded.
+3. Frames inside a page follow that page, through `src/background/frames.js`.
+4. `src/content/main.css` applies the font. Icons, code and math keep their own fonts; the
+   exceptions are listed in that stylesheet.
 
 ## Browsers
 

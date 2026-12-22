@@ -4,16 +4,20 @@
         <meta charset="utf-8">
         <title>Dyslexic Pages - Displays Web Pages in a Dyslexic Friendly Font</title>
         <link rel="stylesheet" href="/src/style/theme.css">
-        <link rel="stylesheet" href="/src/style/toggle.css">
         <link rel="stylesheet" href="/src/style/tooltip.css">
         <link rel="stylesheet" href="main.css">
         <link rel="stylesheet" href="fonts.css">
+        <link rel="stylesheet" href="pages.css">
         <script src="/src/main.js" defer></script>
         <script src="/src/settings.js" defer></script>
+        <script src="/src/pages.js" defer></script>
+        <script src="/src/comp/theme.js" defer></script>
         <script src="/src/font/loader.js" defer></script>
         <script src="/src/comp/font-card.js" defer></script>
         <script src="/src/comp/tooltip.js" defer></script>
         <script src="main.js" defer></script>
+        <script src="saved-pages.js" defer></script>
+        <script src="general.js" defer></script>
         <script src="fonts.js" defer></script>
         <script src="font-size.js" defer></script>
     </head>
@@ -25,25 +29,29 @@
                 </div>
                 <div class="menu">
                     <label class="menu-option">
-                        <input type="radio" name="menu-group">
+                        <input type="radio" name="menu-group" value="fonts-menu-page">
                         <span><p>Fonts</p></span>
                     </label>
                     <label class="menu-option">
-                        <input type="radio" name="menu-group">
+                        <input type="radio" name="menu-group" value="saved-pages-page">
+                        <span><p>Pages</p></span>
+                    </label>
+                    <label class="menu-option">
+                        <input type="radio" name="menu-group" value="general-page">
                         <span><p>General</p></span>
                     </label>
                     <label class="menu-option">
-                        <input type="radio" name="menu-group">
+                        <input type="radio" name="menu-group" value="about-page">
                         <span><p>About</p></span>
                     </label>
                     <label class="menu-option">
-                        <input type="radio" name="menu-group">
+                        <input type="radio" name="menu-group" value="support-page">
                         <span><p>Support</p></span>
                     </label>
                 </div>
             </div>
             <div class="right-panel">
-                <div class="menu-page">
+                <div class="menu-page" id="fonts-menu-page">
                     <div id="fonts-page">
                         <div class="header">
                             <h1 class="title">Dyslexic Pages Fonts</h1>
@@ -196,6 +204,92 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+                <div class="menu-page" id="saved-pages-page">
+                    <div class="text-page">
+                        <h1>Pages</h1>
+                        <p>Your font is applied automatically to the pages and websites in this list. For any other page, use the button in the Dyslexic Pages popup.</p>
+                        <form id="add-page">
+                            <label for="page-address">Type a website, such as example.com, or paste the address of one page</label>
+                            <div>
+                                <input id="page-address" type="text" autocomplete="off" spellcheck="false" required>
+                                <button class="text-button">Add</button>
+                            </div>
+                        </form>
+                        <p id="saved-pages-status" role="status"></p>
+                        <h2>Saved Pages</h2>
+                        <p id="no-saved-pages" hidden>You have not saved any pages yet.</p>
+                        <ul id="saved-pages"></ul>
+                    </div>
+                </div>
+                <div class="menu-page" id="general-page">
+                    <div class="text-page">
+                        <h1>General</h1>
+                        <h2 id="theme-title">Theme</h2>
+                        <p>Changes how Dyslexic Pages looks. It does not change web pages.</p>
+                        <fieldset class="choices" aria-labelledby="theme-title">
+                            <label><input type="radio" name="theme" value="system"> Same as browser</label>
+                            <label><input type="radio" name="theme" value="light"> Light</label>
+                            <label><input type="radio" name="theme" value="dark"> Dark</label>
+                        </fieldset>
+                        <h2>Reset</h2>
+                        <p>Puts every setting back to how it was when you installed Dyslexic Pages. This also clears your saved pages.</p>
+                        <button id="reset" class="text-button">Reset Settings</button>
+                    </div>
+                </div>
+                <div class="menu-page" id="about-page">
+                    <div class="text-page">
+                        <h1>About</h1>
+                        <p>Dyslexic Pages shows websites in a font that you find easier to read.</p>
+                        <p>Version <span class="version"></span></p>
+                        <h2>Your Privacy</h2>
+                        <p>Dyslexic Pages does not collect any data about you or the pages you visit.</p>
+                        <p>Your settings and the pages you save are kept in your browser. If you use browser sync, your browser copies them to your other devices.</p>
+                        <p>It needs access to websites so it can change their fonts.</p>
+                        <h2>Credits</h2>
+                        <p>OpenDyslexic was designed by <a href="https://opendyslexic.org/" target="_blank">Abbie Gonzalez</a>. It is free to use under the <a href="/resources/font/open-dyslexic/OFL.txt" target="_blank">SIL Open Font License</a>.</p>
+                        <p>Dyslexic Pages is made by <a href="https://www.dgwebllc.com/" target="_blank">DG Web LLC</a>. It is free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">GNU General Public License, version 3</a>.</p>
+                    </div>
+                </div>
+                <div class="menu-page" id="support-page">
+                    <div class="text-page">
+                        <h1>Support</h1>
+                        <h2>Common Problems</h2>
+                        <details>
+                            <summary>The font on a page did not change</summary>
+                            <ul>
+                                <li>Open the Dyslexic Pages popup and choose Apply to This Page. This lasts until you reload or leave the page.</li>
+                                <li>To apply the font every time, turn on an option under Apply automatically, or add the website to your <a href="#saved-pages-page">Pages</a> list.</li>
+                                <li>Reload the page. Pages that were open before you installed Dyslexic Pages need this once.</li>
+                                <li>Browsers do not let extensions change their own settings pages or their extension stores.</li>
+                                <li>Some websites block changes to parts of their pages.</li>
+                            </ul>
+                        </details>
+                        <details>
+                            <summary>Icons look like letters or boxes</summary>
+                            <p>Some websites use a font to draw their icons. Dyslexic Pages leaves the common ones alone, but it can miss some. Choose Remove from This Page in the popup to see the icons again, and tell us which website it was.</p>
+                        </details>
+                        <details>
+                            <summary>Text is cut off or does not fit</summary>
+                            <p>Some fonts are wider than others, and OpenDyslexic is one of the widest. Try another font on the <a href="#fonts-menu-page">Fonts</a> page.</p>
+                        </details>
+                        <details>
+                            <summary>A font on my computer is not listed</summary>
+                            <p>Some browsers cannot list every font. Type its name under Other Fonts on the <a href="#fonts-menu-page">Fonts</a> page to add it.</p>
+                        </details>
+                        <details>
+                            <summary>My font works on one computer but not another</summary>
+                            <p>Fonts from your computer only work where they are installed. OpenDyslexic comes with Dyslexic Pages, so it works everywhere.</p>
+                        </details>
+                        <h2>Get Help</h2>
+                        <p>Contact us through <a href="https://www.dgwebllc.com/" target="_blank">dgwebllc.com</a>. Tell us the address of the website, what went wrong, and these details:</p>
+                        <dl class="details-list">
+                            <dt>Dyslexic Pages version</dt>
+                            <dd class="version"></dd>
+                            <dt>Browser</dt>
+                            <dd id="browser-details"></dd>
+                        </dl>
                     </div>
                 </div>
             </div>

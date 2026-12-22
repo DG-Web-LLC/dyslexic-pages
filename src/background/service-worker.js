@@ -9,5 +9,6 @@ importScripts(
     "/src/settings.js",
     "/src/font/loader.js",
     "/src/background/context-menu.js",
-    "/src/background/page-font.js"
+    "/src/background/page-font.js",
+    "/src/background/frames.js"
 );

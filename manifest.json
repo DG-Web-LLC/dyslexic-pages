@@ -43,7 +43,8 @@
             "src/settings.js",
             "src/font/loader.js",
             "src/background/context-menu.js",
-            "src/background/page-font.js"
+            "src/background/page-font.js",
+            "src/background/frames.js"
         ]
     },
     "content_scripts": [
@@ -56,6 +57,7 @@
             ],
             "js": [
                 "src/main.js",
+                "src/pages.js",
                 "src/font/loader.js",
                 "src/content/main.js"
             ],
