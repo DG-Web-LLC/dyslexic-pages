@@ -63,6 +63,7 @@ backupFile.addEventListener('change', async () => {
     if ( confirm(dp.text('general_backup_confirm')) ) {
         try {
             await dp.backup.restore(await file.text());
+            await dp.font.prune();
             sessionStorage.setItem(LOADED, 'true');
             location.reload();
         } catch {

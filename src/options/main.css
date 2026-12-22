@@ -88,6 +88,9 @@ body {
     margin: 0;
     background-color: inherit;
 }
+.menu-page:focus {
+    outline: none;
+}
 .center-content {
     text-align: center;
 }

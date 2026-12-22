@@ -117,7 +117,7 @@ class FontCard extends HTMLElement {
         let names = (await dp.font.fetch.origins(this.font.name)).map(({ product, optional }) =>
             optional ? dp.text('font_origin_optional', product) : product);
 
-        if ( this.font['font-faces']?.length > 0 ) {
+        if ( this.font['font-faces']?.some((face) => face.src) ) {
             names.unshift(dp.text('name')); // The extension includes the font's files
         }
         if ( names.length > 0 ) {

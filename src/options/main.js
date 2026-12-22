@@ -34,26 +34,38 @@ function getPage(id) {
 
 /**
  * Each menu option's value is the id of its page. The address keeps the open page, so a
- * reload returns to it and other pages can link to it, such as index.html#support.
+ * reload returns to it and other pages can link to it, such as index.html#support. A page inside
+ * another one has no menu option, so its data-parent names the one to select.
  */
 function openPage(id) {
     if ( !document.getElementById(id)?.classList.contains('menu-page') ) {
         id = menuPages[0].id;
     }
 
+    let menuId = document.getElementById(id).dataset.parent ?? id;
+
     menuPages.forEach((page) => { page.style.display = page.id === id ? 'block' : 'none'; });
-    menuOptions.forEach((option) => { option.checked = option.value === id; });
+    menuOptions.forEach((option) => { option.checked = option.value === menuId; });
+    document.querySelector('.right-panel').scrollTop = 0;
 }
 
 menuOptions.forEach((option) => {
-    option.addEventListener('change', () => {
+    // Not "change", as the option is already selected while a page inside it is open
+    option.addEventListener('click', () => {
         history.replaceState(null, '', `#${option.value}`);
         openPage(option.value);
-        document.querySelector('.right-panel').scrollTop = 0;
     });
 });
 
-window.addEventListener('hashchange', () => openPage(location.hash.slice(1)));
+window.addEventListener('hashchange', () => {
+    openPage(location.hash.slice(1));
+
+    // The link that was used is now hidden, so keyboard users continue from the new page
+    let page = [...menuPages].find((page) => page.style.display === 'block');
+
+    page.tabIndex = -1;
+    page.focus({ preventScroll: true });
+});
 openPage(location.hash.slice(1));
 
 })();

@@ -1,0 +1,43 @@
+<div class="text-page">
+    <p><a href="#fonts" data-i18n="install_back"></a></p>
+    <h1 data-i18n="install_title"></h1>
+
+    <h2 data-i18n="install_computer"></h2>
+    <form id="font-search">
+        <label for="font-name" data-i18n="install_computer_help"></label>
+        <div class="field">
+            <input id="font-name" type="text" maxlength="100" autocomplete="off" spellcheck="false">
+            <button id="add-font" class="text-button" disabled data-i18n="install_add"></button>
+        </div>
+        <p id="font-name-preview" class="sample" hidden></p>
+        <p id="font-name-status" role="status"></p>
+    </form>
+
+    <h2 data-i18n="install_file"></h2>
+    <p data-i18n="install_file_help"></p>
+    <button id="choose-font-file" class="text-button" type="button" data-i18n="install_file_choose"></button>
+    <input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+    <form id="font-file-form" hidden>
+        <label for="font-file-name" data-i18n="install_file_name"></label>
+        <div class="field">
+            <input id="font-file-name" type="text" maxlength="100" autocomplete="off" spellcheck="false">
+            <button class="text-button" data-i18n="install_add"></button>
+        </div>
+        <p id="font-file-preview" class="sample"></p>
+    </form>
+    <p id="font-file-status" role="status"></p>
+
+    <h2 data-i18n="install_web"></h2>
+    <p data-i18n="install_web_help"></p>
+    <form id="font-web-form">
+        <label class="server"><span data-i18n="install_web_server"></span> <select id="font-server"></select></label>
+        <a id="font-server-site" target="_blank" data-i18n="install_web_browse"></a>
+        <label for="font-web-name" data-i18n="install_web_name"></label>
+        <div class="field">
+            <input id="font-web-name" type="text" maxlength="100" list="font-web-names" autocomplete="off" spellcheck="false">
+            <button class="text-button" data-i18n="install_add"></button>
+        </div>
+        <datalist id="font-web-names"></datalist>
+        <p id="font-web-status" role="status"></p>
+    </form>
+</div>

@@ -5,7 +5,8 @@ if ( typeof dp === 'undefined' || typeof dp.settings === 'undefined' || typeof d
 }
 
 /**
- * Turns every saved setting into text for a file, and back.
+ * Turns every saved setting into text for a file, and back. The files of installed fonts are not
+ * included, as they can be large.
  */
 (() => {
 
@@ -26,7 +27,8 @@ function isFont(value) {
     return typeof value === 'object' && value !== null
         && isText(value.name) && value.name.trim() !== '' && !/["\\\p{Cc}]/u.test(value.name)
         && isText(value.author?.name) && isText(value.author?.link)
-        && (value.author.link === '' || /^https?:\/\//.test(value.author.link));
+        && (value.author.link === '' || /^https?:\/\//.test(value.author.link))
+        && (value.source === undefined || isText(value.source) && /^https?:\/\//.test(value.source));
 }
 
 // What each setting may contain. A new setting also has to be added here.

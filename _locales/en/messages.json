@@ -129,21 +129,13 @@
         "message": "Text Size",
         "description": "Tooltip for the size of the sample text, so one to three words"
     },
-    "fonts_application": {
-        "message": "Application Fonts",
-        "description": "Heading above the fonts that come with Dyslexic Pages"
+    "fonts_installed": {
+        "message": "Installed Fonts",
+        "description": "Heading of the fonts that come with the extension or that the user added"
     },
-    "fonts_other": {
-        "message": "Other Fonts",
-        "description": "Heading above the fonts the user added by name"
-    },
-    "fonts_search": {
-        "message": "Type the name of any font installed on this computer",
-        "description": "Label of the box for typing a font name"
-    },
-    "fonts_add": {
-        "message": "Add Font",
-        "description": "Button that adds the font whose name was typed"
+    "fonts_install": {
+        "message": "Install Font",
+        "description": "Button that opens the page for adding fonts"
     },
     "fonts_system": {
         "message": "System Fonts",
@@ -241,6 +233,10 @@
         "message": "Your settings and the pages you save are kept in your browser. If you use browser sync, your browser copies them to your other devices.",
         "description": "Privacy text"
     },
+    "about_privacy_fonts": {
+        "message": "If you install a font from the web, that font website sees the font's name and your internet address when it is downloaded. This only happens when you choose Add Font.",
+        "description": "Part of the privacy text"
+    },
     "about_privacy_access": {
         "message": "It needs access to websites so it can change their fonts.",
         "description": "Privacy text"
@@ -314,7 +310,7 @@
         "description": "A common problem. Opens to show the answer"
     },
     "support_not_listed_answer": {
-        "message": "Some browsers cannot list every font. Type its name under Other Fonts on the <1>Fonts</1> page to add it.",
+        "message": "Some browsers cannot list every font. Choose Install Font on the <1>Fonts</1> page, then type its name to add it.",
         "description": "An answer to a common problem. Keep the numbered tags around the words that are links"
     },
     "support_other_computer": {
@@ -322,7 +318,7 @@
         "description": "A common problem. Opens to show the answer"
     },
     "support_other_computer_answer": {
-        "message": "Fonts from your computer only work where they are installed. OpenDyslexic comes with Dyslexic Pages, so it works everywhere.",
+        "message": "Fonts from your computer only work where they are installed. Fonts you added from a file or the web stay in one browser, so add them again on each one. OpenDyslexic comes with Dyslexic Pages, so it works everywhere.",
         "description": "An answer to a common problem"
     },
     "support_help": {
@@ -412,16 +408,6 @@
     "popup_unavailable": {
         "message": "The font cannot be changed here. If this is a normal web page, reload it and try again.",
         "description": "Shown for pages that extensions cannot change"
-    },
-    "fonts_already_listed": {
-        "message": "$FONT$ is already on this page.",
-        "description": "Shown when a typed font is already in the list",
-        "placeholders": {
-            "font": {
-                "content": "$1",
-                "example": "Arial"
-            }
-        }
     },
     "pages_other_font": {
         "message": "Other font…",
@@ -547,16 +533,6 @@
         "message": "Automatic",
         "description": "Choice that shows as many columns as fit"
     },
-    "fonts_added": {
-        "message": "Added $FONT$",
-        "description": "Shown after a font was added",
-        "placeholders": {
-            "font": {
-                "content": "$1",
-                "example": "Verdana"
-            }
-        }
-    },
     "fonts_removed": {
         "message": "Removed $FONT$",
         "description": "Shown after a font was removed",
@@ -576,10 +552,6 @@
                 "example": "Verdana"
             }
         }
-    },
-    "fonts_save_error": {
-        "message": "This font could not be saved. Your list may be full.",
-        "description": "Shown when a font cannot be added"
     },
     "to_top": {
         "message": "Back to Top",
@@ -614,8 +586,12 @@
         "description": "Button that resets only the settings on the Fonts page"
     },
     "fonts_reset_confirm": {
-        "message": "Reset your default font and layout, and remove the fonts you added? Your saved pages keep their own fonts.",
+        "message": "This deletes the fonts you installed, and resets your default font and layout. Your saved pages keep their own fonts. Reset fonts?",
         "description": "Asks before resetting the Fonts page"
+    },
+    "fonts_reset_tip": {
+        "message": "Deletes Installed Fonts",
+        "description": "Tooltip for the Reset Fonts button, so one to three words"
     },
     "reset_this_page": {
         "message": "Reset This Page",
@@ -722,7 +698,7 @@
         "description": "Heading above the buttons for saving and loading a settings file"
     },
     "general_backup_help": {
-        "message": "Save your settings to a file, to keep a copy or move them to another browser. The file lists your saved pages, so only share it with people you trust.",
+        "message": "Save your settings to a file, to keep a copy or move them to another browser. The file lists your saved pages, so only share it with people you trust. Font files are not included.",
         "description": "Explains saving and loading a settings file"
     },
     "general_backup_save": {
@@ -752,5 +728,125 @@
     "reset_backup": {
         "message": "You can <1>save your settings</1> to a file first.",
         "description": "Follows the warning on the Reset page. Keep the numbered tags around the words that are a link"
+    },
+    "install_back": {
+        "message": "Back to Fonts",
+        "description": "Link to the Fonts page"
+    },
+    "install_title": {
+        "message": "Install a Font",
+        "description": "Page title"
+    },
+    "install_computer": {
+        "message": "From This Computer",
+        "description": "Heading"
+    },
+    "install_computer_help": {
+        "message": "Type the name of any font installed on this computer",
+        "description": "Label of the box for a font name"
+    },
+    "install_add": {
+        "message": "Add Font",
+        "description": "Button"
+    },
+    "install_file": {
+        "message": "From a File",
+        "description": "Heading"
+    },
+    "install_file_help": {
+        "message": "Use a font file you have downloaded. It can be a TTF, OTF, WOFF or WOFF2 file of up to 4 MB.",
+        "description": "Explains the button below it"
+    },
+    "install_file_choose": {
+        "message": "Choose File",
+        "description": "Button that opens the file window"
+    },
+    "install_file_name": {
+        "message": "Name for this font",
+        "description": "Label of the box for the name to show"
+    },
+    "install_web": {
+        "message": "From the Web",
+        "description": "Heading"
+    },
+    "install_web_help": {
+        "message": "The font is downloaded once and kept in this browser. Web pages that use it do not contact the font website.",
+        "description": "Explains the form below it"
+    },
+    "install_web_server": {
+        "message": "Font website:",
+        "description": "Label of the list of websites, such as Google Fonts"
+    },
+    "install_web_browse": {
+        "message": "See its fonts",
+        "description": "Link to the chosen font website"
+    },
+    "install_web_name": {
+        "message": "Type the name of a font, such as Lexend",
+        "description": "Label of the box for a font name"
+    },
+    "install_web_loading": {
+        "message": "Downloading…",
+        "description": "Shown while a font is downloaded"
+    },
+    "install_added": {
+        "message": "Added $FONT$. You can choose it on the Fonts page.",
+        "description": "Shown after adding a font",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "install_error_listed": {
+        "message": "$FONT$ is already on the Fonts page.",
+        "description": "Shown if the font was added before",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "install_error_file": {
+        "message": "$FONT$ could not be read. It may be damaged or not a supported font.",
+        "description": "Shown for a file that is not a font",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "install_error_size": {
+        "message": "$FONT$ is too large to install. Try installing it on your computer instead.",
+        "description": "Shown if the font has too much data",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "install_error_web": {
+        "message": "$FONT$ could not be downloaded. Check its name and your internet connection.",
+        "description": "Shown if the font website did not send the font",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
+    },
+    "install_error_save": {
+        "message": "$FONT$ could not be saved. Your list or the browser's storage may be full.",
+        "description": "Shown if saving the font failed",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Lexend"
+            }
+        }
     }
 }

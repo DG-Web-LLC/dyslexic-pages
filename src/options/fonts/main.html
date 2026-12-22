@@ -71,26 +71,18 @@
         <label class="font-size-slider" data-i18n-data-tooltip="fonts_size">
             <input id="font-size-slider" type="range" min="8" max="300" value="32">
         </label>
-        <dp-reset-button id="reset-fonts" data-i18n-label="fonts_reset" data-i18n-question="fonts_reset_confirm"></dp-reset-button>
+        <div class="install">
+            <a class="text-button" href="#install-font" data-i18n="fonts_install"></a>
+            <p id="font-status" role="status"></p>
+        </div>
+        <dp-reset-button id="reset-fonts" data-i18n-label="fonts_reset" data-i18n-tip="fonts_reset_tip" data-i18n-question="fonts_reset_confirm"></dp-reset-button>
     </div>
     <div class="content custom-scroll-bar">
-        <div id="app-fonts" class="font-tiles">
-            <h2 class="title" data-i18n="fonts_application"></h2>
-        </div>
-        <div id="other-fonts" class="font-tiles">
-            <h2 class="title" data-i18n="fonts_other"></h2>
-            <form id="font-search">
-                <label for="font-name" data-i18n="fonts_search"></label>
-                <div>
-                    <input id="font-name" type="text" maxlength="100" autocomplete="off" spellcheck="false">
-                    <button id="add-font" disabled data-i18n="fonts_add"></button>
-                </div>
-                <p id="font-status" role="status"></p>
-                <p id="font-name-preview" hidden></p>
-            </form>
-        </div>
-        <div id="sys-fonts" class="font-tiles">
-            <h2 class="title" data-i18n="fonts_system"></h2>
+        <dp-accordion data-i18n-heading="fonts_installed" open>
+            <div id="installed-fonts" class="font-tiles"></div>
+        </dp-accordion>
+        <dp-accordion data-i18n-heading="fonts_system">
+            <div id="sys-fonts" class="font-tiles"></div>
             <div class="center-content" id="load-sys-fonts-container">
                 <input id="load-sys-fonts" type="button" data-i18n-value="fonts_load">
                 <svg id="loading-sys-fonts-icon" viewBox="0 0 700 500" aria-hidden="true">
@@ -159,6 +151,6 @@
                     </circle>
                 </svg>
             </div>
-        </div>
+        </dp-accordion>
     </div>
 </div>

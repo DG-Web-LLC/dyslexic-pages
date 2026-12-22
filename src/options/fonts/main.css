@@ -91,14 +91,8 @@
     --tile-width: calc(var(--preview-size, 32px) * 12.5 + 48px);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, max(18em, var(--tile-width))), 1fr));
 }
-#fonts-page .font-tiles .title {
-    text-align: center;
-    font-size: 2.3em;
-    grid-column: 1 / -1;
-}
-#font-name-preview {
-    font-size: var(--preview-size, 32px);
-    overflow: hidden;
+#font-status:empty {
+    display: none;
 }
 #load-sys-fonts {
     height: 100px;
@@ -118,9 +112,6 @@
     width: 60%;
     height: 200px;
     display: none;
-}
-#load-sys-fonts-container {
-    grid-column: 1 / -1;
 }
 .controls .font-preview {
     display: block;
@@ -197,43 +188,22 @@
     border-radius: 50%;
 }
 
-#reset-fonts {
+#fonts-page .install {
     clear: both;
     padding-top: 30px;
 }
-
-/* Font search */
-#font-search {
-    grid-column: 1 / -1;
-    padding: 0 24px;
+#fonts-page .install .text-button {
+    display: inline-block;
+    text-decoration: none;
 }
-#font-search > div {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
+#reset-fonts {
+    padding-top: 20px;
 }
-#font-name, #add-font {
-    font: inherit;
-    font-size: 20px;
-    padding: 8px 15px;
-    border-radius: 15px;
-    border: 2px solid var(--font-color);
-    color: var(--font-color);
-    background-color: var(--background-color2);
-}
-#font-name {
-    flex: 1;
-    min-width: 0;
-}
-#add-font {
-    cursor: pointer;
-}
-#add-font:disabled {
-    cursor: default;
-    opacity: 0.6;
-}
+/* Like the title, this wraps instead of making the column wider */
 #font-status {
-    min-height: 1.5em;
+    width: 0;
+    min-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 /* Icons */

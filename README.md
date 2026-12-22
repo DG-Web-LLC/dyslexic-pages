@@ -27,6 +27,16 @@
 cards show it as "Comes with". Each entry has a `source` link to the publisher's own list. A font that
 is on none of them shows nothing, rather than a guess.
 
+Users can add more on the Install Font page, through `src/font/install.js`:
+
+- **From the computer:** only the name is saved, as the browser already has the font.
+- **From a file or a font website:** the files are kept in local storage, and the font's name in synced
+  storage. Google Fonts and Bunny Fonts are supported; to add another with the same kind of address,
+  add it to `SERVERS`. A font is downloaded once, so web pages never contact the font website.
+
+`resources/font/google-fonts.json` lists the names to suggest. It comes from
+<https://fonts.google.com/metadata/fonts>. Newer fonts that are not on it can still be typed.
+
 ## Settings pages
 
 `src/options/index.html` has only the menu and an empty element for each page. Every page has a
@@ -37,7 +47,8 @@ folder in `src/options/` with the same name as its id:
 - `main.js`: its logic, starting with `await dp.options.getPage('<id>')`, which adds the HTML
 
 To add a page, create its folder, then add its menu option, empty element, stylesheet and script to
-`index.html`. Styles shared by the text pages are in `text-page.css`.
+`index.html`. A page without a menu option, such as `install-font`, needs `data-parent` on its empty
+element, with the id of the page it belongs to. Styles shared by the text pages are in `text-page.css`.
 
 A page with settings has a `<dp-reset-button>` that resets only its own. The Reset page clears
 everything, so also list new settings there. Settings that can be saved to a file are checked in
@@ -50,6 +61,7 @@ Reusable parts are custom HTML elements. Each has a folder in `src/comp/` with o
 
 | Tag | What it is |
 |---|---|
+| `<dp-accordion>` | A section that opens and closes when its heading is clicked |
 | `<dp-toggle>` | An on/off switch. With a `name`, only one per name can be on |
 | `<dp-font-card>` | A font with sample text and a switch to choose it. Add `compact`, `removable` or `previewable` |
 | `<dp-reset-button>` | Asks first, runs the reset it is given, then reloads the settings |

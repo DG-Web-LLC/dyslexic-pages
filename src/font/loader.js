@@ -18,11 +18,13 @@ dp.font = {
         available: fetchAvailableFonts,
         choices: fetchFontChoices,
         user: fetchUserFonts,
+        installed: fetchInstalledFonts,
         pagesUsing: fetchPagesUsing,
         system: fetchSystemFont,
         origins: fetchFontOrigins,
     },
     add: addFont,
+    unload: unloadFont,
     addUser: addUserFont,
     removeUser: removeUserFont,
     attach: attachFont,
@@ -86,20 +88,37 @@ async function fetchFontChoices() {
 }
 
 /**
- * Lists the fonts the user added by name.
+ * Lists the fonts the user added, with their font-faces if they have files in this browser.
  */
-function fetchUserFonts() {
-    return dp.settings.get('user-fonts');
+async function fetchUserFonts() {
+    let installed = await fetchInstalledFonts();
+
+    return (await dp.settings.get('user-fonts')).map((font) => ({ ...font, 'font-faces': installed[font.name] ?? [] }));
 }
 
 /**
- * Adds a font installed on this computer to the user's list.
+ * The font-faces of each font installed with src/font/install.js, by the font's name.
+ */
+async function fetchInstalledFonts() {
+    return (await dp.api.storage.local.get('installed-fonts'))['installed-fonts'] ?? {};
+}
+
+/**
+ * Saves the user's list. Font-faces are left out, as synced storage is small.
+ */
+async function saveUserFonts(fonts) {
+    await dp.settings.set('user-fonts', fonts.map(({ name, author, source }) => (source ? { name, author, source } : { name, author })));
+}
+
+/**
+ * Adds a font to the user's list. It is either installed on this computer, or its files are
+ * saved by src/font/install.js.
  */
 async function addUserFont(font) {
     let fonts = await fetchUserFonts();
 
     if ( !fonts.some((other) => other.name === font.name) ) {
-        await dp.settings.set('user-fonts', [...fonts, { name: font.name, author: font.author }]);
+        await saveUserFonts([...fonts, font]);
     }
 }
 
@@ -122,7 +141,7 @@ async function removeUserFont(font) {
     if ( (await getCurrentFont()).name === font.name ) {
         await dp.settings.reset('current-font');
     }
-    await dp.settings.set('user-fonts', fonts.filter((other) => other.name !== font.name));
+    await saveUserFonts(fonts.filter((other) => other.name !== font.name));
 }
 
 async function fetchSystemFont(fontName = null, refresh = false) {
@@ -189,25 +208,57 @@ async function fetchFontOrigins(fontName) {
 }
 
 /**
- * Makes a bundled font usable in the current document. The browser only downloads each
- * font-face once some text needs it. Fonts without font-faces are expected to be installed
- * on the system, so there is nothing to add.
+ * Reads the files of an installed font. Each one is only read once, even if several faces use it.
+ *
+ * @returns {Promise<Map<string, Uint8Array>>} by the file's key in local storage
  */
-function addFont(font) {
-    if ( dp.font._loaded[font.name] ) {
+async function fetchFiles(faces) {
+    let files = await dp.api.storage.local.get([...new Set(faces.map((face) => face.file))]);
+
+    return new Map(Object.entries(files).map(([key, text]) => [key, Uint8Array.from(atob(text), (char) => char.charCodeAt(0))]));
+}
+
+/**
+ * Makes a bundled or installed font usable in the current document. The browser only downloads
+ * each bundled font-face once some text needs it. Fonts without font-faces are expected to be on
+ * the system, so there is nothing to add.
+ */
+async function addFont(font) {
+    let faces = font['font-faces'] ?? [];
+
+    if ( faces.length === 0 || dp.font._loaded[font.name] ) {
         return;
     }
-    dp.font._loaded[font.name] = true;
 
-    for ( let face of font['font-faces'] ?? [] ) {
-        let src = face.src.map((item) => `url("${dp.api.runtime.getURL(item.url)}") format("${item.format}")`);
+    let loaded = dp.font._loaded[font.name] = [];
+    let files = faces.some((face) => face.file) ? await fetchFiles(faces) : new Map();
 
-        document.fonts.add(new FontFace(face['font-family'], src.join(', '), {
-            style: face.style,
-            weight: face.weight,
-            display: 'swap'
-        }));
+    for ( let face of faces ) {
+        // The data itself is used for files, as a website's rules could block any address for it
+        let src = face.file
+            ? files.get(face.file)
+            : face.src.map((item) => `url("${dp.api.runtime.getURL(item.url)}") format("${item.format}")`).join(', ');
+
+        if ( src && dp.font._loaded[font.name] === loaded ) {
+            let fontFace = new FontFace(face['font-family'], src, {
+                style: face.style ?? 'normal',
+                weight: face.weight ?? 'normal',
+                unicodeRange: face['unicode-range'] ?? 'U+0-10FFFF',
+                display: 'swap'
+            });
+
+            loaded.push(fontFace);
+            document.fonts.add(fontFace);
+        }
     }
+}
+
+/**
+ * Undoes addFont, so another font can use the name.
+ */
+function unloadFont(font) {
+    dp.font._loaded[font.name]?.forEach((face) => document.fonts.delete(face));
+    delete dp.font._loaded[font.name];
 }
 
 /**

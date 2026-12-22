@@ -9,6 +9,8 @@ if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
  * Set its `action` property to an async function that does the reset. It needs an id.
  *
  *   <dp-reset-button id="reset-fonts" label="Reset Fonts" question="Reset your fonts?"></dp-reset-button>
+ *
+ * An optional `tip` attribute gives the button a tooltip.
  */
 (() => {
 
@@ -28,6 +30,9 @@ class ResetButton extends HTMLElement {
         button.type = 'button';
         button.className = 'text-button';
         button.textContent = this.getAttribute('label');
+        if ( this.hasAttribute('tip') ) {
+            button.dataset.tooltip = this.getAttribute('tip');
+        }
         button.addEventListener('click', () => this.#reset(status));
         status.setAttribute('role', 'status');
         this.append(button, status);

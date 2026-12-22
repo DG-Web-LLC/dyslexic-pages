@@ -1,0 +1,44 @@
+dp-accordion {
+    display: block;
+    margin-bottom: 20px;
+}
+dp-accordion > details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 25px;
+    border-radius: 25px;
+    list-style: none;
+    background-color: var(--background-color2);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+dp-accordion > details > summary::-webkit-details-marker {
+    display: none;
+}
+dp-accordion > details > summary:hover {
+    background-color: var(--background-color4);
+}
+dp-accordion > details > summary > h2 {
+    margin: 0;
+    font-size: 1.6em;
+}
+/* The arrow points down while closed and up while open */
+dp-accordion > details > summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.8em;
+    height: 0.8em;
+    margin: 0 5px;
+    border: solid var(--font-color);
+    border-width: 0 3px 3px 0;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.3s;
+}
+dp-accordion > details[open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+}
+dp-accordion .accordion-content {
+    padding: 15px 0;
+}
