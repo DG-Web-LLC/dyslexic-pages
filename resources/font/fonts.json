@@ -5,7 +5,10 @@
     },
     {
         "def": "open-dyslexic/font-def.json",
-        "license": "open-dyslexic/OLF.txt"
+        "license": "open-dyslexic/OFL.txt"
+    },
+    {
+        "def": "arial/font-def.json"
     },
     {
         "def": "sylexida-sans-medium/font-def.json",

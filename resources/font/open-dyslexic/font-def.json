@@ -15,19 +15,16 @@
             "font-family": "Open Dyslexic",
             "src": [
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Regular.eot"
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Regular.woff2",
+                    "format": "woff2"
                 },
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Regular.otf",
-                    "format": "opentype"
-                },
-                {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Regular.woff",
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Regular.woff",
                     "format": "woff"
                 },
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Regular.woff2",
-                    "format": "woff2"
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Regular.otf",
+                    "format": "opentype"
                 }
             ],
             "style": "normal",
@@ -42,19 +39,16 @@
             "font-family": "Open Dyslexic",
             "src": [
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold.eot"
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Bold.woff2",
+                    "format": "woff2"
                 },
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold.otf",
-                    "format": "opentype"
-                },
-                {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold.woff",
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Bold.woff",
                     "format": "woff"
                 },
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold.woff2",
-                    "format": "woff2"
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Bold.otf",
+                    "format": "opentype"
                 }
             ],
             "style": "normal",
@@ -69,19 +63,16 @@
             "font-family": "Open Dyslexic",
             "src": [
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Italic.eot"
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Italic.woff2",
+                    "format": "woff2"
                 },
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Italic.otf",
-                    "format": "opentype"
-                },
-                {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Italic.woff",
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Italic.woff",
                     "format": "woff"
                 },
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Italic.woff2",
-                    "format": "woff2"
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Italic.otf",
+                    "format": "opentype"
                 }
             ],
             "style": "italic",
@@ -96,19 +87,16 @@
             "font-family": "Open Dyslexic",
             "src": [
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold-Italic.eot"
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Bold-Italic.woff2",
+                    "format": "woff2"
                 },
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold-Italic.otf",
-                    "format": "opentype"
-                },
-                {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold-Italic.woff",
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Bold-Italic.woff",
                     "format": "woff"
                 },
                 {
-                    "url": "/fonts/open-dyslexic/OpenDyslexic-Bold-Italic.woff2",
-                    "format": "woff2"
+                    "url": "/resources/font/open-dyslexic/OpenDyslexic-Bold-Italic.otf",
+                    "format": "opentype"
                 }
             ],
             "style": "italic",

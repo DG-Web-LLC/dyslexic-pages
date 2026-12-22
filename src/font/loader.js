@@ -8,14 +8,18 @@ if ( typeof dp === 'undefined' ) {
 
 dp.font = {
     _cache: {},
+    _loaded: {},
     fetch: {
         local: fetchLocalFont,
+        available: fetchAvailableFonts,
         user: fetchUserFont,
         system: fetchSystemFont,
     },
     add: addFont,
     attach: attachFont,
-    detect: detachFont,
+    detach: detachFont,
+    getCurrent: getCurrentFont,
+    setCurrent: setCurrentFont,
 };
 
 async function fetchLocalFont(fontName = null, refresh = false) {
@@ -43,6 +47,15 @@ async function fetchLocalFont(fontName = null, refresh = false) {
     else {
         
     }
+}
+
+/**
+ * Lists the bundled fonts that can be used, leaving out definitions with no font-faces yet.
+ */
+async function fetchAvailableFonts() {
+    let fonts = Object.values(await fetchLocalFont());
+
+    return fonts.filter((font) => font.system || font['font-faces'].length > 0);
 }
 
 async function fetchUserFont(fontName = null, refresh = false) {
@@ -80,52 +93,42 @@ async function fetchSystemFont(fontName = null, refresh = false) {
     }
 }
 
-async function addFont(font) {
-    if ( !document.fonts.check(`12px ${font.name}`) && typeof font['font-faces'] !== 'undefined' ) {
-        for ( let idx in font['font-faces'] ) {
-            let fInfo =  font['font-faces'][idx];
-            let src = [
-                `local("${fInfo['font-family']}")`
-            ];
+/**
+ * Loads a bundled font into the current document. Fonts without font-faces are
+ * expected to be installed on the system, so there is nothing to load.
+ */
+function addFont(font) {
+    dp.font._loaded[font.name] ??= Promise.all((font['font-faces'] ?? []).map(async (face) => {
+        let src = face.src.map((item) => `url("${dp.api.runtime.getURL(item.url)}") format("${item.format}")`);
+        let fontFace = new FontFace(face['font-family'], src.join(', '), {
+            style: face.style,
+            weight: face.weight
+        });
 
-            for ( let key in fInfo['src'] ) {
-                let item = fInfo['src'][key];
-                let str = `url("${item['url']}")`;
+        document.fonts.add(await fontFace.load());
+    }));
 
-                if ( typeof item['format'] !== 'undefined' ) {
-                    str + ` format("${item['format']}")`;
-                }
-
-                src.push(str)
-            }
-
-            let fontFace = new FontFace(
-                fInfo['font-family'],
-                src.join(', '),
-                {
-                    style: fInfo['style'],
-                    weight: fInfo['weight']
-                }
-            );
-
-            await fontFace.load();
-            document.fonts.add(fontFace);
-        }
-    }
-
-    return document.fonts.check(`12px ${font.name}`);
+    return dp.font._loaded[font.name];
 }
 
-async function attachFont(font, element = document) {
-    if ( (await dp.font.add(font)) ) {
-        element.style.setProperty('fontFamily', font.name, 'important');
-    }
+async function attachFont(font, element = document.documentElement) {
+    await dp.font.add(font);
+    element.style.setProperty('font-family', `"${font.name}"`, 'important');
 }
 
-async function detachFont(element = document) {
-    if ( (await dp.font.add(font)) ) {
-        element.style.removeProperty('fontFamily'); 
-    }
+function detachFont(element = document.documentElement) {
+    element.style.removeProperty('font-family');
+}
+
+function getCurrentFont() {
+    return dp.settings.get('current-font');
+}
+
+/**
+ * Saves the selected font. Only the name and author are kept, as synced storage is small.
+ */
+async function setCurrentFont(font) {
+    await dp.settings.set('current-font', { name: font.name, author: font.author });
 }
 
 })();

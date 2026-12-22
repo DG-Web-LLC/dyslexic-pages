@@ -1,4 +1,11 @@
 {
+    "current-font": {
+        "name": "Open Dyslexic",
+        "author": {
+            "name": "Abbie Gonzalez",
+            "link": "https://opendyslexic.org/"
+        }
+    },
     "fonts": [
         {
             "urls": [

@@ -12,15 +12,24 @@ dp.settings = {
     get: getSetting,
 };
 
+/**
+ * Returns the saved value, or the one from resources/defaults.json if nothing is saved.
+ */
 async function getSetting(name) {
+    let saved = await dp.api.storage.sync.get(name);
+
+    if ( typeof saved[name] !== 'undefined' ) {
+        return saved[name];
+    }
     if ( typeof dp.settings._cache.default === 'undefined' ) {
         dp.settings._cache.default = await (await dp.file.get('/resources/defaults.json')).json();
     }
-    
-    
-}
-async function setSetting(name, value) {
 
+    return dp.settings._cache.default[name];
+}
+
+async function setSetting(name, value) {
+    await dp.api.storage.sync.set({ [name]: value });
 }
 
 })();

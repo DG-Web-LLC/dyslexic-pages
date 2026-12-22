@@ -7,15 +7,15 @@
         "message": "An accessibility suite for users with visual issues related to dyslexia.",
         "description": "This extension's description"
     },
-    "context-menu-side-open": {
+    "context_menu_side_open": {
         "message": "Open Sidebar",
         "description": ""
     },
-    "context-menu-side-close": {
+    "context_menu_side_close": {
         "message": "Close Sidebar",
         "description": ""
     },
-    "context-menu-settings": {
+    "context_menu_settings": {
         "message": "Open Settings",
         "description": ""
     }
