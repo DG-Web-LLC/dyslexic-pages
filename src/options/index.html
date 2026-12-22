@@ -11,6 +11,7 @@
         <link rel="stylesheet" href="pages/main.css">
         <link rel="stylesheet" href="general/main.css">
         <link rel="stylesheet" href="reset/main.css">
+        <link rel="stylesheet" href="guide/main.css">
         <link rel="stylesheet" href="support/main.css">
         <script src="/src/main.js" defer></script>
         <script src="/src/comp/localize.js" defer></script>
@@ -38,6 +39,8 @@
         <script src="pages/main.js" defer></script>
         <script src="general/main.js" defer></script>
         <script src="reset/main.js" defer></script>
+        <script src="guide/main.js" defer></script>
+        <script src="guide/quick-start/main.js" defer></script>
         <script src="about/main.js" defer></script>
         <script src="support/main.js" defer></script>
     </head>
@@ -65,6 +68,10 @@
                         <span><p data-i18n="menu_reset"></p></span>
                     </label>
                     <label class="menu-option">
+                        <input type="radio" name="menu-group" value="guide">
+                        <span><p data-i18n="menu_guide"></p></span>
+                    </label>
+                    <label class="menu-option">
                         <input type="radio" name="menu-group" value="about">
                         <span><p data-i18n="menu_about"></p></span>
                     </label>
@@ -80,6 +87,16 @@
                 <div class="menu-page" id="pages"></div>
                 <div class="menu-page" id="general"></div>
                 <div class="menu-page" id="reset"></div>
+                <!-- The guide, in reading order -->
+                <div class="menu-page" id="guide"></div>
+                <div class="menu-page" id="guide/quick-start" data-parent="guide"></div>
+                <div class="menu-page" id="guide/getting-started" data-parent="guide"></div>
+                <div class="menu-page" id="guide/popup" data-parent="guide"></div>
+                <div class="menu-page" id="guide/fonts" data-parent="guide"></div>
+                <div class="menu-page" id="guide/install-fonts" data-parent="guide"></div>
+                <div class="menu-page" id="guide/pages" data-parent="guide"></div>
+                <div class="menu-page" id="guide/which-font" data-parent="guide"></div>
+                <div class="menu-page" id="guide/settings" data-parent="guide"></div>
                 <div class="menu-page" id="about"></div>
                 <div class="menu-page" id="support"></div>
             </div>

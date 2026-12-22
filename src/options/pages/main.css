@@ -16,12 +16,13 @@
     color: var(--font-color);
     background-color: var(--background-color);
 }
-#saved-pages {
+/* Also used by the picture of the list in the guide */
+.saved-pages {
     margin: 0;
     padding: 0;
     list-style: none;
 }
-#saved-pages li {
+.saved-pages li {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -31,11 +32,11 @@
     border-radius: 20px;
     background-color: var(--background-color2);
 }
-#saved-pages .address {
+.saved-pages .address {
     flex-basis: 100%;
     overflow-wrap: anywhere;
 }
-#saved-pages select {
+.saved-pages select {
     max-width: 11em;
     padding: 8px;
     border: 2px solid var(--font-color);
@@ -45,7 +46,7 @@
     color: var(--font-color);
     background-color: var(--background-color);
 }
-#saved-pages .type {
+.saved-pages .type {
     flex: 1;
     font-size: 0.85em;
 }

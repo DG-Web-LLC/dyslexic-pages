@@ -60,6 +60,21 @@ A page with settings has a `<dp-reset-button>` that resets only its own. The Res
 everything, so also list new settings there. Settings that can be saved to a file are checked in
 `src/backup.js`, so add new ones there too.
 
+### The guide
+
+The Guide in the settings explains the app to its users, so this file is only for developers. It is made
+of settings pages: `src/options/guide/main.html` lists the others, and each of those has a folder inside
+`src/options/guide/`. To add a page:
+
+1. Create `src/options/guide/<name>/main.html`. Its first heading is the title.
+2. In `src/options/index.html`, add an empty element with the id `guide/<name>` and `data-parent="guide"`.
+   Their order there is the reading order.
+3. Add a link to it in `src/options/guide/main.html`.
+
+`src/options/guide/main.js` adds the buttons to go back and to the next page. A page needs a script of its
+own only if it does something. For pictures of the app, use its real components inside an `inert` element
+with the class `model`. When a button or setting changes, change its page in the guide too.
+
 ## Components
 
 Reusable parts are custom HTML elements. Each has a folder in `src/comp/` with only two files:

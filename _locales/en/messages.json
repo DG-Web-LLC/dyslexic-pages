@@ -1054,5 +1054,623 @@
     "report_soon": {
         "message": "Coming Soon",
         "description": "Tooltip for a button that does not work yet, so one to three words"
+    },
+    "menu_guide": {
+        "message": "Guide",
+        "description": "Settings menu option for the pages that explain how to use the extension"
+    },
+    "guide_title": {
+        "message": "Guide",
+        "description": "Title of the page that lists the guide"
+    },
+    "guide_intro": {
+        "message": "These pages explain what Dyslexic Pages does and how to use it. You do not need to read them all.",
+        "description": "Text in the guide"
+    },
+    "guide_start": {
+        "message": "Start Here",
+        "description": "Heading in the guide, above the pages to read first"
+    },
+    "guide_start_help": {
+        "message": "Read these in order. They take you from your first page to a setup of your own.",
+        "description": "Text in the guide"
+    },
+    "guide_parts": {
+        "message": "Each Part of the App",
+        "description": "Heading in the guide, above the pages about one part each"
+    },
+    "guide_parts_help": {
+        "message": "Look up a part when you need it.",
+        "description": "Text in the guide"
+    },
+    "guide_more": {
+        "message": "More Help",
+        "description": "Heading in the guide"
+    },
+    "guide_more_support": {
+        "message": "If something does not work, see <1>Support</1>.",
+        "description": "Text in the guide. <1> is a link"
+    },
+    "guide_more_about": {
+        "message": "To see what is kept about you, and who made the fonts, see <1>About</1>.",
+        "description": "Text in the guide. <1> is a link"
+    },
+    "guide_back": {
+        "message": "Back to Guide",
+        "description": "Button at the top of each page in the guide"
+    },
+    "guide_next": {
+        "message": "Next: $PAGE$",
+        "description": "Button that opens the next page in the guide",
+        "placeholders": {
+            "page": {
+                "content": "$1",
+                "example": "The Popup"
+            }
+        }
+    },
+    "guide_quick_start_title": {
+        "message": "Quick Start",
+        "description": "Title of a page in the guide"
+    },
+    "guide_quick_start_about": {
+        "message": "The shortest way to read a web page in your font.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_quick_start_intro": {
+        "message": "Three steps change the font of the page you are reading.",
+        "description": "Text in the guide"
+    },
+    "guide_quick_start_open": {
+        "message": "Open a web page, such as a news story.",
+        "description": "Text in the guide"
+    },
+    "guide_quick_start_popup": {
+        "message": "Choose the Dyslexic Pages button at the top of your browser. A small window opens, called the popup.",
+        "description": "Text in the guide"
+    },
+    "guide_quick_start_apply": {
+        "message": "Choose Apply to This Page. The page changes to your font.",
+        "description": "Text in the guide"
+    },
+    "guide_quick_start_undo": {
+        "message": "To go back, choose Remove from This Page. The font also goes away when you reload or leave the page.",
+        "description": "Text in the guide"
+    },
+    "guide_quick_start_find": {
+        "message": "If You Cannot See the Button",
+        "description": "Heading in the guide"
+    },
+    "guide_quick_start_find_help": {
+        "message": "Choose the puzzle piece at the top of your browser. Dyslexic Pages is in that list. You can also pin it there, so that its button always shows.",
+        "description": "Text in the guide"
+    },
+    "guide_quick_start_try": {
+        "message": "Try It Here",
+        "description": "Heading in the guide"
+    },
+    "guide_quick_start_try_help": {
+        "message": "This is a pretend web page. Use the button to change its font. Nothing is saved.",
+        "description": "Text in the guide"
+    },
+    "guide_quick_start_page_title": {
+        "message": "The Night Train",
+        "description": "Title of the pretend web page in the guide"
+    },
+    "guide_quick_start_page_text": {
+        "message": "The last train left at nine. Rain ran down the windows, and the lights of the town grew small. Ada opened her book and began to read.",
+        "description": "Text of the pretend web page in the guide"
+    },
+    "guide_getting_started_title": {
+        "message": "Getting Started",
+        "description": "Title of a page in the guide"
+    },
+    "guide_getting_started_about": {
+        "message": "A walk through the app, step by step. You choose a font, keep it on a website and save your setup.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_getting_started_intro": {
+        "message": "Each step builds on the last one, and each ends with something you can see. You can stop after any step.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_choose": {
+        "message": "1. Choose Your Font",
+        "description": "Heading in the guide"
+    },
+    "guide_getting_started_choose_do": {
+        "message": "Open the <1>Fonts</1> page. Each card shows a font. Click a card to see its font in the preview box at the top, and type your own words there to compare.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_choose_use": {
+        "message": "When you find one you like, turn on its switch. This is now your default font.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_choose_see": {
+        "message": "You should see these settings change to that font.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_page": {
+        "message": "2. Use It on a Web Page",
+        "description": "Heading in the guide"
+    },
+    "guide_getting_started_page_do": {
+        "message": "Open a website you often read. Open the popup and choose Apply to This Page.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_page_see": {
+        "message": "You should see the words on the page change. Pictures, icons and computer code stay as they were.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_page_reload": {
+        "message": "If the popup says the font cannot be changed, reload the page once and try again.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_keep": {
+        "message": "3. Keep It on That Website",
+        "description": "Heading in the guide"
+    },
+    "guide_getting_started_keep_do": {
+        "message": "In the popup, look under Apply automatically. Turn on the switch with the name of the website.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_keep_see": {
+        "message": "Reload the page. You should see your font without doing anything.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_keep_list": {
+        "message": "The website is now on your <1>Pages</1> list.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_own": {
+        "message": "4. Give That Website Its Own Font",
+        "description": "Heading in the guide"
+    },
+    "guide_getting_started_own_do": {
+        "message": "Stay on the website and open the popup again. Above the fonts it now says Font for, and the name of the website. Turn on a different font in the list.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_own_see": {
+        "message": "You should see only this website change. Your default font is still used everywhere else.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_comfort": {
+        "message": "5. Make the App Comfortable",
+        "description": "Heading in the guide"
+    },
+    "guide_getting_started_comfort_do": {
+        "message": "On the <1>General</1> page, choose a light or dark theme.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_comfort_see": {
+        "message": "You should see the popup and these settings change color. Web pages keep their own colors.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_save": {
+        "message": "6. Save Your Setup",
+        "description": "Heading in the guide"
+    },
+    "guide_getting_started_save_do": {
+        "message": "On the <1>General</1> page, choose Save to File. Keep the file somewhere safe.",
+        "description": "Text in the guide"
+    },
+    "guide_getting_started_save_see": {
+        "message": "You should see a new file in your downloads. You can load it here later, or in another browser.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_title": {
+        "message": "The Popup",
+        "description": "Title of a page in the guide"
+    },
+    "guide_popup_about": {
+        "message": "What each part of the small window does.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_popup_intro": {
+        "message": "The popup opens from the Dyslexic Pages button at the top of your browser. It is about the page you are on. This is a picture of it, and the numbers match the list below.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_model_title": {
+        "message": "Font for example.com",
+        "description": "Heading in the picture of the popup. Same words as font_for"
+    },
+    "guide_popup_buttons": {
+        "message": "<1>Help and Settings.</1> The question mark opens the Support page. The gear opens these settings.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_apply": {
+        "message": "<1>Apply to This Page.</1> Changes the font now, until you reload or leave the page. The button then says Remove from This Page.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_always": {
+        "message": "<1>Apply automatically.</1> Turn on a switch to use the font every time. You can pick all sites, only this page, or the whole website.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_heading": {
+        "message": "<1>What you are changing.</1> This line says where a font you choose will be used, such as your default font or the font for one website.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_preview": {
+        "message": "<1>Preview Font.</1> Type any words here to see them in every font below.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_fonts": {
+        "message": "<1>Your fonts.</1> Turn on a switch to use that font. Only one can be on.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_grey": {
+        "message": "When Something Is Grey",
+        "description": "Heading in the guide"
+    },
+    "guide_popup_grey_button": {
+        "message": "The button is grey on pages that cannot be changed, such as your browser's own settings and its extension store.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_grey_switches": {
+        "message": "The page and website switches are grey while All sites is on. Your choices are kept, and work again when you turn it off.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_title": {
+        "message": "Choosing Fonts",
+        "description": "Title of a page in the guide"
+    },
+    "guide_fonts_about": {
+        "message": "How to compare fonts, set your default font and use the ones on your computer.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_fonts_intro": {
+        "message": "The <1>Fonts</1> page shows every font you can use, each on a card. This is a picture of two cards.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_card_name": {
+        "message": "<1>Name and maker.</1> Built-in marks a font that is part of Dyslexic Pages. It is always there and cannot be removed.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_card_origin": {
+        "message": "<1>Comes with.</1> Says which computers or programs normally have the font. If it is not known, nothing is shown.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_card_sample": {
+        "message": "<1>Sample.</1> Shows the font itself.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_card_enable": {
+        "message": "<1>Enable.</1> Makes this your default font. It is used wherever you have not chosen another one.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_card_menu": {
+        "message": "<1>Three dots.</1> Opens a menu for a font you added. There you can edit it, add it to a page, remove it from pages, or remove the font.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_compare": {
+        "message": "Compare Fonts",
+        "description": "Heading in the guide"
+    },
+    "guide_fonts_compare_type": {
+        "message": "Type your own words in the preview box. Every card shows them.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_compare_click": {
+        "message": "Click a card to show the preview box in its font. Click it again to stop. This does not change your default font.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_compare_size": {
+        "message": "Use the text size list or the slider to make the samples larger or smaller.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_compare_layout": {
+        "message": "Use the two buttons at the top to show the cards in rows or in a grid. In a grid, you can also choose how many columns there are.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_compare_note": {
+        "message": "Text size and layout only change the Fonts page. They do not change web pages.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_system": {
+        "message": "Fonts on Your Computer",
+        "description": "Heading in the guide"
+    },
+    "guide_fonts_system_help": {
+        "message": "Open System Fonts and choose Load System Fonts. When you turn one on, it moves to Installed Fonts, so that it is easy to find again.",
+        "description": "Text in the guide"
+    },
+    "guide_fonts_system_missing": {
+        "message": "If a font is missing from that list, you can <1>add it by name</1>.",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_title": {
+        "message": "Installing Fonts",
+        "description": "Title of a page in the guide"
+    },
+    "guide_install_fonts_about": {
+        "message": "Three ways to add more fonts, and how to edit or remove them.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_install_fonts_intro": {
+        "message": "Choose Install Font on the Fonts page, or go straight to <1>Install a Font</1>. There are three ways to add one.",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_computer": {
+        "message": "From This Computer",
+        "description": "Heading in the guide"
+    },
+    "guide_install_fonts_computer_help": {
+        "message": "Use this for a font your computer already has. Type its name. Add Font works once the name is found.",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_file": {
+        "message": "From a File",
+        "description": "Heading in the guide"
+    },
+    "guide_install_fonts_file_help": {
+        "message": "Use this for a font you downloaded. Choose the file, check the name, then choose Add Font. The file name should end in .ttf, .otf, .woff or .woff2. It can be up to 4 MB.",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_web": {
+        "message": "From the Web",
+        "description": "Heading in the guide"
+    },
+    "guide_install_fonts_web_help": {
+        "message": "Use this to try something new. Choose Google Fonts or Bunny Fonts, then type the name of a font. Names are suggested as you type. See its fonts opens the website, where you can look around first.",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_which": {
+        "message": "Which Way to Use",
+        "description": "Heading in the guide"
+    },
+    "guide_install_fonts_which_way": {
+        "message": "Way",
+        "description": "Column heading in the guide"
+    },
+    "guide_install_fonts_which_where": {
+        "message": "Where the font works",
+        "description": "Column heading in the guide"
+    },
+    "guide_install_fonts_which_computer": {
+        "message": "On every computer that has the font",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_which_file": {
+        "message": "In this browser only",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_which_web": {
+        "message": "In this browser only",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_which_help": {
+        "message": "To use a font from a file or the web in another browser, add it there as well.",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_after": {
+        "message": "After You Add a Font",
+        "description": "Heading in the guide"
+    },
+    "guide_install_fonts_after_help": {
+        "message": "A window opens where you can check its details, such as who made it. You can skip this. The font is then on the <1>Fonts</1> page, ready to turn on.",
+        "description": "Text in the guide"
+    },
+    "guide_install_fonts_change": {
+        "message": "Edit or Remove a Font",
+        "description": "Heading in the guide"
+    },
+    "guide_install_fonts_change_help": {
+        "message": "On the Fonts page, choose the three dots on its card. If you remove a font that a saved page uses, that page goes back to your default font.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_title": {
+        "message": "Pages and Websites",
+        "description": "Title of a page in the guide"
+    },
+    "guide_pages_about": {
+        "message": "How to use a font every time you visit, and give a website its own.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_pages_intro": {
+        "message": "The <1>Pages</1> list holds the places where your font is applied without asking. This is a picture of two entries.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_kinds": {
+        "message": "Whole Website or One Page",
+        "description": "Heading in the guide"
+    },
+    "guide_pages_kinds_site": {
+        "message": "<1>Whole website</1> covers every page of it. Adding example.com also covers news.example.com.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_kinds_page": {
+        "message": "<1>One page</1> covers only that address. The rest of the website stays as it is.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_add": {
+        "message": "Add One",
+        "description": "Heading in the guide"
+    },
+    "guide_pages_add_popup": {
+        "message": "From the popup: open the page, then turn on a switch under Apply automatically.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_add_list": {
+        "message": "From the Pages list: type a website, or paste the address of one page, and choose Add.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_add_font": {
+        "message": "From the Fonts page: choose the three dots on a font you added, then Add to Page.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_font": {
+        "message": "Choose Its Font",
+        "description": "Heading in the guide"
+    },
+    "guide_pages_font_help": {
+        "message": "Each entry has a list of fonts. Default font means it follows the font you turned on on the Fonts page. Pick another one to use it only there.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_all": {
+        "message": "Use Your Font Everywhere",
+        "description": "Heading in the guide"
+    },
+    "guide_pages_all_help": {
+        "message": "Turn on Apply to all sites. Every website then uses your default font, even ones that have their own. Your list is kept for when you turn it off.",
+        "description": "Text in the guide"
+    },
+    "guide_pages_remove": {
+        "message": "Stop Using It",
+        "description": "Heading in the guide"
+    },
+    "guide_pages_remove_help": {
+        "message": "Choose Remove beside the entry, or turn off its switch in the popup.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_title": {
+        "message": "Which Font You Will See",
+        "description": "Title of a page in the guide"
+    },
+    "guide_which_font_about": {
+        "message": "How the app decides between your default font, a website's font and a page's font.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_which_font_intro": {
+        "message": "You can choose fonts in more than one place. When you open a page, Dyslexic Pages goes down this list and stops at the first one that fits.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_step_all": {
+        "message": "<1>All sites is on.</1> The page uses your default font.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_step_page": {
+        "message": "<1>The page is on your list.</1> It uses the font chosen for that page.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_step_site": {
+        "message": "<1>The website is on your list.</1> It uses the font chosen for that website.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_step_none": {
+        "message": "<1>None of these.</1> The page keeps its own fonts, until you choose Apply to This Page.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_step_default": {
+        "message": "An entry on your list without a font of its own uses your default font.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_example": {
+        "message": "An Example",
+        "description": "Heading in the guide"
+    },
+    "guide_which_font_example_help": {
+        "message": "Say your default font is Open Dyslexic. You saved the website example.com with Verdana, and the page example.com/news with Arial.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_example_open": {
+        "message": "You open",
+        "description": "Column heading in the guide"
+    },
+    "guide_which_font_example_see": {
+        "message": "You see",
+        "description": "Column heading in the guide"
+    },
+    "guide_which_font_example_page": {
+        "message": "Arial, the font of that page",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_example_site": {
+        "message": "Verdana, the font of the website",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_example_none": {
+        "message": "The website's own fonts, as it is not on your list",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_example_all": {
+        "message": "If you now turn on All sites, all three show Open Dyslexic.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_stay": {
+        "message": "What Never Changes",
+        "description": "Heading in the guide"
+    },
+    "guide_which_font_stay_help": {
+        "message": "Icons, computer code and math keep their own fonts, as they would be hard to read in another one.",
+        "description": "Text in the guide"
+    },
+    "guide_which_font_stay_missing": {
+        "message": "If the chosen font is not on the computer you are using, the page keeps its own fonts. The popup tells you when this happens.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_title": {
+        "message": "Settings and Backup",
+        "description": "Title of a page in the guide"
+    },
+    "guide_settings_about": {
+        "message": "Themes, tips, saving your setup, and starting again.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_settings_intro": {
+        "message": "These are on the <1>General</1> and <2>Reset</2> pages.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_theme": {
+        "message": "Theme",
+        "description": "Heading in the guide"
+    },
+    "guide_settings_theme_help": {
+        "message": "Choose light or dark, or let it follow your browser. This changes the popup and these settings. It does not change web pages.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_menu": {
+        "message": "Right-Click Menu",
+        "description": "Heading in the guide"
+    },
+    "guide_settings_menu_help": {
+        "message": "When you right-click a web page, the menu has a Dyslexic Pages entry. Open Settings brings you here. In some browsers there is also Open Sidebar. The sidebar has nothing in it yet.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_tips": {
+        "message": "Tips",
+        "description": "Heading in the guide"
+    },
+    "guide_settings_tips_help": {
+        "message": "A tip is the short label that appears when you point at a button. Turn them off if they get in your way.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_backup": {
+        "message": "Save or Move Your Setup",
+        "description": "Heading in the guide"
+    },
+    "guide_settings_backup_save": {
+        "message": "Choose Save to File. The file holds your settings, your saved pages and the names of your fonts.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_backup_move": {
+        "message": "To move to another browser, open Dyslexic Pages there and choose Load from File.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_backup_fonts": {
+        "message": "Add any fonts from a file or the web again, as the fonts themselves are not in the file.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_backup_warning": {
+        "message": "Loading a file replaces all your current settings.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_sync": {
+        "message": "Browser Sync",
+        "description": "Heading in the guide"
+    },
+    "guide_settings_sync_help": {
+        "message": "If your browser syncs extensions between your devices, your settings follow you there. Fonts from a file or the web do not.",
+        "description": "Text in the guide"
+    },
+    "guide_settings_reset": {
+        "message": "Start Again",
+        "description": "Heading in the guide"
+    },
+    "guide_settings_reset_help": {
+        "message": "Fonts, Pages and General each have a button that resets only that page. The <1>Reset</1> page clears everything. You cannot undo this, so save your settings to a file first.",
+        "description": "Text in the guide"
+    },
+    "support_guide": {
+        "message": "To learn how the app works, see the <1>Guide</1>.",
+        "description": "Text at the top of the Support page. <1> is a link"
     }
 }

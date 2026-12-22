@@ -32,6 +32,8 @@ body {
     margin: 0;
     padding: 15px;
     height: 100vh;
+    overflow: hidden auto;
+    scrollbar-width: var(--scrollbar-width);
     background-color: var(--background-color2);
 }
 .left-panel .header {
