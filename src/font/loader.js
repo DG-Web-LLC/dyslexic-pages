@@ -94,30 +94,39 @@ async function fetchSystemFont(fontName = null, refresh = false) {
 }
 
 /**
- * Loads a bundled font into the current document. Fonts without font-faces are
- * expected to be installed on the system, so there is nothing to load.
+ * Makes a bundled font usable in the current document. The browser only downloads each
+ * font-face once some text needs it. Fonts without font-faces are expected to be installed
+ * on the system, so there is nothing to add.
  */
 function addFont(font) {
-    dp.font._loaded[font.name] ??= Promise.all((font['font-faces'] ?? []).map(async (face) => {
+    if ( dp.font._loaded[font.name] ) {
+        return;
+    }
+    dp.font._loaded[font.name] = true;
+
+    for ( let face of font['font-faces'] ?? [] ) {
         let src = face.src.map((item) => `url("${dp.api.runtime.getURL(item.url)}") format("${item.format}")`);
-        let fontFace = new FontFace(face['font-family'], src.join(', '), {
+
+        document.fonts.add(new FontFace(face['font-family'], src.join(', '), {
             style: face.style,
-            weight: face.weight
-        });
-
-        document.fonts.add(await fontFace.load());
-    }));
-
-    return dp.font._loaded[font.name];
+            weight: face.weight,
+            display: 'swap'
+        }));
+    }
 }
 
-async function attachFont(font, element = document.documentElement) {
-    await dp.font.add(font);
-    element.style.setProperty('font-family', `"${font.name}"`, 'important');
+/**
+ * Shows the whole page in the given font, using the rules in src/content/main.css.
+ */
+function attachFont(font) {
+    dp.font.add(font);
+    document.documentElement.style.setProperty('--dyslexic-pages-font', `"${font.name}"`);
+    document.documentElement.setAttribute('data-dyslexic-pages', '');
 }
 
-function detachFont(element = document.documentElement) {
-    element.style.removeProperty('font-family');
+function detachFont() {
+    document.documentElement.removeAttribute('data-dyslexic-pages');
+    document.documentElement.style.removeProperty('--dyslexic-pages-font');
 }
 
 function getCurrentFont() {

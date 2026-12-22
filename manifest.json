@@ -40,7 +40,10 @@
         "service_worker": "src/background/service-worker.js",
         "scripts": [
             "src/main.js",
-            "src/background/context-menu.js"
+            "src/settings.js",
+            "src/font/loader.js",
+            "src/background/context-menu.js",
+            "src/background/page-font.js"
         ]
     },
     "content_scripts": [
@@ -48,8 +51,26 @@
             "matches": [
                 "<all_urls>"
             ],
+            "css": [
+                "src/content/main.css"
+            ],
             "js": [
-                "src/main.js"
+                "src/main.js",
+                "src/font/loader.js",
+                "src/content/main.js"
+            ],
+            "run_at": "document_start",
+            "all_frames": true,
+            "match_about_blank": true
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "resources/font/open-dyslexic/*"
+            ],
+            "matches": [
+                "<all_urls>"
             ]
         }
     ],

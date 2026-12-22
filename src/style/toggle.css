@@ -4,7 +4,7 @@
     width: 3em;
     height: 1.5em;
 }
-.toggle input[type="radio"] {
+.toggle input {
     opacity: 0;
     width: 0;
     height: 0;
@@ -33,13 +33,13 @@
     transition: .4s;
     border-radius: 50%;
 }
-.toggle input[type="radio"]:checked + .slider {
+.toggle input:checked + .slider {
     background-color: var(--slider-background-color);
 }
-.toggle input[type="radio"]:focus + .slider {
+.toggle input:focus + .slider {
     box-shadow: 0 0 1px var(--slider-color);
 }
-.toggle input[type="radio"]:checked + .slider:before {
+.toggle input:checked + .slider:before {
     -webkit-transform: translateX(126%);
     -ms-transform: translateX(126%);
     transform: translateX(126%);

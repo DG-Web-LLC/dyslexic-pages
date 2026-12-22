@@ -9,6 +9,13 @@
 - contrast
 - 
 
+## How a font reaches a page
+
+1. The popup and options pages save `enabled` and `current-font` to synced storage.
+2. `src/background/page-font.js` turns those into one `page-font` value in local storage.
+3. `src/content/main.js` reads it on every page and `src/content/main.css` applies it. Icons,
+   code and math keep their own fonts; the exceptions are listed in that stylesheet.
+
 ## Browsers
 
 One codebase and one `manifest.json` cover every browser. It is plain JavaScript that

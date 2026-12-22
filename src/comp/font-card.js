@@ -36,7 +36,7 @@ async function createCard(type, font, selected) {
     let author = card.querySelector('.author');
     let toggle = card.querySelector('.toggle input');
 
-    await dp.font.add(font);
+    dp.font.add(font);
 
     card.querySelector('.name').textContent = font.name;
     card.querySelector('.display').textContent = dp.fontCard.defaultText;

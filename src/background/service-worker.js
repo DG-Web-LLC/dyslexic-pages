@@ -6,5 +6,8 @@
  */
 importScripts(
     "/src/main.js",
-    "/src/background/context-menu.js"
+    "/src/settings.js",
+    "/src/font/loader.js",
+    "/src/background/context-menu.js",
+    "/src/background/page-font.js"
 );

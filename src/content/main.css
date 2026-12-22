@@ -1,0 +1,26 @@
+/*
+ * Applies the chosen font to every element except the ones listed in :not().
+ *
+ * Icon fonts draw pictures in place of letters, so changing their font shows stray letters
+ * or boxes. Listed elements keep the site's font, or inherit the chosen one if the site
+ * sets none. Icons drawn with ::before and ::after are never affected.
+ *
+ * The unused ID at the end only raises specificity above the site's own !important rules.
+ */
+:root[data-dyslexic-pages],
+:root[data-dyslexic-pages] *:not(
+    [class*="icon" i],
+    [class*="glyph" i],
+    [class*="material-symbols"],
+    [class*="google-symbols"],
+    [class^="fa-"], [class*=" fa-"],
+    .fa, .fas, .far, .fal, .fab, .bi, .ti,
+    pre, pre *, code, code *, kbd, samp,
+    math, math *,
+    [class*="katex"], [class*="katex"] *,
+    [class*="MathJax"], [class*="MathJax"] *,
+    mjx-container, mjx-container *,
+    #dyslexic-pages#dyslexic-pages
+) {
+    font-family: var(--dyslexic-pages-font) !important;
+}
