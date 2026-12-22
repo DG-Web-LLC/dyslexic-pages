@@ -9,7 +9,6 @@ const status = page.querySelector('#saved-pages-status');
 const list = page.querySelector('#saved-pages');
 const allSites = page.querySelector('#all-sites');
 const empty = page.querySelector('#no-saved-pages');
-const SAVE_ERROR = 'This could not be saved. The address may be too long, or your list may be full.';
 
 const DEFAULT = 'default';
 const OTHER = 'other';
@@ -20,11 +19,11 @@ const OTHER = 'other';
 function createFontSelect(entry, fonts) {
     let select = document.createElement('select');
 
-    select.setAttribute('aria-label', `Font for ${entry.address}`);
+    select.setAttribute('aria-label', dp.text('font_for', entry.address));
     select.append(
-        new Option('Default font', DEFAULT),
+        new Option(dp.text('font_default'), DEFAULT),
         ...fonts.map((font, index) => new Option(font.name, index)),
-        new Option('Other font…', OTHER)
+        new Option(dp.text('pages_other_font'), OTHER)
     );
     select.value = entry.font ? fonts.findIndex((font) => font.name === entry.font.name) : DEFAULT;
     select.addEventListener('change', async () => {
@@ -33,9 +32,11 @@ function createFontSelect(entry, fonts) {
         if ( font !== undefined ) {
             try {
                 await dp.pages.add(entry.address, font);
-                status.textContent = `${entry.address} now uses ${font?.name ?? 'the default font'}`;
+                status.textContent = font
+                    ? dp.text('pages_font_changed', entry.address, font.name)
+                    : dp.text('pages_font_changed_default', entry.address);
             } catch {
-                status.textContent = SAVE_ERROR;
+                status.textContent = dp.text('save_error');
             }
         }
         await showPages();
@@ -49,13 +50,13 @@ function createFontSelect(entry, fonts) {
  */
 function askForFont() {
     // Quotes and backslashes would break out of the CSS font name
-    let name = prompt('Type the name of a font installed on this computer')?.replace(/["\\]/g, '').trim();
+    let name = prompt(dp.text('pages_other_font_prompt'))?.replace(/["\\]/g, '').trim();
 
     if ( !name ) {
         return undefined;
     }
     if ( !dp.browser.hasFont(name) ) {
-        status.textContent = `No font named "${name}" was found.`;
+        status.textContent = dp.text('font_not_found', name);
         return undefined;
     }
 
@@ -72,16 +73,16 @@ function createRow(entry, fonts) {
     name.className = 'address';
     name.textContent = entry.address;
     type.className = 'type';
-    type.textContent = dp.pages.isPage(entry.address) ? 'One page' : 'Whole website';
+    type.textContent = dp.text(dp.pages.isPage(entry.address) ? 'pages_type_page' : 'pages_type_site');
     remove.className = 'text-button';
-    remove.textContent = 'Remove';
-    remove.setAttribute('aria-label', `Remove ${entry.address}`);
+    remove.textContent = dp.text('pages_remove');
+    remove.setAttribute('aria-label', dp.text('pages_remove_label', entry.address));
     remove.addEventListener('click', async () => {
         let index = [...list.children].indexOf(row);
 
         await dp.pages.remove(entry.address);
         await showPages();
-        status.textContent = `Removed ${entry.address}`;
+        status.textContent = dp.text('pages_removed', entry.address);
         // The button is gone, so keyboard users continue from the next one
         (list.children[Math.min(index, list.children.length - 1)]?.querySelector('button') ?? address).focus();
     });
@@ -117,19 +118,19 @@ form.addEventListener('submit', async (event) => {
     let saved = (await dp.pages.list()).find((other) => other.address === entry);
 
     if ( entry === null ) {
-        status.textContent = 'Type a web address, such as example.com';
+        status.textContent = dp.text('pages_invalid');
         return;
     }
 
     try {
         await dp.pages.add(entry, saved?.font); // Adding it again keeps its font
     } catch {
-        status.textContent = SAVE_ERROR;
+        status.textContent = dp.text('save_error');
         return;
     }
 
     await showPages();
-    status.textContent = `Added ${entry} (${dp.pages.isPage(entry) ? 'one page' : 'whole website'})`;
+    status.textContent = dp.text(dp.pages.isPage(entry) ? 'pages_added_page' : 'pages_added_site', entry);
     address.value = '';
 });
 

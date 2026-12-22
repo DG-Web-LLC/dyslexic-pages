@@ -9,14 +9,502 @@
     },
     "context_menu_side_open": {
         "message": "Open Sidebar",
-        "description": ""
+        "description": "Right-click menu item that opens the sidebar"
     },
     "context_menu_side_close": {
         "message": "Close Sidebar",
-        "description": ""
+        "description": "Right-click menu item that closes the sidebar"
     },
     "context_menu_settings": {
         "message": "Open Settings",
-        "description": ""
+        "description": "Right-click menu item that opens the settings page"
+    },
+    "language": {
+        "message": "en",
+        "description": "The language code of this file, such as en, de or pt-BR. Not shown to users"
+    },
+    "page_title": {
+        "message": "Dyslexic Pages - Displays Web Pages in a Dyslexic Friendly Font",
+        "description": "Title of the popup and settings pages, shown on the browser tab"
+    },
+    "icon_alt": {
+        "message": "Dyslexic Pages Icon",
+        "description": "Describes the logo to screen readers"
+    },
+    "popup_help": {
+        "message": "Help",
+        "description": "Button that opens the Support page. Shown as a tooltip, so one to three words"
+    },
+    "popup_settings": {
+        "message": "Settings",
+        "description": "Button that opens the settings page. Shown as a tooltip, so one to three words"
+    },
+    "popup_apply": {
+        "message": "Apply to This Page",
+        "description": "Button that shows the current page in the chosen font"
+    },
+    "popup_always": {
+        "message": "Apply automatically",
+        "description": "Heading above the switches: All sites, This page, All of (website)"
+    },
+    "popup_all_sites": {
+        "message": "All sites",
+        "description": "Switch that applies the font to every website"
+    },
+    "popup_always_page": {
+        "message": "This page",
+        "description": "Switch that applies the font to this page every time"
+    },
+    "popup_always_site": {
+        "message": "All of <1></1>",
+        "description": "Switch that applies the font to one website every time. <1></1> is replaced by the website, such as example.com"
+    },
+    "font_default": {
+        "message": "Default font",
+        "description": "The font used where no other font was chosen"
+    },
+    "popup_preview": {
+        "message": "Preview Font",
+        "description": "Hint in the box for typing sample text"
+    },
+    "menu_fonts": {
+        "message": "Fonts",
+        "description": "Settings menu item for the Fonts page"
+    },
+    "menu_pages": {
+        "message": "Pages",
+        "description": "Settings menu item for the Pages page"
+    },
+    "menu_general": {
+        "message": "General",
+        "description": "Settings menu item for the General page"
+    },
+    "menu_about": {
+        "message": "About",
+        "description": "Settings menu item for the About page"
+    },
+    "menu_support": {
+        "message": "Support",
+        "description": "Settings menu item for the Support page"
+    },
+    "sidebar_title": {
+        "message": "Hello From side Panel",
+        "description": "Temporary heading in the sidebar"
+    },
+    "font_enable": {
+        "message": "Enable:",
+        "description": "Label before the switch that chooses a font"
+    },
+    "fonts_title": {
+        "message": "Dyslexic Pages Fonts",
+        "description": "Heading of the Fonts page"
+    },
+    "fonts_grid": {
+        "message": "Grid View",
+        "description": "Tooltip for a layout button, so one to three words"
+    },
+    "fonts_grid_label": {
+        "message": "Show fonts in a grid",
+        "description": "Describes a layout button to screen readers"
+    },
+    "fonts_rows": {
+        "message": "Row View",
+        "description": "Tooltip for a layout button, so one to three words"
+    },
+    "fonts_rows_label": {
+        "message": "Show fonts in rows",
+        "description": "Describes a layout button to screen readers"
+    },
+    "fonts_preview": {
+        "message": "Preview",
+        "description": "Label of the box for typing sample text"
+    },
+    "fonts_size": {
+        "message": "Text Size",
+        "description": "Tooltip for the size of the sample text, so one to three words"
+    },
+    "fonts_application": {
+        "message": "Application Fonts",
+        "description": "Heading above the fonts that come with Dyslexic Pages"
+    },
+    "fonts_other": {
+        "message": "Other Fonts",
+        "description": "Heading above the fonts the user added by name"
+    },
+    "fonts_search": {
+        "message": "Type the name of any font installed on this computer",
+        "description": "Label of the box for typing a font name"
+    },
+    "fonts_add": {
+        "message": "Add Font",
+        "description": "Button that adds the font whose name was typed"
+    },
+    "fonts_system": {
+        "message": "System Fonts",
+        "description": "Heading above the fonts installed on the computer"
+    },
+    "fonts_load": {
+        "message": "Load System Fonts",
+        "description": "Button that lists the fonts installed on the computer"
+    },
+    "pages_title": {
+        "message": "Pages",
+        "description": "Heading of the Pages page"
+    },
+    "pages_intro": {
+        "message": "Your font is applied automatically to the pages and websites in this list. For any other page, use the button in the Dyslexic Pages popup.",
+        "description": "Introduction on the Pages page"
+    },
+    "pages_intro_fonts": {
+        "message": "Each one can have its own font. The default font is the one you choose on the <1>Fonts</1> page. If you save a page and its website, the page's font is used.",
+        "description": "Introduction on the Pages page. Keep the numbered tags around the words that are links"
+    },
+    "pages_all_sites": {
+        "message": "Apply to all sites",
+        "description": "Switch that applies the font to every website"
+    },
+    "pages_all_sites_help": {
+        "message": "When this is on, every site uses the default font. The list below is kept, and is used again when you turn this off.",
+        "description": "Explains the switch: Apply to all sites"
+    },
+    "pages_add_title": {
+        "message": "Add a Page",
+        "description": "Heading above the box for adding a page"
+    },
+    "pages_add_label": {
+        "message": "Type a website, such as example.com, or paste the address of one page",
+        "description": "Label of the box for typing a web address"
+    },
+    "pages_add": {
+        "message": "Add",
+        "description": "Button that adds the typed address to the list"
+    },
+    "pages_saved": {
+        "message": "Saved Pages",
+        "description": "Heading above the list of saved pages and websites"
+    },
+    "pages_empty": {
+        "message": "You have not saved any pages yet.",
+        "description": "Shown when the list is empty"
+    },
+    "general_title": {
+        "message": "General",
+        "description": "Heading of the General page"
+    },
+    "general_theme": {
+        "message": "Theme",
+        "description": "Heading above the color theme choices"
+    },
+    "general_theme_help": {
+        "message": "Changes how Dyslexic Pages looks. It does not change web pages.",
+        "description": "Explains the theme choices"
+    },
+    "general_theme_system": {
+        "message": "Same as browser",
+        "description": "A color theme"
+    },
+    "general_theme_light": {
+        "message": "Light",
+        "description": "A color theme"
+    },
+    "general_theme_dark": {
+        "message": "Dark",
+        "description": "A color theme"
+    },
+    "general_reset_title": {
+        "message": "Reset",
+        "description": "Heading above the reset button"
+    },
+    "general_reset_help": {
+        "message": "Puts every setting back to how it was when you installed Dyslexic Pages. This also clears your saved pages.",
+        "description": "Explains the reset button"
+    },
+    "general_reset": {
+        "message": "Reset Settings",
+        "description": "Button that clears every setting"
+    },
+    "about_title": {
+        "message": "About",
+        "description": "Heading of the About page"
+    },
+    "about_intro": {
+        "message": "Dyslexic Pages shows websites in a font that you find easier to read.",
+        "description": "What the extension does"
+    },
+    "about_version": {
+        "message": "Version <1></1>",
+        "description": "The version of the extension. <1></1> is replaced by the number"
+    },
+    "about_privacy": {
+        "message": "Your Privacy",
+        "description": "Heading above the privacy text"
+    },
+    "about_privacy_data": {
+        "message": "Dyslexic Pages does not collect any data about you or the pages you visit.",
+        "description": "Privacy text"
+    },
+    "about_privacy_storage": {
+        "message": "Your settings and the pages you save are kept in your browser. If you use browser sync, your browser copies them to your other devices.",
+        "description": "Privacy text"
+    },
+    "about_privacy_access": {
+        "message": "It needs access to websites so it can change their fonts.",
+        "description": "Privacy text"
+    },
+    "about_credits": {
+        "message": "Credits",
+        "description": "Heading above the credits"
+    },
+    "about_credits_font": {
+        "message": "OpenDyslexic was designed by <1>Abbie Gonzalez</1>. It is free to use under the <2>SIL Open Font License</2>.",
+        "description": "Credits for the font. Keep the numbered tags around the words that are links"
+    },
+    "about_credits_app": {
+        "message": "Dyslexic Pages is made by <1>DG Web LLC</1>. It is free software under the <2>GNU General Public License, version 3</2>.",
+        "description": "Credits for the extension. Keep the numbered tags around the words that are links"
+    },
+    "support_title": {
+        "message": "Support",
+        "description": "Heading of the Support page"
+    },
+    "support_problems": {
+        "message": "Common Problems",
+        "description": "Heading above the common problems"
+    },
+    "support_unchanged": {
+        "message": "The font on a page did not change",
+        "description": "A common problem. Opens to show the answer"
+    },
+    "support_unchanged_apply": {
+        "message": "Open the Dyslexic Pages popup and choose Apply to This Page. This lasts until you reload or leave the page.",
+        "description": "An answer to a common problem. Use the same words as the popup buttons it names"
+    },
+    "support_unchanged_all_sites": {
+        "message": "If the page shows a different font than the one you saved for it, check whether All sites is on. It uses the default font everywhere.",
+        "description": "An answer to a common problem. Use the same words as the popup buttons it names"
+    },
+    "support_unchanged_always": {
+        "message": "To apply the font every time, turn on an option under Apply automatically, or add the website to your <1>Pages</1> list.",
+        "description": "An answer to a common problem. Use the same words as the popup buttons it names. Keep the numbered tags around the words that are links"
+    },
+    "support_unchanged_reload": {
+        "message": "Reload the page. Pages that were open before you installed Dyslexic Pages need this once.",
+        "description": "An answer to a common problem"
+    },
+    "support_unchanged_browser": {
+        "message": "Browsers do not let extensions change their own settings pages or their extension stores.",
+        "description": "An answer to a common problem"
+    },
+    "support_unchanged_blocked": {
+        "message": "Some websites block changes to parts of their pages.",
+        "description": "An answer to a common problem"
+    },
+    "support_icons": {
+        "message": "Icons look like letters or boxes",
+        "description": "A common problem. Opens to show the answer"
+    },
+    "support_icons_answer": {
+        "message": "Some websites use a font to draw their icons. Dyslexic Pages leaves the common ones alone, but it can miss some. Choose Remove from This Page in the popup to see the icons again, and tell us which website it was.",
+        "description": "An answer to a common problem. Use the same words as the popup buttons it names"
+    },
+    "support_cut_off": {
+        "message": "Text is cut off or does not fit",
+        "description": "A common problem. Opens to show the answer"
+    },
+    "support_cut_off_answer": {
+        "message": "Some fonts are wider than others, and OpenDyslexic is one of the widest. Try another font on the <1>Fonts</1> page, or choose one just for that website in your <2>Pages</2> list.",
+        "description": "An answer to a common problem. Keep the numbered tags around the words that are links"
+    },
+    "support_not_listed": {
+        "message": "A font on my computer is not listed",
+        "description": "A common problem. Opens to show the answer"
+    },
+    "support_not_listed_answer": {
+        "message": "Some browsers cannot list every font. Type its name under Other Fonts on the <1>Fonts</1> page to add it.",
+        "description": "An answer to a common problem. Keep the numbered tags around the words that are links"
+    },
+    "support_other_computer": {
+        "message": "My font works on one computer but not another",
+        "description": "A common problem. Opens to show the answer"
+    },
+    "support_other_computer_answer": {
+        "message": "Fonts from your computer only work where they are installed. OpenDyslexic comes with Dyslexic Pages, so it works everywhere.",
+        "description": "An answer to a common problem"
+    },
+    "support_help": {
+        "message": "Get Help",
+        "description": "Heading above the contact details"
+    },
+    "support_contact": {
+        "message": "Contact us through <1>dgwebllc.com</1>. Tell us the address of the website, what went wrong, and these details:",
+        "description": "How to get help. The version and browser details follow it. Keep the numbered tags around the words that are links"
+    },
+    "support_version": {
+        "message": "Dyslexic Pages version",
+        "description": "Label before the version number of the extension"
+    },
+    "support_browser": {
+        "message": "Browser",
+        "description": "Label before the name of the browser"
+    },
+    "font_for": {
+        "message": "Font for $ADDRESS$",
+        "description": "Heading or label for the font of one saved page or website",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "font_for_page": {
+        "message": "Font for this page",
+        "description": "Heading above the list of fonts"
+    },
+    "font_for_all_sites": {
+        "message": "Font for all sites",
+        "description": "Heading above the list of fonts"
+    },
+    "font_use": {
+        "message": "Use Font",
+        "description": "Tooltip for the switch that chooses a font, so one to three words"
+    },
+    "font_enable_label": {
+        "message": "Enable $FONT$",
+        "description": "Describes the switch that chooses a font to screen readers",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Arial"
+            }
+        }
+    },
+    "font_not_found": {
+        "message": "No font named \"$FONT$\" was found.",
+        "description": "Shown when a typed font is not installed",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Arial"
+            }
+        }
+    },
+    "font_missing": {
+        "message": "The chosen font is not installed on this computer.",
+        "description": "Shown when the page keeps its own font"
+    },
+    "save_error": {
+        "message": "This could not be saved. The address may be too long, or your list may be full.",
+        "description": "Shown when a page or website cannot be saved"
+    },
+    "popup_remove": {
+        "message": "Remove from This Page",
+        "description": "Button that stops showing the current page in the chosen font"
+    },
+    "popup_unavailable": {
+        "message": "The font cannot be changed here. If this is a normal web page, reload it and try again.",
+        "description": "Shown for pages that extensions cannot change"
+    },
+    "fonts_already_listed": {
+        "message": "$FONT$ is already on this page.",
+        "description": "Shown when a typed font is already in the list",
+        "placeholders": {
+            "font": {
+                "content": "$1",
+                "example": "Arial"
+            }
+        }
+    },
+    "pages_other_font": {
+        "message": "Other font…",
+        "description": "Choice in a list of fonts. It asks for the name of a font"
+    },
+    "pages_other_font_prompt": {
+        "message": "Type the name of a font installed on this computer",
+        "description": "Question shown after choosing: Other font…"
+    },
+    "pages_font_changed": {
+        "message": "$ADDRESS$ now uses $FONT$",
+        "description": "Shown after choosing a font for a saved page or website",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "example.com"
+            },
+            "font": {
+                "content": "$2",
+                "example": "Arial"
+            }
+        }
+    },
+    "pages_font_changed_default": {
+        "message": "$ADDRESS$ now uses the default font",
+        "description": "Shown after choosing the default font for a saved page or website",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "pages_type_page": {
+        "message": "One page",
+        "description": "The kind of saved address: a single page"
+    },
+    "pages_type_site": {
+        "message": "Whole website",
+        "description": "The kind of saved address: every page of a website"
+    },
+    "pages_remove": {
+        "message": "Remove",
+        "description": "Button that removes an address from the list"
+    },
+    "pages_remove_label": {
+        "message": "Remove $ADDRESS$",
+        "description": "Describes the Remove button to screen readers",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "pages_removed": {
+        "message": "Removed $ADDRESS$",
+        "description": "Shown after an address was removed",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "pages_invalid": {
+        "message": "Type a web address, such as example.com",
+        "description": "Shown when the typed text is not a web address"
+    },
+    "pages_added_page": {
+        "message": "Added $ADDRESS$ (one page)",
+        "description": "Shown after a single page was added",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "pages_added_site": {
+        "message": "Added $ADDRESS$ (whole website)",
+        "description": "Shown after a whole website was added",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "general_reset_confirm": {
+        "message": "Reset your font and theme, and clear your saved pages?",
+        "description": "Asks before clearing every setting"
     }
 }

@@ -10,7 +10,7 @@ themes.forEach((option) => {
 });
 
 page.querySelector('#reset').addEventListener('click', async () => {
-    if ( confirm('Reset your font and theme, and clear your saved pages?') ) {
+    if ( confirm(dp.text('general_reset_confirm')) ) {
         await dp.settings.reset();
         location.reload();
     }

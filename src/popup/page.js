@@ -13,8 +13,6 @@ const alwaysPage = document.querySelector('#always-page');
 const alwaysSite = document.querySelector('#always-site');
 const status = document.querySelector('#page-status');
 
-const SAVE_ERROR = 'This could not be saved. The address may be too long, or your list may be full.';
-
 let entry = null; // The saved page or website that decides this page's font
 let font = null;  // The font this page uses, or would use
 
@@ -43,7 +41,7 @@ async function selectFont(selected) {
             await dp.font.setCurrent(selected);
         }
     } catch {
-        error = SAVE_ERROR;
+        error = dp.text('save_error');
     }
 
     await send({ type: 'get-page-state' });
@@ -57,10 +55,10 @@ async function showFont(newEntry) {
     entry = newEntry;
     font = entry?.font ?? await dp.font.getCurrent();
 
-    let title = allSites.checked ? 'Font for all sites' : 'Default font';
+    let title = allSites.checked ? dp.text('font_for_all_sites') : dp.text('font_default');
 
     if ( entry ) {
-        title = `Font for ${dp.pages.isPage(entry.address) ? 'this page' : entry.address}`;
+        title = dp.pages.isPage(entry.address) ? dp.text('font_for_page') : dp.text('font_for', entry.address);
     }
 
     document.querySelector('#font-title').textContent = title;
@@ -86,7 +84,7 @@ async function send(message) {
     }
 
     if ( state === null ) {
-        status.textContent = 'The font cannot be changed here. If this is a normal web page, reload it and try again.';
+        status.textContent = dp.text('popup_unavailable');
         await showFont(null);
         return;
     }
@@ -95,12 +93,12 @@ async function send(message) {
     let savedSite = matches.find((match) => !dp.pages.isPage(match.address))?.address;
     let site = savedSite ?? dp.pages.getSite(state.url);
 
-    button.textContent = state.applied ? 'Remove from This Page' : 'Apply to This Page';
+    button.textContent = state.applied ? dp.text('popup_remove') : dp.text('popup_apply');
     alwaysPage.checked = matches.some((match) => dp.pages.isPage(match.address));
     alwaysSite.checked = savedSite !== undefined;
     alwaysSite.closest('label').hidden = site === '';
     document.querySelector('#site-name').textContent = site;
-    status.textContent = state.isMissing ? 'The chosen font is not installed on this computer.' : '';
+    status.textContent = state.isMissing ? dp.text('font_missing') : '';
     await showFont(allSites.checked ? null : matches[0] ?? null);
 }
 
@@ -123,7 +121,7 @@ async function save(isPage, isOn) {
             }
         }
     } catch {
-        error = SAVE_ERROR;
+        error = dp.text('save_error');
     }
 
     await send({ type: 'get-page-state' });

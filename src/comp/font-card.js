@@ -37,6 +37,7 @@ async function createCard(type, font, selected, onSelect = dp.font.setCurrent) {
     let author = card.querySelector('.author');
     let toggle = card.querySelector('.toggle input');
 
+    dp.localize(card);
     dp.font.add(font);
 
     card.querySelector('.name').textContent = font.name;
@@ -48,8 +49,8 @@ async function createCard(type, font, selected, onSelect = dp.font.setCurrent) {
         author.href = font.author.link;
     }
 
-    toggle.setAttribute('aria-label', `Enable ${font.name}`);
-    toggle.parentElement.dataset.tooltip = 'Use Font';
+    toggle.setAttribute('aria-label', dp.text('font_enable_label', font.name));
+    toggle.parentElement.dataset.tooltip = dp.text('font_use');
     toggle.checked = selected;
     toggle.addEventListener('change', async () => {
         await onSelect(font);

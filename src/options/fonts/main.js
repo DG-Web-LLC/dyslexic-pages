@@ -72,9 +72,9 @@ function updateSearch() {
     searchPreview.style.setProperty('font-family', `"${name}"`, 'important');
 
     if ( isListed ) {
-        searchStatus.textContent = `${name} is already on this page.`;
+        searchStatus.textContent = dp.text('fonts_already_listed', name);
     } else if ( name !== '' && !isFound ) {
-        searchStatus.textContent = `No font named "${name}" was found.`;
+        searchStatus.textContent = dp.text('font_not_found', name);
     } else {
         searchStatus.textContent = '';
     }

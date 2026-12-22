@@ -2,12 +2,13 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <title>Dyslexic Pages - Displays Web Pages in a Dyslexic Friendly Font</title>
+        <title data-i18n="page_title"></title>
         <link rel="stylesheet" href="/src/style/theme.css">
         <link rel="stylesheet" href="/src/style/toggle.css">
         <link rel="stylesheet" href="/src/style/tooltip.css">
         <link rel="stylesheet" href="main.css">
         <script src="/src/main.js" defer></script>
+        <script src="/src/comp/localize.js" defer></script>
         <script src="/src/settings.js" defer></script>
         <script src="/src/pages.js" defer></script>
         <script src="/src/comp/theme.js" defer></script>
@@ -19,30 +20,30 @@
     </head>
     <body>
         <div class="header">
-            <h1><img class="header-logo" src="/resources/img/icon.png" alt="Dyslexic Pages Icon"> Dyslexic Pages</h1>
-            <button id="help-page" class="link" data-tooltip="Help"><img class="header-logo" src="/resources/img/help-icon.png" alt="Help"></button>
-            <button id="options-page" class="link" data-tooltip="Settings"><img class="header-logo" src="/resources/img/gear-icon.png" alt="Settings"></button>
+            <h1><img class="header-logo" src="/resources/img/icon.png" data-i18n-alt="icon_alt"> <span data-i18n="name"></span></h1>
+            <button id="help-page" class="link" data-i18n-data-tooltip="popup_help"><img class="header-logo" src="/resources/img/help-icon.png" data-i18n-alt="popup_help"></button>
+            <button id="options-page" class="link" data-i18n-data-tooltip="popup_settings"><img class="header-logo" src="/resources/img/gear-icon.png" data-i18n-alt="popup_settings"></button>
         </div>
         <div class="page-area">
-            <button id="apply-font" disabled>Apply to This Page</button>
+            <button id="apply-font" disabled data-i18n="popup_apply"></button>
             <fieldset id="always">
-                <legend>Apply automatically</legend>
+                <legend data-i18n="popup_always"></legend>
                 <label>
-                    All sites
+                    <span data-i18n="popup_all_sites"></span>
                     <span class="toggle">
                         <input id="all-sites" type="checkbox">
                         <span class="slider"></span>
                     </span>
                 </label>
                 <label hidden>
-                    This page
+                    <span data-i18n="popup_always_page"></span>
                     <span class="toggle">
                         <input id="always-page" type="checkbox">
                         <span class="slider"></span>
                     </span>
                 </label>
                 <label hidden>
-                    <span>All of <span id="site-name"></span></span>
+                    <span data-i18n="popup_always_site"><span id="site-name"></span></span>
                     <span class="toggle">
                         <input id="always-site" type="checkbox">
                         <span class="slider"></span>
@@ -51,9 +52,9 @@
             </fieldset>
             <p id="page-status" role="status"></p>
         </div>
-        <h2 id="font-title">Default font</h2>
+        <h2 id="font-title" data-i18n="font_default"></h2>
         <div class="preview-area">
-            <input class="input" id="preview" type="text" placeholder="Preview Font" aria-label="Preview Font">
+            <input class="input" id="preview" type="text" data-i18n-placeholder="popup_preview" data-i18n-aria-label="popup_preview">
         </div>
         <div class="body">
         </div>

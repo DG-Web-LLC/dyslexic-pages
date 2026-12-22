@@ -33,6 +33,20 @@ folder in `src/options/` with the same name as its id:
 To add a page, create its folder, then add its menu option, empty element, stylesheet and script to
 `index.html`. Styles shared by the text pages are in `text-page.css`.
 
+## Text and translations
+
+All text is in `_locales/<language>/messages.json` and is read with the browser's `i18n` API, so
+none of it is written in the HTML or JavaScript.
+
+- In HTML, `data-i18n="key"` sets an element's text and `data-i18n-<attribute>="key"` sets an
+  attribute. The details are in `src/comp/localize.js`.
+- In JavaScript, use `dp.text('key', value)`.
+
+To add a language, copy `_locales/en` to a folder named after its code, such as `_locales/de`, and
+translate each `message`, including `language`. Leave numbered tags such as `<1>` and names such as
+`$ADDRESS$` in place, moving them if the sentence needs it. The browser picks the language, and uses
+English for anything missing.
+
 ## Browsers
 
 One codebase and one `manifest.json` cover every browser. It is plain JavaScript that

@@ -21,8 +21,10 @@ function getPage(id) {
         .then((response) => response.text())
         .then((html) => {
             let page = document.getElementById(id);
+            let content = new DOMParser().parseFromString(html, 'text/html');
 
-            page.append(...new DOMParser().parseFromString(html, 'text/html').body.childNodes);
+            dp.localize(content);
+            page.append(...content.body.childNodes);
 
             return page;
         });
