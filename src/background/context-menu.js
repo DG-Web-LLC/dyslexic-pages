@@ -76,16 +76,32 @@ function onCreate() {
 }
 
 /**
- * Rebuilds the menu. Parents must appear before their children in MENU.
+ * Rebuilds the menu, or only removes it if it is turned off in the settings. Parents must appear
+ * before their children in MENU.
  */
 async function createMenu() {
+    let isOn = await dp.settings.get('context-menu');
+
     await dp.api.contextMenus.removeAll();
+
+    if ( !isOn ) {
+        return;
+    }
 
     for ( let entry of MENU ) {
         if ( entry.isSupported?.() ?? true ) {
             dp.api.contextMenus.create(entry.item, onCreate);
         }
     }
+}
+
+let lastUpdate = Promise.resolve();
+
+/**
+ * Updates one at a time, as two at once would add the same items twice.
+ */
+function updateMenu() {
+    lastUpdate = lastUpdate.then(createMenu).catch(onError);
 }
 
 /**
@@ -111,10 +127,15 @@ function onError(err) {
 
 // Mobile browsers have no context menus.
 if ( dp.api.contextMenus ) {
-    // The background script is restarted often, so the menu is only built on install and startup.
+    // The background script is restarted often, so the menu is only built when needed.
     dp.api.contextMenus.onClicked.addListener(onClick);
-    dp.api.runtime.onInstalled.addListener(() => createMenu().catch(onError));
-    dp.api.runtime.onStartup.addListener(() => createMenu().catch(onError));
+    dp.api.runtime.onInstalled.addListener(updateMenu);
+    dp.api.runtime.onStartup.addListener(updateMenu);
+    dp.api.storage.onChanged.addListener((changes, area) => {
+        if ( area === 'sync' && 'context-menu' in changes ) {
+            updateMenu();
+        }
+    });
 }
 
 })();

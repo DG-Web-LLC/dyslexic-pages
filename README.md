@@ -40,7 +40,8 @@ To add a page, create its folder, then add its menu option, empty element, style
 `index.html`. Styles shared by the text pages are in `text-page.css`.
 
 A page with settings has a `<dp-reset-button>` that resets only its own. The Reset page clears
-everything, so also list new settings there.
+everything, so also list new settings there. Settings that can be saved to a file are checked in
+`src/backup.js`, so add new ones there too.
 
 ## Components
 

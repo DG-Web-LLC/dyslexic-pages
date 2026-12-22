@@ -3,6 +3,23 @@
     <h2 id="theme-title" data-i18n="general_theme"></h2>
     <p data-i18n="general_theme_help"></p>
     <dp-theme-select aria-labelledby="theme-title"></dp-theme-select>
+    <h2 data-i18n="general_help"></h2>
+    <label class="setting">
+        <span data-i18n="general_context_menu"></span>
+        <dp-toggle id="context-menu"></dp-toggle>
+    </label>
+    <label class="setting">
+        <span data-i18n="general_tooltips"></span>
+        <dp-toggle id="tooltips"></dp-toggle>
+    </label>
+    <h2 data-i18n="general_backup"></h2>
+    <p data-i18n="general_backup_help"></p>
+    <div class="buttons">
+        <button id="save-backup" class="text-button" data-i18n="general_backup_save"></button>
+        <button id="load-backup" class="text-button" data-i18n="general_backup_load"></button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="backup-status" role="status"></p>
     <h2 data-i18n="reset_this_page"></h2>
     <dp-reset-button id="reset-general" data-i18n-label="general_reset" data-i18n-question="general_reset_confirm"></dp-reset-button>
 </div>

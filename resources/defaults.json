@@ -1,5 +1,7 @@
 {
     "theme": "system",
+    "context-menu": true,
+    "tooltips": true,
     "font-columns": 1,
     "user-fonts": [],
     "current-font": {

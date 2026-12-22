@@ -578,7 +578,7 @@
         "description": "Button that resets only the settings on the General page"
     },
     "general_reset_confirm": {
-        "message": "Reset the theme?",
+        "message": "Reset the theme, and turn the right-click menu and tips back on?",
         "description": "Asks before resetting the General page"
     },
     "pages_reset": {
@@ -684,5 +684,53 @@
                 "example": "Windows"
             }
         }
+    },
+    "general_help": {
+        "message": "Menus and Tips",
+        "description": "Heading above the right-click menu and tooltip switches"
+    },
+    "general_context_menu": {
+        "message": "Show Dyslexic Pages in the right-click menu",
+        "description": "Switch on the General page"
+    },
+    "general_tooltips": {
+        "message": "Show tips when pointing at buttons",
+        "description": "Switch on the General page that turns tooltips on or off"
+    },
+    "general_backup": {
+        "message": "Save Your Settings",
+        "description": "Heading above the buttons for saving and loading a settings file"
+    },
+    "general_backup_help": {
+        "message": "Save your settings to a file, to keep a copy or move them to another browser. The file lists your saved pages, so only share it with people you trust.",
+        "description": "Explains saving and loading a settings file"
+    },
+    "general_backup_save": {
+        "message": "Save to File",
+        "description": "Button that saves every setting to a file"
+    },
+    "general_backup_load": {
+        "message": "Load from File",
+        "description": "Button that loads every setting from a file"
+    },
+    "general_backup_confirm": {
+        "message": "Replace all your current settings with the ones in this file?",
+        "description": "Asks before loading a settings file"
+    },
+    "general_backup_done": {
+        "message": "Your settings were loaded",
+        "description": "Shown after loading a settings file"
+    },
+    "general_backup_error": {
+        "message": "This file could not be loaded. Your settings have not changed.",
+        "description": "Shown when a settings file cannot be used"
+    },
+    "reset_cleared_help": {
+        "message": "Your choices for the right-click menu and tips",
+        "description": "In the list of what a full reset clears"
+    },
+    "reset_backup": {
+        "message": "You can <1>save your settings</1> to a file first.",
+        "description": "Follows the warning on the Reset page. Keep the numbered tags around the words that are a link"
     }
 }

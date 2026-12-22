@@ -5,7 +5,7 @@ if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
 }
 
 /**
- * Add one <dp-tooltip></dp-tooltip> to the page. It shows a tooltip for any element with a data-tooltip attribute, including ones added later.
+ * Add one <dp-tooltip></dp-tooltip> to the page. Needs src/settings.js. It shows a tooltip for any element with a data-tooltip attribute, including ones added later.
  * It appears on hover or keyboard focus, stays while the pointer is on it, and closes on Escape.
  */
 (() => {
@@ -15,6 +15,7 @@ const HIDE_DELAY = 150; // Time to move the pointer onto the tooltip
 const GAP = 10;
 
 let tooltip = null;
+let isOn = true;
 let target = null;
 let hovered = null;
 let described = null;
@@ -22,6 +23,9 @@ let timer;
 
 function show(element) {
     hide();
+    if ( !isOn ) {
+        return;
+    }
     target = element;
     tooltip.textContent = element.dataset.tooltip;
     tooltip.showPopover();
@@ -47,6 +51,16 @@ function hide() {
 
     if ( tooltip.matches(':popover-open') ) {
         tooltip.hidePopover();
+    }
+}
+
+/**
+ * Tooltips can be turned off in the settings.
+ */
+async function updateSetting() {
+    isOn = await dp.settings.get('tooltips');
+    if ( !isOn ) {
+        hide();
     }
 }
 
@@ -119,6 +133,12 @@ class Tooltip extends HTMLElement {
         // A popover sits above everything, so scrolling areas cannot cut it off
         this.popover = 'manual';
         listen();
+        updateSetting();
+        dp.api.storage.onChanged.addListener((changes, area) => {
+            if ( area === 'sync' && 'tooltips' in changes ) {
+                updateSetting();
+            }
+        });
     }
 }
 
