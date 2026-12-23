@@ -10,16 +10,5 @@
             "name": "Abbie Gonzalez",
             "link": "https://opendyslexic.org/"
         }
-    },
-    "fonts": [
-        {
-            "urls": [
-                "*"
-            ],
-            "font-family": "Open Dyslexic",
-            "elements": [
-                "*"
-            ]
-        }
-    ]
+    }
 }

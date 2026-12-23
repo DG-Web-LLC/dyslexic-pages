@@ -286,7 +286,7 @@
         "description": "Each tag is a link to that font's license"
     },
     "about_credits_app": {
-        "message": "Dyslexic Pages is made by <1>DG Web LLC</1>. It is free software under the <2>GNU General Public License, version 3</2>.",
+        "message": "Dyslexic Pages is made by <1>DG Web LLC</1>. It is free software under the <2>GNU General Public License, version 3 or later</2>.",
         "description": "Credits for the extension. Keep the numbered tags around the words that are links"
     },
     "support_title": {
