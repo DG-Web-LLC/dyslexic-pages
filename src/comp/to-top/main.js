@@ -24,6 +24,8 @@ class ToTop extends HTMLElement {
     #button = null;
     #scroller = null;
     #timer;
+    // Also reports when a hidden page is shown again, as that brings back how far it was scrolled
+    #observer = new ResizeObserver(() => this.#update());
     #update = () => {
         // Keeps clear of the scrollbar, which has a different width in each browser
         this.style.setProperty('--scrollbar-size', `${this.#scroller.offsetWidth - this.#scroller.clientWidth}px`);
@@ -48,7 +50,7 @@ class ToTop extends HTMLElement {
         this.#scroller = this.#findScroller();
         // Scroll events do not bubble, but can be captured
         document.addEventListener('scroll', this.#update, true);
-        window.addEventListener('resize', this.#update);
+        this.#observer.observe(this.#scroller);
         this.#setOpen(false);
         this.#update();
     }
@@ -56,7 +58,7 @@ class ToTop extends HTMLElement {
     disconnectedCallback() {
         clearTimeout(this.#timer);
         document.removeEventListener('scroll', this.#update, true);
-        window.removeEventListener('resize', this.#update);
+        this.#observer.disconnect();
     }
 
     #findScroller() {

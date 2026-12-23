@@ -30,6 +30,7 @@
         <script src="/src/comp/font-card/main.js" defer></script>
         <script src="/src/comp/reset-button/main.js" defer></script>
         <script src="/src/comp/theme-select/main.js" defer></script>
+        <script src="/src/comp/to-top/main.js" defer></script>
         <script src="/src/comp/tooltip/main.js" defer></script>
         <script src="main.js" defer></script>
         <script src="fonts/main.js" defer></script>
@@ -99,6 +100,8 @@
                 <div class="menu-page" id="guide/settings" data-parent="guide"></div>
                 <div class="menu-page" id="about"></div>
                 <div class="menu-page" id="support"></div>
+                <!-- For every page except Fonts, which has its own as its list scrolls by itself -->
+                <dp-to-top></dp-to-top>
             </div>
         </div>
         <dp-font-editor></dp-font-editor>
