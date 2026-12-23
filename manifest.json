@@ -22,7 +22,6 @@
         "128": "resources/img/icon-128.png"
     },
     "permissions": [
-        "activeTab",
         "contextMenus",
         "fontSettings",
         "sidePanel",

@@ -159,6 +159,8 @@ It makes two files in `dist/`:
 
 To test without warnings in Firefox, load the Firefox zip in `about:debugging` instead of this folder.
 
+The answers for the stores' forms, such as why each permission is needed, are in [STORE.md](STORE.md).
+
 ### Writing cross-browser code
 
 Use `dp.api` instead of `browser` or `chrome`. Put anything that differs between browsers in
