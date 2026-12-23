@@ -1,6 +1,6 @@
 {
   "name": "dyslexic-pages-web-plugin",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "An accessibility suite for users with visual issues related to dyslexia.",
   "main": "src/main.js",
   "scripts": {
