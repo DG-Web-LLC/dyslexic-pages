@@ -362,8 +362,12 @@
         "description": "Heading above the contact details"
     },
     "support_contact": {
+        "message": "Contact us through <1>dgwebllc.com</1>. Tell us which website it was, what went wrong, which font you used and which browser you have. Add your Dyslexic Pages version, which is on the <2>About</2> page.",
+        "description": "How to get help. Keep the numbered tags around the words that are links"
+    },
+    "support_contact_form": {
         "message": "Contact us through <1>dgwebllc.com</1>. This form shows what to tell us:",
-        "description": "How to get help. A form follows it. Keep the numbered tags around the words that are links"
+        "description": "How to get help, while the report form is shown below it. Keep the numbered tags around the words that are links"
     },
     "support_version": {
         "message": "Dyslexic Pages version",

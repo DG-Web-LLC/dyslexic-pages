@@ -12,6 +12,12 @@ var dp = {
 };
 
 /**
+ * Whether the Support page shows the report form, and Help in the popup fills it in. It is off until
+ * the website can receive reports. See src/options/support/main.js for what to do before turning it on.
+ */
+dp.canReport = false;
+
+/**
  * The WebExtension API: `browser` in Firefox and Safari, `chrome` in Chrome and Edge.
  * Checking runtime.id avoids mistaking a page element with id="browser" for the API.
  */

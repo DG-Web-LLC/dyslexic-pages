@@ -74,7 +74,7 @@ let state = null;
  * on the computer are left out completely.
  */
 function getReport() {
-    if ( state === null || tab.incognito || !/^https?:/.test(state.url) ) {
+    if ( !dp.canReport || state === null || tab.incognito || !/^https?:/.test(state.url) ) {
         return null;
     }
 
