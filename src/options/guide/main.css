@@ -75,7 +75,7 @@
     align-items: center;
     gap: 8px;
 }
-.model-header img {
+.model-header > img {
     height: 28px;
 }
 .model-switch {

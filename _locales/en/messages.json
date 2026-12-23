@@ -27,10 +27,6 @@
         "message": "Dyslexic Pages - Displays Web Pages in a Dyslexic Friendly Font",
         "description": "Title of the popup and settings pages, shown on the browser tab"
     },
-    "icon_alt": {
-        "message": "Dyslexic Pages Icon",
-        "description": "Describes the logo to screen readers"
-    },
     "popup_help": {
         "message": "Help",
         "description": "Button that opens the Support page. Shown as a tooltip, so one to three words"

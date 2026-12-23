@@ -1,0 +1,23 @@
+/* The icon's own colors, in both themes, so the icon and the name look like one piece */
+dp-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 8px;
+    border: 3px solid rgb(70, 70, 70);
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.15;
+    text-align: start;
+    color: rgb(70, 70, 70);
+    background-color: rgb(193, 233, 246);
+}
+dp-logo img {
+    flex-shrink: 0;
+    height: 38px;
+}
+/* As narrow as the longest word, which puts each word on its own line */
+dp-logo span {
+    width: min-content;
+}

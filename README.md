@@ -86,6 +86,7 @@ Reusable parts are custom HTML elements. Each has a folder in `src/comp/` with o
 | `<dp-accordion>` | A section that opens and closes when its heading is clicked |
 | `<dp-toggle>` | An on/off switch. With a `name`, only one per name can be on |
 | `<dp-font-editor>` | The window for a font's name, maker and websites. Opens after installing a font, or from its menu |
+| `<dp-logo>` | The icon and name in one frame, for the top of a page |
 | `<dp-modal>` | A window over the page, such as for editing a font |
 | `<dp-menu>` | A button with three dots that opens a list of choices |
 | `<dp-font-card>` | A font with sample text and a switch to choose it. Add `compact`, `removable`, `built-in` or `previewable` |
