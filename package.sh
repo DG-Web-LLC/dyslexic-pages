@@ -5,14 +5,22 @@
 #   chrome   Chrome, Edge and Safari. Uses manifest.json as it is.
 #   firefox  Leaves out the entries only Chrome and Edge know, as Firefox warns about them.
 #
-# Needs only git and the standard sed and grep commands.
+# Needs only git (2.38 or later) and the standard sed, grep and tail commands.
 
 set -eu
 cd "$(dirname "$0")"
 
 files="LICENSE _locales resources src"
 manifest=$(git show HEAD:manifest.json)
-version=$(printf '%s\n' "$manifest" | sed -n 's/^ *"version" *: *"\(.*\)".*/\1/p')
+version=$(printf '%s\n' "$manifest" | sed -n 's/^ *"version" *: *"\([^"]*\)".*/\1/p')
+
+case "$version" in
+    "" | *[!0-9.]*)
+        echo "Could not read the version from manifest.json. Update package.sh." >&2
+        exit 1
+        ;;
+esac
+
 firefox_manifest=$(printf '%s\n' "$manifest" | sed \
     -e '/^ *"fontSettings",$/d' \
     -e '/^ *"sidePanel",$/d' \
@@ -21,6 +29,12 @@ firefox_manifest=$(printf '%s\n' "$manifest" | sed \
 # The lines above depend on how manifest.json is laid out, so check that they worked
 if printf '%s\n' "$firefox_manifest" | grep -E '"(fontSettings|sidePanel|side_panel)"'; then
     echo "Could not remove the entries above from the Firefox manifest. Update package.sh." >&2
+    exit 1
+fi
+
+# If side_panel is the last entry, everything after it is removed too, even the closing bracket
+if [ "$(printf '%s\n' "$firefox_manifest" | tail -n 1)" != "}" ]; then
+    echo "The end of the Firefox manifest is missing. Update package.sh." >&2
     exit 1
 fi
 
