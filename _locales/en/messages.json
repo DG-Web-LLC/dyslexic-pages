@@ -45,11 +45,19 @@
     },
     "popup_always": {
         "message": "Apply automatically",
-        "description": "Heading above the switches: All sites, This page, All of (website)"
+        "description": "Heading above the switches: This page, All of (website)"
     },
     "popup_all_sites": {
-        "message": "All sites",
+        "message": "Apply to All Sites",
         "description": "Switch that applies the font to every website"
+    },
+    "popup_all_sites_remove": {
+        "message": "Remove from All Sites",
+        "description": "Popup button, shown instead of Apply to All Sites while the font is on for all sites"
+    },
+    "popup_this_site": {
+        "message": "This Website",
+        "description": "Heading in the popup. Opens the choices for the open page and its website"
     },
     "popup_always_page": {
         "message": "This page",
@@ -298,15 +306,15 @@
         "description": "A common problem. Opens to show the answer"
     },
     "support_unchanged_apply": {
-        "message": "Open the Dyslexic Pages popup and choose Apply to This Page. This lasts until you reload or leave the page.",
+        "message": "Open the Dyslexic Pages popup, open This Website and choose Apply to This Page. This lasts until you reload or leave the page.",
         "description": "An answer to a common problem. Use the same words as the popup buttons it names"
     },
     "support_unchanged_all_sites": {
-        "message": "If the page shows a different font than the one you saved for it, check whether All sites is on. It uses the default font everywhere.",
+        "message": "If the page shows a different font than the one you saved for it, check whether the popup has a Remove from All Sites button. While it does, your default font is used everywhere.",
         "description": "An answer to a common problem. Use the same words as the popup buttons it names"
     },
     "support_unchanged_always": {
-        "message": "To apply the font every time, turn on an option under Apply automatically, or add the website to your <1>Pages</1> list.",
+        "message": "To apply the font every time, open This Website in the popup and turn on a switch under Apply automatically, or add the website to your <1>Pages</1> list.",
         "description": "An answer to a common problem. Use the same words as the popup buttons it names. Keep the numbered tags around the words that are links"
     },
     "support_unchanged_reload": {
@@ -326,7 +334,7 @@
         "description": "A common problem. Opens to show the answer"
     },
     "support_icons_answer": {
-        "message": "Some websites use a font to draw their icons. Dyslexic Pages leaves the common ones alone, but it can miss some. Choose Remove from This Page in the popup to see the icons again, and tell us which website it was.",
+        "message": "Some websites use a font to draw their icons. Dyslexic Pages leaves the common ones alone, but it can miss some. In the popup, open This Website and choose Remove from This Page to see the icons again, and tell us which website it was.",
         "description": "An answer to a common problem. Use the same words as the popup buttons it names"
     },
     "support_cut_off": {
@@ -1130,7 +1138,7 @@
         "description": "Text in the guide"
     },
     "guide_quick_start_apply": {
-        "message": "Choose Apply to This Page. The page changes to your font.",
+        "message": "Open This Website, then choose Apply to This Page. The page changes to your font.",
         "description": "Text in the guide"
     },
     "guide_quick_start_undo": {
@@ -1194,7 +1202,7 @@
         "description": "Heading in the guide"
     },
     "guide_getting_started_page_do": {
-        "message": "Open a website you often read. Open the popup and choose Apply to This Page.",
+        "message": "Open a website you often read. Open the popup, open This Website and choose Apply to This Page.",
         "description": "Text in the guide"
     },
     "guide_getting_started_page_see": {
@@ -1210,7 +1218,7 @@
         "description": "Heading in the guide"
     },
     "guide_getting_started_keep_do": {
-        "message": "In the popup, look under Apply automatically. Turn on the switch with the name of the website.",
+        "message": "In the popup, open This Website and look under Apply automatically. Turn on the switch with the name of the website.",
         "description": "Text in the guide"
     },
     "guide_getting_started_keep_see": {
@@ -1277,12 +1285,20 @@
         "message": "<1>Help and Settings.</1> The question mark opens the Support page. The gear opens these settings.",
         "description": "Text in the guide"
     },
+    "guide_popup_all": {
+        "message": "<1>Apply to All Sites.</1> Uses your default font on every website, until you choose Remove from All Sites.",
+        "description": "Text in the guide"
+    },
+    "guide_popup_site": {
+        "message": "<1>This Website.</1> Click it to show or hide the choices for the page you are on.",
+        "description": "Text in the guide"
+    },
     "guide_popup_apply": {
         "message": "<1>Apply to This Page.</1> Changes the font now, until you reload or leave the page. The button then says Remove from This Page.",
         "description": "Text in the guide"
     },
     "guide_popup_always": {
-        "message": "<1>Apply automatically.</1> Turn on a switch to use the font every time. You can pick all sites, only this page, or the whole website.",
+        "message": "<1>Apply automatically.</1> Turn on a switch to use the font every time you visit. You can pick only this page or the whole website.",
         "description": "Text in the guide"
     },
     "guide_popup_heading": {
@@ -1298,15 +1314,15 @@
         "description": "Text in the guide"
     },
     "guide_popup_grey": {
-        "message": "When Something Is Grey",
+        "message": "When Something Is Grey or Missing",
         "description": "Heading in the guide"
     },
     "guide_popup_grey_button": {
-        "message": "The button is grey on pages that cannot be changed, such as your browser's own settings and its extension store.",
+        "message": "This Website is not shown on pages that cannot be changed, such as your browser's own settings and its extension store.",
         "description": "Text in the guide"
     },
     "guide_popup_grey_switches": {
-        "message": "The page and website switches are grey while All sites is on. Your choices are kept, and work again when you turn it off.",
+        "message": "The page and website switches are grey while the font is on for all sites. Your choices are kept, and work again when you choose Remove from All Sites.",
         "description": "Text in the guide"
     },
     "guide_fonts_title": {
@@ -1486,7 +1502,7 @@
         "description": "Heading in the guide"
     },
     "guide_pages_add_popup": {
-        "message": "From the popup: open the page, then turn on a switch under Apply automatically.",
+        "message": "From the popup: open the page, open This Website, then turn on a switch under Apply automatically.",
         "description": "Text in the guide"
     },
     "guide_pages_add_list": {
@@ -1510,7 +1526,7 @@
         "description": "Heading in the guide"
     },
     "guide_pages_all_help": {
-        "message": "Turn on Apply to all sites. Every website then uses your default font, even ones that have their own. Your list is kept for when you turn it off.",
+        "message": "Turn on Apply to all sites on the Pages page, or choose Apply to All Sites in the popup. Every website then uses your default font, even ones that have their own. Your list is kept for when you turn it off.",
         "description": "Text in the guide"
     },
     "guide_pages_remove": {
@@ -1534,7 +1550,7 @@
         "description": "Text in the guide"
     },
     "guide_which_font_step_all": {
-        "message": "<1>All sites is on.</1> The page uses your default font.",
+        "message": "<1>You applied your font to all sites.</1> The page uses your default font.",
         "description": "Text in the guide"
     },
     "guide_which_font_step_page": {
@@ -1582,7 +1598,7 @@
         "description": "Text in the guide"
     },
     "guide_which_font_example_all": {
-        "message": "If you now turn on All sites, all three show Open Dyslexic.",
+        "message": "If you now choose Apply to All Sites, all three show Open Dyslexic.",
         "description": "Text in the guide"
     },
     "guide_which_font_stay": {

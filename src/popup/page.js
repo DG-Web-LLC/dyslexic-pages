@@ -3,16 +3,18 @@
 /**
  * The part of the popup that applies the font to the page in the current tab. Choosing a font
  * changes the saved page or website that covers the tab, or the default font if none does or
- * if "All sites" is on.
+ * if it is on for all sites.
  */
 (async () => {
 
 const button = document.querySelector('#apply-font');
 const allSites = document.querySelector('#all-sites');
+const thisSite = document.querySelector('#this-site');
 const alwaysPage = document.querySelector('#always-page');
 const alwaysSite = document.querySelector('#always-site');
 const status = document.querySelector('#page-status');
 
+let isAllSites = false;
 let entry = null; // The saved page or website that decides this page's font
 let font = null;  // The font this page uses, or would use
 
@@ -53,7 +55,7 @@ async function showFont(newEntry) {
     entry = newEntry;
     font = entry?.font ?? await dp.font.getCurrent();
 
-    let title = allSites.checked ? dp.text('font_for_all_sites') : dp.text('font_default');
+    let title = isAllSites ? dp.text('font_for_all_sites') : dp.text('font_default');
 
     if ( entry ) {
         title = dp.pages.isPage(entry.address) ? dp.text('font_for_page') : dp.text('font_for', entry.address);
@@ -88,12 +90,13 @@ function getReport() {
 async function send(message) {
     state = await dp.api.tabs.sendMessage(tab.id, message, { frameId: 0 }).catch(() => null) ?? null;
     button.disabled = state === null;
-    allSites.checked = await dp.pages.isAllSites();
+    isAllSites = await dp.pages.isAllSites();
+    allSites.textContent = dp.text(isAllSites ? 'popup_all_sites_remove' : 'popup_all_sites');
+    thisSite.hidden = state === null;
 
     // Kept as they are but not in use while the font is on for all sites
     for ( let input of [alwaysPage, alwaysSite] ) {
-        input.closest('label').hidden = state === null;
-        input.disabled = allSites.checked;
+        input.disabled = isAllSites;
     }
 
     if ( state === null ) {
@@ -112,7 +115,7 @@ async function send(message) {
     alwaysSite.closest('label').hidden = site === '';
     document.querySelector('#site-name').textContent = site;
     status.textContent = state.isMissing ? dp.text('font_missing') : '';
-    await showFont(allSites.checked ? null : matches[0] ?? null);
+    await showFont(isAllSites ? null : matches[0] ?? null);
 }
 
 /**
@@ -142,8 +145,8 @@ async function save(isPage, isOn) {
 }
 
 button.addEventListener('click', () => send({ type: 'set-page-state', applied: !state.applied }));
-allSites.addEventListener('change', async () => {
-    await dp.pages.setAllSites(allSites.checked).catch(() => {});
+allSites.addEventListener('click', async () => {
+    await dp.pages.setAllSites(!isAllSites).catch(() => {});
     await send({ type: 'get-page-state' });
 });
 alwaysPage.addEventListener('change', () => save(true, alwaysPage.checked));

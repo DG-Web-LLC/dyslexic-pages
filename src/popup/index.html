@@ -12,6 +12,7 @@
         <script src="/src/comp/theme.js" defer></script>
         <script src="/src/font/loader.js" defer></script>
         <script src="/src/comp/components.js" defer></script>
+        <script src="/src/comp/accordion/main.js" defer></script>
         <script src="/src/comp/toggle/main.js" defer></script>
         <script src="/src/comp/font-card/main.js" defer></script>
         <script src="/src/comp/to-top/main.js" defer></script>
@@ -26,22 +27,21 @@
             <button id="options-page" class="link" data-i18n-data-tooltip="popup_settings"><img class="header-logo" src="/resources/img/gear-icon.png" data-i18n-alt="popup_settings"></button>
         </div>
         <div class="page-area">
-            <button id="apply-font" disabled data-i18n="popup_apply"></button>
-            <fieldset id="always">
-                <legend data-i18n="popup_always"></legend>
-                <label>
-                    <span data-i18n="popup_all_sites"></span>
-                    <dp-toggle id="all-sites"></dp-toggle>
-                </label>
-                <label hidden>
-                    <span data-i18n="popup_always_page"></span>
-                    <dp-toggle id="always-page"></dp-toggle>
-                </label>
-                <label hidden>
-                    <span data-i18n="popup_always_site"><span id="site-name"></span></span>
-                    <dp-toggle id="always-site"></dp-toggle>
-                </label>
-            </fieldset>
+            <button id="all-sites" class="apply" data-i18n="popup_all_sites"></button>
+            <dp-accordion id="this-site" level="3" data-i18n-heading="popup_this_site" hidden>
+                <button id="apply-font" class="apply" disabled data-i18n="popup_apply"></button>
+                <fieldset id="always">
+                    <legend data-i18n="popup_always"></legend>
+                    <label>
+                        <span data-i18n="popup_always_page"></span>
+                        <dp-toggle id="always-page"></dp-toggle>
+                    </label>
+                    <label>
+                        <span data-i18n="popup_always_site"><span id="site-name"></span></span>
+                        <dp-toggle id="always-site"></dp-toggle>
+                    </label>
+                </fieldset>
+            </dp-accordion>
             <p id="page-status" role="status"></p>
         </div>
         <h2 id="font-title" data-i18n="font_default"></h2>

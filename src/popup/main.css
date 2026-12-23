@@ -48,7 +48,7 @@ body {
 .page-area {
     padding: 0 8px 8px;
 }
-#apply-font {
+.apply {
     width: 100%;
     padding: 8px;
     border: none;
@@ -59,9 +59,18 @@ body {
     background-color: var(--slider-background-color);
     cursor: pointer;
 }
-#apply-font:disabled {
+.apply:disabled {
     opacity: 0.5;
     cursor: default;
+}
+#this-site {
+    margin: 8px 0 0;
+}
+#this-site[hidden] {
+    display: none;
+}
+#this-site .accordion-content {
+    padding: 8px 4px 0;
 }
 #always {
     margin: 8px 0 0;
