@@ -1067,6 +1067,24 @@
         "message": "Guide",
         "description": "Settings menu option for the pages that explain how to use the extension"
     },
+    "menu_group": {
+        "message": "Pages in $PAGE$",
+        "description": "Label for screen readers, for the button that shows or hides the pages inside a menu option",
+        "placeholders": {
+            "page": {
+                "content": "$1",
+                "example": "Guide"
+            }
+        }
+    },
+    "menu_group_open": {
+        "message": "Show More",
+        "description": "Tooltip of the button that shows the pages inside a menu option, so one to three words"
+    },
+    "menu_group_close": {
+        "message": "Show Less",
+        "description": "Tooltip of the button that hides the pages inside a menu option, so one to three words"
+    },
     "guide_title": {
         "message": "Guide",
         "description": "Title of the page that lists the guide"

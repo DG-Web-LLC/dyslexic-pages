@@ -51,15 +51,12 @@ body {
 }
 .menu .menu-option {
     position: relative;
-    display: inline-block;
+    display: block;
     cursor: pointer;
 }
 .menu .menu-option span {
-    display: inline-block;
+    display: flow-root;
     text-align: left;
-    vertical-align: middle;
-    height: 100%;
-    width: 100%;
     border-radius: 25px;
     padding-left: 20px;
     transition: 0.3s;
@@ -72,7 +69,60 @@ body {
     transform: scale(1.05, 1.05);
     background-color: var(--background-color3);
 }
+/* The button is beside the option, not in it, so the rest of the option still opens its page */
+.menu-row {
+    position: relative;
+}
+.menu-row .menu-option p {
+    margin-right: 50px;
+}
+.menu-toggle {
+    position: absolute;
+    top: calc(50% - 18px);
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+.menu-toggle:hover {
+    background-color: var(--background-color2);
+}
+/* The arrow points down while closed and up while open, like an accordion's */
+.menu-toggle::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border: solid var(--font-color);
+    border-width: 0 3px 3px 0;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.3s;
+}
+.menu-toggle[aria-expanded="true"]::before {
+    transform: translateY(25%) rotate(225deg);
+}
+.sub-options {
+    margin: 2px 0 8px 18px;
+    padding-left: 8px;
+    border-left: 3px solid var(--background-color4);
+}
+.sub-options .menu-option span {
+    padding: 0 10px 0 14px;
+}
+.sub-options .menu-option p {
+    margin: 0.6em 0;
+}
+.sub-options .menu-option:hover span {
+    transform: none !important;
+}
 .menu .menu-option input[type="radio"] {
+    position: absolute;
     opacity: 0;
     width: 0;
     height: 0;

@@ -53,8 +53,9 @@ folder in `src/options/` with the same name as its id:
 - `main.js`: its logic, starting with `await dp.options.getPage('<id>')`, which adds the HTML
 
 To add a page, create its folder, then add its menu option, empty element, stylesheet and script to
-`index.html`. A page without a menu option, such as `install-font`, needs `data-parent` on its empty
-element, with the id of the page it belongs to. Styles shared by the text pages are in `text-page.css`.
+`index.html`. A page that belongs to another one, such as `install-font`, has no menu option there.
+Give its empty element `data-parent` with the id of that page, and `data-i18n-data-title` with the message
+for its name. It is then listed below that page's menu option. Styles shared by the text pages are in `text-page.css`.
 
 A page with settings has a `<dp-reset-button>` that resets only its own. The Reset page clears
 everything, so also list new settings there. Settings that can be saved to a file are checked in
@@ -67,7 +68,7 @@ of settings pages: `src/options/guide/main.html` lists the others, and each of t
 `src/options/guide/`. To add a page:
 
 1. Create `src/options/guide/<name>/main.html`. Its first heading is the title.
-2. In `src/options/index.html`, add an empty element with the id `guide/<name>` and `data-parent="guide"`.
+2. In `src/options/index.html`, add an empty element with the id `guide/<name>`, `data-parent="guide"` and its title.
    Their order there is the reading order.
 3. Add a link to it in `src/options/guide/main.html`.
 
