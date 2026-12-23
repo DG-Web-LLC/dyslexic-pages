@@ -51,6 +51,15 @@ body {
     height: 28px;
     width: auto;
 }
+/* In the colors of the other icons */
+#sidebar svg {
+    display: block;
+    height: 28px;
+    fill: rgb(193, 233, 246);
+    stroke: rgb(70, 70, 70);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
 .page-area {
     padding: 0 8px 8px;
 }

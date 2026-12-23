@@ -2,11 +2,44 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
+        <title data-i18n="name"></title>
+        <link rel="stylesheet" href="/src/style/theme.css">
+        <link rel="stylesheet" href="main.css">
         <script src="/src/main.js" defer></script>
         <script src="/src/comp/localize.js" defer></script>
+        <script src="/src/settings.js" defer></script>
+        <script src="/src/pages.js" defer></script>
+        <script src="/src/reading.js" defer></script>
+        <script src="/src/comp/theme.js" defer></script>
+        <script src="/src/font/loader.js" defer></script>
+        <script src="/src/comp/components.js" defer></script>
+        <script src="/src/comp/logo/main.js" defer></script>
+        <script src="/src/comp/accordion/main.js" defer></script>
+        <script src="/src/comp/toggle/main.js" defer></script>
+        <script src="/src/comp/reading-controls/main.js" defer></script>
+        <script src="/src/comp/to-top/main.js" defer></script>
+        <script src="/src/comp/tooltip/main.js" defer></script>
         <script src="main.js" defer></script>
     </head>
     <body>
-        <h1 data-i18n="sidebar_title"></h1>
+        <div class="header">
+            <h1><dp-logo></dp-logo></h1>
+            <button id="options-page" data-i18n-data-tooltip="popup_settings"><img src="/resources/img/gear-icon.png" data-i18n-alt="popup_settings"></button>
+        </div>
+        <button id="apply-font" class="button primary" disabled data-i18n="sidebar_apply" data-i18n-data-tooltip="sidebar_apply_tip"></button>
+        <p id="page-status" role="status"></p>
+        <label class="field" for="font"><span id="font-title" data-i18n="font_default"></span></label>
+        <select id="font" data-i18n-data-tooltip="sidebar_font_tip"></select>
+        <dp-reading-controls></dp-reading-controls>
+        <div id="scope-area">
+            <label class="field" for="scope" data-i18n="reading_scope"></label>
+            <select id="scope" data-i18n-data-tooltip="reading_scope_tip">
+                <option value="all" data-i18n="reading_scope_all"></option>
+                <option value="site"></option>
+            </select>
+        </div>
+        <button id="reset-reading" class="button" data-i18n="reading_back_to_normal" data-i18n-data-tooltip="reading_back_to_normal_tip"></button>
+        <dp-to-top></dp-to-top>
+        <dp-tooltip></dp-tooltip>
     </body>
 </html>

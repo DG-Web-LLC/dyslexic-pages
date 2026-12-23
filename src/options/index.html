@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="fonts/main.css">
         <link rel="stylesheet" href="install-font/main.css">
         <link rel="stylesheet" href="pages/main.css">
+        <link rel="stylesheet" href="reading/main.css">
         <link rel="stylesheet" href="general/main.css">
         <link rel="stylesheet" href="reset/main.css">
         <link rel="stylesheet" href="guide/main.css">
@@ -17,6 +18,7 @@
         <script src="/src/comp/localize.js" defer></script>
         <script src="/src/settings.js" defer></script>
         <script src="/src/pages.js" defer></script>
+        <script src="/src/reading.js" defer></script>
         <script src="/src/backup.js" defer></script>
         <script src="/src/comp/theme.js" defer></script>
         <script src="/src/font/loader.js" defer></script>
@@ -29,6 +31,7 @@
         <script src="/src/comp/modal/main.js" defer></script>
         <script src="/src/comp/font-editor/main.js" defer></script>
         <script src="/src/comp/font-card/main.js" defer></script>
+        <script src="/src/comp/reading-controls/main.js" defer></script>
         <script src="/src/comp/reset-button/main.js" defer></script>
         <script src="/src/comp/theme-select/main.js" defer></script>
         <script src="/src/comp/to-top/main.js" defer></script>
@@ -39,6 +42,7 @@
         <script src="fonts/font-menu.js" defer></script>
         <script src="install-font/main.js" defer></script>
         <script src="pages/main.js" defer></script>
+        <script src="reading/main.js" defer></script>
         <script src="general/main.js" defer></script>
         <script src="reset/main.js" defer></script>
         <script src="guide/main.js" defer></script>
@@ -60,6 +64,10 @@
                     <label class="menu-option">
                         <input type="radio" name="menu-group" value="pages">
                         <span><p data-i18n="menu_pages"></p></span>
+                    </label>
+                    <label class="menu-option">
+                        <input type="radio" name="menu-group" value="reading">
+                        <span><p data-i18n="menu_reading"></p></span>
                     </label>
                     <label class="menu-option">
                         <input type="radio" name="menu-group" value="general">
@@ -87,6 +95,7 @@
                 <div class="menu-page" id="fonts"></div>
                 <div class="menu-page" id="install-font" data-parent="fonts" data-i18n-data-title="install_title"></div>
                 <div class="menu-page" id="pages"></div>
+                <div class="menu-page" id="reading"></div>
                 <div class="menu-page" id="general"></div>
                 <div class="menu-page" id="reset"></div>
                 <!-- The guide, in reading order -->
@@ -97,6 +106,7 @@
                 <div class="menu-page" id="guide/fonts" data-parent="guide" data-i18n-data-title="guide_fonts_title"></div>
                 <div class="menu-page" id="guide/install-fonts" data-parent="guide" data-i18n-data-title="guide_install_fonts_title"></div>
                 <div class="menu-page" id="guide/pages" data-parent="guide" data-i18n-data-title="guide_pages_title"></div>
+                <div class="menu-page" id="guide/reading" data-parent="guide" data-i18n-data-title="guide_reading_title"></div>
                 <div class="menu-page" id="guide/which-font" data-parent="guide" data-i18n-data-title="guide_which_font_title"></div>
                 <div class="menu-page" id="guide/settings" data-parent="guide" data-i18n-data-title="guide_settings_title"></div>
                 <div class="menu-page" id="about"></div>

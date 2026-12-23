@@ -23,6 +23,20 @@ const MENU = [
     },
     {
         item: {
+            id: MENU_ID + "-ruler",
+            title: dp.browser.local.getMessage("context_menu_ruler"),
+            parentId: MENU_ID,
+            contexts: ["page", "frame", "selection", "link", "editable", "image", "video", "audio"],
+            documentUrlPatterns: ["http://*/*", "https://*/*", "file:///*"],
+        },
+        action: async (info) => {
+            let { site, reading } = await dp.reading.find(info.pageUrl);
+
+            await dp.reading.set(site, { ...reading, ruler: !reading.ruler });
+        }
+    },
+    {
+        item: {
             id: MENU_ID + "-sidebar",
             title: dp.browser.local.getMessage("context_menu_side_open"),
             parentId: MENU_ID,

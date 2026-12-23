@@ -1,0 +1,28 @@
+<div class="text-page">
+    <h1 data-i18n="reading_title"></h1>
+    <p data-i18n="reading_intro"></p>
+    <p data-i18n="reading_intro_sidebar"><a href="#guide/reading"></a></p>
+    <label for="reading-site" data-i18n="reading_settings_for"></label>
+    <div class="field">
+        <select id="reading-site"></select>
+        <button id="remove-reading-site" class="text-button" type="button" hidden data-i18n="pages_remove"></button>
+    </div>
+    <p id="reading-site-help"></p>
+    <p id="reading-status" role="status"></p>
+    <h2 data-i18n="reading_sample"></h2>
+    <div id="reading-sample">
+        <p data-i18n="guide_quick_start_page_text"></p>
+        <div class="ruler"></div>
+    </div>
+    <dp-reading-controls></dp-reading-controls>
+    <h2 data-i18n="reading_add"></h2>
+    <form id="add-reading-site">
+        <label for="reading-address" data-i18n="reading_add_label"></label>
+        <div class="field">
+            <input id="reading-address" type="text" autocomplete="off" spellcheck="false" required>
+            <button class="text-button" data-i18n="pages_add"></button>
+        </div>
+    </form>
+    <h2 data-i18n="reset_this_page"></h2>
+    <dp-reset-button id="reset-reading" data-i18n-label="reading_reset" data-i18n-question="reading_reset_confirm"></dp-reset-button>
+</div>

@@ -18,6 +18,7 @@ let applied = false;  // Whether this page should use the chosen font
 let fontName = null;  // The font saved for this page, or null for the default font
 let reason = 'none';  // Why the font applies automatically: 'all', 'saved' or 'none'
 let choice = null;    // What the popup button last asked for. Lasts until the page is reloaded
+let reading = null;   // The reading settings for this page, see src/reading.js
 let isMissing = false;
 let address = location.href;
 
@@ -44,15 +45,21 @@ async function render() {
     }
 }
 
-async function setState(newApplied, newFontName) {
-    if ( newApplied === applied && newFontName === fontName ) {
+async function setState(newApplied, newFontName, newReading) {
+    if ( newApplied === applied && newFontName === fontName && JSON.stringify(newReading) === JSON.stringify(reading) ) {
         return;
     }
+
+    // The ruler also works without the font, and that alone does not concern anything else
+    let isShared = applied || newApplied;
+
     applied = newApplied;
     fontName = newFontName;
+    reading = newReading;
+    dp.reading.apply(reading, applied);
 
-    if ( isTopPage ) {
-        dp.api.runtime.sendMessage({ type: 'page-changed', applied, fontName }).catch(() => {});
+    if ( isTopPage && isShared ) {
+        dp.api.runtime.sendMessage({ type: 'page-changed', applied, fontName, reading }).catch(() => {});
     }
     await render();
 }
@@ -70,29 +77,35 @@ async function update() {
         reason = newReason;
         choice = null;
     }
-    await setState(choice ?? reason !== 'none', isAllSites ? null : entry?.font?.name ?? null);
+    await setState(choice ?? reason !== 'none', isAllSites ? null : entry?.font?.name ?? null, (await dp.reading.find(location.href)).reading);
 }
 
 async function updateFrame() {
     let state = await dp.api.runtime.sendMessage({ type: 'get-frame-state' });
 
-    await setState(state?.applied ?? false, state?.fontName ?? null);
+    await setState(state?.applied ?? false, state?.fontName ?? null, state?.reading ?? null);
 }
 
 async function getState() {
     await update();
     await render();
 
-    return { url: location.href, applied, fontName, isMissing };
+    return { url: location.href, applied, fontName, reading, isMissing };
 }
 
 // Errors are ignored here: they only happen in pages left open after the extension is updated.
 const refresh = () => (isTopPage ? update() : updateFrame()).catch(() => {});
 
 dp.api.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    // While a slider is moved. It is saved once the user lets go
+    if ( message.type === 'preview-reading' ) {
+        reading = message.reading;
+        dp.reading.apply(reading, applied);
+        return;
+    }
     if ( !isTopPage ) {
         if ( message.type === 'set-frame-state' ) {
-            setState(message.applied, message.fontName);
+            setState(message.applied, message.fontName, message.reading);
         }
         return;
     }
@@ -110,7 +123,7 @@ dp.api.storage.onChanged.addListener((changes, area) => {
     if ( area === 'local' && ('page-font' in changes || 'font-faces' in changes) ) {
         render();
     }
-    if ( isTopPage && dp.pages.isChange(changes, area) ) {
+    if ( isTopPage && (dp.pages.isChange(changes, area) || dp.reading.isChange(changes, area)) ) {
         refresh();
     }
 });

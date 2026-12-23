@@ -1,7 +1,7 @@
 "use strict";
 
-if ( typeof dp === 'undefined' || typeof dp.settings === 'undefined' || typeof dp.pages === 'undefined' ) {
-    throw new Error('Failed to load dependency: src/settings.js and src/pages.js');
+if ( typeof dp === 'undefined' || typeof dp.settings === 'undefined' || typeof dp.reading === 'undefined' ) {
+    throw new Error('Failed to load dependency: src/settings.js and src/reading.js');
 }
 
 /**
@@ -45,6 +45,9 @@ const CHECKS = {
 function isValid(name, value) {
     if ( dp.pages.isSavedKey(name) ) {
         return value === true || isFont(value);
+    }
+    if ( dp.reading.isSavedKey(name) ) {
+        return dp.reading.isValid(value);
     }
 
     return Object.hasOwn(CHECKS, name) && CHECKS[name](value);

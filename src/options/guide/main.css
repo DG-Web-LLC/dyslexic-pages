@@ -78,6 +78,14 @@
 .model-header > img {
     height: 28px;
 }
+.model-header .sidebar-icon {
+    display: block;
+    height: 28px;
+    fill: rgb(193, 233, 246);
+    stroke: rgb(70, 70, 70);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
 .model-switch {
     display: flex;
     align-items: center;

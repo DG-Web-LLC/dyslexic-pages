@@ -12,7 +12,7 @@ if ( typeof dp === 'undefined' || typeof dp.component === 'undefined' ) {
  *   <dp-accordion heading="System Fonts" open>...</dp-accordion>  starts open
  *
  * The heading is an <h2>. Inside a section that already has one, add level="3" for a smaller <h3>.
- * Its `isOpen` property opens or closes it.
+ * An optional `tip` attribute gives the heading a tooltip. Its `isOpen` property opens or closes it.
  */
 (() => {
 
@@ -33,6 +33,9 @@ class Accordion extends HTMLElement {
         content.className = 'accordion-content';
         content.append(...this.childNodes);
         summary.append(heading);
+        if ( this.hasAttribute('tip') ) {
+            summary.dataset.tooltip = this.getAttribute('tip');
+        }
         this.#details.open = this.hasAttribute('open');
         this.#details.append(summary, content);
         this.append(this.#details);

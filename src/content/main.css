@@ -1,5 +1,6 @@
 /*
- * Applies the chosen font to every element except the ones listed in :not().
+ * Applies the chosen font to every element except the ones listed in :not(), and the reading
+ * settings for spacing. src/content/reading.js turns those on.
  *
  * Icon fonts draw pictures in place of letters, so changing their font shows stray letters
  * or boxes. Listed elements keep the site's font, or inherit the chosen one if the site
@@ -7,8 +8,10 @@
  *
  * The unused ID at the end only raises specificity above the site's own !important rules.
  */
-:root[data-dyslexic-pages],
-:root[data-dyslexic-pages] *:not(
+:root[data-dyslexic-pages] {
+    font-family: var(--dyslexic-pages-font) !important;
+}
+*:not(
     [class*="icon" i],
     [class*="glyph" i],
     [class*="material-symbols"],
@@ -22,5 +25,94 @@
     mjx-container, mjx-container *,
     #dyslexic-pages#dyslexic-pages
 ) {
-    font-family: var(--dyslexic-pages-font) !important;
+    :root[data-dyslexic-pages] & {
+        font-family: var(--dyslexic-pages-font) !important;
+    }
+    :root[data-dyslexic-pages-reading~="letters"] & {
+        letter-spacing: var(--dyslexic-pages-letters) !important;
+    }
+    :root[data-dyslexic-pages-reading~="words"] & {
+        word-spacing: var(--dyslexic-pages-words) !important;
+    }
+    :root[data-dyslexic-pages-reading~="lines"] & {
+        line-height: var(--dyslexic-pages-lines) !important;
+    }
+}
+
+/* Icons would inherit the spacing, and space between the letters of an icon's name shows the name instead */
+:root[data-dyslexic-pages-reading~="letters"] :is(
+    [class*="icon" i],
+    [class*="glyph" i],
+    [class*="material-symbols"],
+    [class*="google-symbols"],
+    [class^="fa-"], [class*=" fa-"],
+    .fa, .fas, .far, .fal, .fab, .bi, .ti
+):not(#dyslexic-pages#dyslexic-pages) {
+    letter-spacing: normal !important;
+}
+
+/* Text size. The properties hold what the website uses. */
+:root[data-dyslexic-pages-reading~="size"] [data-dyslexic-pages-text]:not(#dyslexic-pages#dyslexic-pages) {
+    font-size: calc(var(--dyslexic-pages-size) * var(--dyslexic-pages-scale)) !important;
+}
+:root[data-dyslexic-pages-reading~="size"]:not([data-dyslexic-pages-reading~="lines"]) [data-dyslexic-pages-text]:not(#dyslexic-pages#dyslexic-pages) {
+    line-height: var(--dyslexic-pages-line) !important;
+}
+:root[data-dyslexic-pages-reading~="measure"] *:not(#dyslexic-pages#dyslexic-pages) {
+    transition: none !important;
+}
+
+/* High-contrast mode */
+:root[data-dyslexic-pages-reading~="contrast"]:not(#dyslexic-pages#dyslexic-pages) {
+    color-scheme: var(--dyslexic-pages-scheme) !important;
+    color: var(--dyslexic-pages-text) !important;
+    background: var(--dyslexic-pages-back) !important;
+
+    *:not(#dyslexic-pages#dyslexic-pages) {
+        color: var(--dyslexic-pages-text) !important;
+        -webkit-text-fill-color: currentcolor !important;
+        text-shadow: none !important;
+    }
+    :any-link:not(#dyslexic-pages#dyslexic-pages), :any-link *:not(#dyslexic-pages#dyslexic-pages) {
+        color: var(--dyslexic-pages-link) !important;
+    }
+    [data-dyslexic-pages-back]:not(#dyslexic-pages#dyslexic-pages) {
+        background-color: var(--dyslexic-pages-back) !important;
+    }
+    [data-dyslexic-pages-back="gradient"]:not(#dyslexic-pages#dyslexic-pages) {
+        background-image: none !important;
+    }
+    [data-dyslexic-pages-back]:is(button, input, select, textarea, [role="button"]):not(#dyslexic-pages#dyslexic-pages) {
+        background-color: var(--dyslexic-pages-control) !important;
+    }
+    /* Not for everything, as many borders are meant to be invisible */
+    :is(input, select, textarea):not(#dyslexic-pages#dyslexic-pages) {
+        border-color: var(--dyslexic-pages-text) !important;
+    }
+    [data-dyslexic-pages-back="icon"]:not(#dyslexic-pages#dyslexic-pages#dyslexic-pages) {
+        background-color: currentcolor !important;
+    }
+    /* A website's own highlight could hide the new text color */
+    *:not([data-dyslexic-pages-back], #dyslexic-pages#dyslexic-pages):is(:hover, :focus, :active) {
+        background-color: transparent !important;
+    }
+    ::placeholder {
+        color: var(--dyslexic-pages-text) !important;
+        opacity: 0.8 !important;
+    }
+}
+
+/* Reading ruler. The ID is repeated to go above the rules here and the website's. */
+#dyslexic-pages-ruler#dyslexic-pages-ruler#dyslexic-pages-ruler {
+    all: initial !important;
+    position: fixed !important;
+    right: 0 !important;
+    left: 0 !important;
+    z-index: 2147483647 !important;
+    /* The dimming alone hardly shows on a dark page */
+    border: solid rgb(80 203 255 / 0.6) !important;
+    border-width: 3px 0 !important;
+    box-shadow: 0 0 0 200vmax rgb(0 0 0 / 0.55) !important;
+    transform: translateY(-50%) !important;
+    pointer-events: none !important;
 }

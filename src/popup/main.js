@@ -18,6 +18,19 @@ document.querySelector('#help-page').addEventListener('click', async () => {
     await dp.api.tabs.create({ url: dp.api.runtime.getURL('/src/options/index.html#support') });
     window.close();
 });
+
+if ( dp.browser.sidebar ) {
+    let button = document.querySelector('#sidebar');
+    let [tab] = await dp.api.tabs.query({ active: true, currentWindow: true });
+
+    button.hidden = false;
+    // Browsers only allow this directly after a click, so the tab is looked up first
+    button.addEventListener('click', async () => {
+        await dp.browser.sidebar.toggle(tab);
+        window.close();
+    });
+}
+
 preview.addEventListener('input', () => {
     body.querySelectorAll('dp-font-card').forEach((card) => { card.text = preview.value; });
 });

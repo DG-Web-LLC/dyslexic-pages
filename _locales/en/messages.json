@@ -15,6 +15,10 @@
         "message": "Close Sidebar",
         "description": "Right-click menu item that closes the sidebar"
     },
+    "context_menu_ruler": {
+        "message": "Show or Hide Ruler",
+        "description": "Right-click menu item that turns the reading ruler on or off"
+    },
     "context_menu_settings": {
         "message": "Open Settings",
         "description": "Right-click menu item that opens the settings page"
@@ -90,10 +94,6 @@
     "menu_support": {
         "message": "Support",
         "description": "Settings menu item for the Support page"
-    },
-    "sidebar_title": {
-        "message": "Hello From side Panel",
-        "description": "Temporary heading in the sidebar"
     },
     "font_enable": {
         "message": "Enable:",
@@ -684,7 +684,7 @@
         "description": "Heading above the links to pages with their own reset button"
     },
     "reset_single_help": {
-        "message": "<1>Fonts</1>, <2>Pages</2> and <3>General</3> each have a button that resets only the settings on that page.",
+        "message": "<1>Fonts</1>, <2>Pages</2>, <3>Reading</3> and <4>General</4> each have a button that resets only the settings on that page.",
         "description": "Points to pages with their own reset button. Keep the numbered tags around the words that are links"
     },
     "font_origins": {
@@ -1296,7 +1296,7 @@
         "description": "Heading in the picture of the popup. Same words as font_for"
     },
     "guide_popup_buttons": {
-        "message": "<1>Help and Settings.</1> The question mark opens the Support page. The gear opens these settings.",
+        "message": "<1>Sidebar, Help and Settings.</1> The first button opens the sidebar with the reading controls, if your browser has one. The question mark opens the Support page. The gear opens these settings.",
         "description": "Text in the guide"
     },
     "guide_popup_all": {
@@ -1652,7 +1652,7 @@
         "description": "Heading in the guide"
     },
     "guide_settings_menu_help": {
-        "message": "When you right-click a web page, the menu has a Dyslexic Pages entry. Open Settings brings you here. In some browsers there is also Open Sidebar. The sidebar has nothing in it yet.",
+        "message": "When you right-click a web page, the menu has a Dyslexic Pages entry. Open Settings brings you here. Show or Hide Ruler turns the reading ruler on or off. In some browsers there is also Open Sidebar, for the reading controls.",
         "description": "Text in the guide"
     },
     "guide_settings_tips": {
@@ -1696,11 +1696,301 @@
         "description": "Heading in the guide"
     },
     "guide_settings_reset_help": {
-        "message": "Fonts, Pages and General each have a button that resets only that page. The <1>Reset</1> page clears everything. You cannot undo this, so save your settings to a file first.",
+        "message": "Fonts, Pages, Reading and General each have a button that resets only that page. The <1>Reset</1> page clears everything. You cannot undo this, so save your settings to a file first.",
         "description": "Text in the guide"
     },
     "support_guide": {
         "message": "To learn how the app works, see the <1>Guide</1>.",
         "description": "Text at the top of the Support page. <1> is a link"
+    },
+    "menu_reading": {
+        "message": "Reading",
+        "description": "Settings menu option for text size, spacing, colors and the reading ruler"
+    },
+    "reading_title": {
+        "message": "Reading",
+        "description": "Title of the settings page for text size, spacing, colors and the reading ruler"
+    },
+    "reading_intro": {
+        "message": "Change how text looks on web pages, beyond the font. These settings are used on every page where your font is applied. The ruler works on any page.",
+        "description": "Text on the Reading page"
+    },
+    "reading_intro_sidebar": {
+        "message": "You can also change them in the sidebar, next to the page you are reading. See the <1>Guide</1>.",
+        "description": "Text on the Reading page. <1> is a link"
+    },
+    "reading_settings_for": {
+        "message": "Settings for",
+        "description": "Label of a list with All websites and each website that has its own settings"
+    },
+    "reading_all_help": {
+        "message": "Used on every website that does not have its own settings.",
+        "description": "Shown while All websites is chosen"
+    },
+    "reading_site_help": {
+        "message": "Only used on this website. Choose Remove to use the settings for all websites there again.",
+        "description": "Shown while a website is chosen. Use the same word as the Remove button"
+    },
+    "reading_sample": {
+        "message": "Sample",
+        "description": "Heading above a sample text on the Reading page"
+    },
+    "reading_text": {
+        "message": "Text Size and Spacing",
+        "description": "Heading above sliders"
+    },
+    "reading_size": {
+        "message": "Text size",
+        "description": "Name of a slider"
+    },
+    "reading_letters": {
+        "message": "Letter spacing",
+        "description": "Name of a slider"
+    },
+    "reading_words": {
+        "message": "Word spacing",
+        "description": "Name of a slider"
+    },
+    "reading_lines": {
+        "message": "Line spacing",
+        "description": "Name of a slider"
+    },
+    "reading_normal": {
+        "message": "Normal",
+        "description": "Value of a slider that keeps the style of the website"
+    },
+    "reading_contrast": {
+        "message": "High-Contrast Mode",
+        "description": "Heading above the choice of colors"
+    },
+    "reading_contrast_use": {
+        "message": "Use high contrast",
+        "description": "Switch that turns high-contrast mode on"
+    },
+    "reading_colors": {
+        "message": "Colors",
+        "description": "Label for screen readers, for the choice of colors"
+    },
+    "reading_colors_white": {
+        "message": "Black on white",
+        "description": "Text color and background color"
+    },
+    "reading_colors_cream": {
+        "message": "Black on cream",
+        "description": "Text color and background color"
+    },
+    "reading_colors_blue": {
+        "message": "Black on light blue",
+        "description": "Text color and background color"
+    },
+    "reading_colors_black": {
+        "message": "White on black",
+        "description": "Text color and background color"
+    },
+    "reading_colors_yellow": {
+        "message": "Yellow on black",
+        "description": "Text color and background color"
+    },
+    "reading_ruler": {
+        "message": "Reading Ruler",
+        "description": "Heading above the settings of a clear bar that follows the pointer while the rest of the page is dimmed"
+    },
+    "reading_ruler_tip": {
+        "message": "Helps you keep your place. A clear bar follows your pointer, and the rest of the page is dimmed.",
+        "description": "Tooltip that explains the reading ruler"
+    },
+    "reading_ruler_use": {
+        "message": "Show ruler",
+        "description": "Switch that turns the reading ruler on"
+    },
+    "reading_ruler_height": {
+        "message": "Height",
+        "description": "Name of a slider for the height of the reading ruler"
+    },
+    "reading_scope": {
+        "message": "Use these settings on",
+        "description": "Label of a list with All websites and the website of the open page"
+    },
+    "reading_scope_all": {
+        "message": "All websites",
+        "description": "In the list of where to use the reading settings"
+    },
+    "reading_scope_site": {
+        "message": "Only $ADDRESS$",
+        "description": "In the list of where to use the reading settings",
+        "placeholders": {
+            "address": {
+                "content": "$1",
+                "example": "example.com"
+            }
+        }
+    },
+    "reading_back_to_normal": {
+        "message": "Reset to Normal",
+        "description": "Button in the sidebar that turns all reading settings off"
+    },
+    "sidebar_apply": {
+        "message": "Apply Font Settings",
+        "description": "Button in the sidebar that shows the open page in the chosen font, with the text and color settings"
+    },
+    "sidebar_apply_tip": {
+        "message": "Use your font on this page, and change its text and colors.",
+        "description": "Tooltip of Apply Font Settings"
+    },
+    "sidebar_remove": {
+        "message": "Remove Font Settings",
+        "description": "Button in the sidebar, shown instead of Apply Font Settings once they are applied"
+    },
+    "sidebar_remove_tip": {
+        "message": "Show this page in its own font, text and colors.",
+        "description": "Tooltip of Remove Font Settings"
+    },
+    "reading_add": {
+        "message": "Give a Website Its Own Settings",
+        "description": "Heading above a box to add a website on the Reading page"
+    },
+    "reading_add_label": {
+        "message": "Type a website, such as example.com",
+        "description": "Label of a box on the Reading page"
+    },
+    "reading_reset": {
+        "message": "Reset Reading",
+        "description": "Button that resets only the settings on the Reading page"
+    },
+    "reading_reset_confirm": {
+        "message": "Turn off all reading settings, also the ones for single websites?",
+        "description": "Asks before resetting the Reading page"
+    },
+    "reset_cleared_reading": {
+        "message": "Your reading settings, such as text size and high-contrast mode",
+        "description": "In the list of what a full reset clears"
+    },
+    "about_features_reading": {
+        "message": "Change <1>text size, spacing and contrast</1>, and use a reading ruler.",
+        "description": "A feature. <1> is a link"
+    },
+    "guide_reading_title": {
+        "message": "Reading Controls",
+        "description": "Title of a page in the guide"
+    },
+    "guide_reading_about": {
+        "message": "Text size, spacing, high-contrast mode and a ruler to keep your place.",
+        "description": "Says what the page in the guide is about, in the list of pages"
+    },
+    "guide_reading_intro": {
+        "message": "A font is only part of what makes text easy to read. These controls change the rest.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_where": {
+        "message": "Where to Find Them",
+        "description": "Heading in the guide"
+    },
+    "guide_reading_where_sidebar": {
+        "message": "<1>The sidebar</1> stays open beside the page, so you see each change as you make it. Open it with the first button in the popup, or right-click a page and choose Dyslexic Pages, then Open Sidebar. Some browsers do not have a sidebar.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_where_settings": {
+        "message": "<1>Reading</1> in these settings has the same controls with a sample text.",
+        "description": "Text in the guide. <1> is a link"
+    },
+    "guide_reading_where_applied": {
+        "message": "The text and color controls work on every page where your font is applied. If they are grey in the sidebar, choose Apply Font Settings first. The ruler works on any page, with or without your font.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_controls": {
+        "message": "What Each One Does",
+        "description": "Heading in the guide"
+    },
+    "guide_reading_controls_help": {
+        "message": "This is a picture of the controls.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_size": {
+        "message": "<1>Text size.</1> Makes the words larger or smaller. Pictures stay the same size, which is different from the zoom in your browser.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_spacing": {
+        "message": "<1>Letter, word and line spacing.</1> Adds room, so that letters and lines are easier to tell apart. Try a little at a time.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_contrast": {
+        "message": "<1>High-contrast mode.</1> Shows the whole page in one pair of colors that stand out clearly from each other.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_ruler": {
+        "message": "<1>Reading ruler.</1> Keeps a clear bar at your pointer and dims the rest of the page. Move the pointer down as you read. Change its height to show one line or a few. To turn it on or off quickly, right-click the page and choose Dyslexic Pages, then Show or Hide Ruler.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_normal": {
+        "message": "Normal beside a slider means the page keeps its own style. Reset to Normal in the sidebar turns everything off.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_site": {
+        "message": "Settings for One Website",
+        "description": "Heading in the guide"
+    },
+    "guide_reading_site_help": {
+        "message": "Below the controls in the sidebar, choose Only and the name of the website. Your changes then stay on that website. To go back, choose All websites.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_limits": {
+        "message": "Good to Know",
+        "description": "Heading in the guide"
+    },
+    "guide_reading_limits_layout": {
+        "message": "Large text and wide spacing can make some pages overlap or cut words off. Use a lower value there, with settings for that website.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_limits_pictures": {
+        "message": "High-contrast mode does not change pictures or the words inside them. Some small icons are pictures too, and can be hard to see on black.",
+        "description": "Text in the guide"
+    },
+    "guide_reading_limits_frames": {
+        "message": "The ruler stops at parts that come from another website, such as videos and ads.",
+        "description": "Text in the guide"
+    },
+    "reading_text_tip": {
+        "message": "Make words larger, or give them more room.",
+        "description": "Tooltip of the Text Size and Spacing section"
+    },
+    "reading_size_tip": {
+        "message": "Make words larger or smaller. Pictures stay the same.",
+        "description": "Tooltip of a slider"
+    },
+    "reading_letters_tip": {
+        "message": "Add space between letters.",
+        "description": "Tooltip of a slider"
+    },
+    "reading_words_tip": {
+        "message": "Add space between words.",
+        "description": "Tooltip of a slider"
+    },
+    "reading_lines_tip": {
+        "message": "Add space between lines.",
+        "description": "Tooltip of a slider"
+    },
+    "reading_contrast_tip": {
+        "message": "Show the page in two colors that stand out clearly from each other.",
+        "description": "Tooltip of high-contrast mode"
+    },
+    "reading_colors_tip": {
+        "message": "Use these colors",
+        "description": "Tooltip of a choice of text and background color"
+    },
+    "reading_ruler_height_tip": {
+        "message": "Make the clear bar taller or shorter.",
+        "description": "Tooltip of the slider for the height of the reading ruler"
+    },
+    "reading_scope_tip": {
+        "message": "Use these settings everywhere, or only on this website.",
+        "description": "Tooltip of the list of where to use the reading settings"
+    },
+    "reading_back_to_normal_tip": {
+        "message": "Turn off the ruler, and the text and color changes. Your font stays.",
+        "description": "Tooltip of Reset to Normal"
+    },
+    "sidebar_font_tip": {
+        "message": "Choose a font",
+        "description": "Tooltip of the list of fonts in the sidebar"
     }
 }

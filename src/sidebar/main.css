@@ -1,0 +1,93 @@
+:root {
+    --scrollbar-width: thin;
+    --current-font: "Open Dyslexic";
+}
+*, *::after, *::before {
+    box-sizing: border-box;
+}
+html {
+    scrollbar-color: var(--scrollbar-color);
+    scrollbar-width: var(--scrollbar-width);
+}
+/* The user chooses how wide the sidebar is */
+body {
+    margin: 0;
+    padding: 12px 12px 65px; /* Room for the Back to Top button */
+    font-family: var(--current-font);
+    font-size: 15px;
+}
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.header h1 {
+    margin: 0;
+}
+#options-page {
+    padding: 0;
+    border: none;
+    border-radius: 15%;
+    background: none;
+    cursor: pointer;
+}
+#options-page:hover {
+    background-color: var(--background-color4);
+}
+#options-page img {
+    display: block;
+    height: 28px;
+}
+.button {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid var(--font-color);
+    border-radius: 15px;
+    font: inherit;
+    font-weight: bold;
+    color: var(--font-color);
+    background-color: var(--background-color2);
+    cursor: pointer;
+}
+.button.primary {
+    border-color: var(--slider-background-color);
+    color: var(--slider-color);
+    background-color: var(--slider-background-color);
+}
+.button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+#page-status {
+    margin: 10px 0 0;
+}
+#page-status:empty {
+    display: none;
+}
+.field {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid var(--font-color);
+    border-radius: 15px;
+    font: inherit;
+    color: var(--font-color);
+    background-color: var(--background-color);
+}
+dp-reading-controls {
+    margin: 20px 0;
+}
+dp-reading-controls .accordion-content {
+    padding: 12px 6px;
+}
+#scope-area {
+    margin-bottom: 15px;
+}

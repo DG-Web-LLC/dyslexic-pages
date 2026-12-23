@@ -3,7 +3,9 @@ dp-tooltip {
     position: fixed;
     inset: auto;
     margin: 0;
-    white-space: nowrap;
+    /* Longer ones wrap, such as in the narrow sidebar */
+    width: max-content;
+    max-width: min(300px, 100vw - 20px);
     padding: 8px 14px;
     border: none;
     border-radius: 12px;

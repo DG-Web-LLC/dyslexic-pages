@@ -1,13 +1,10 @@
 # dyslexic-pages
 
-## Supports
-- font styles
-- font size changes
-- font color
-- font decorations
-- theme color
-- contrast
-- 
+A browser extension that shows web pages in a font that is easier to read. It also changes:
+
+- text size, and letter, word and line spacing
+- colors, with a high-contrast mode
+- the rest of the page, which a reading ruler can dim
 
 ## How a font reaches a page
 
@@ -20,6 +17,16 @@
 3. Frames inside a page follow that page, through `src/background/frames.js`.
 4. `src/content/main.css` applies the font. Icons, code and math keep their own fonts; the
    exceptions are listed in that stylesheet.
+
+## Reading settings
+
+Text size, spacing and high-contrast mode are used wherever the font is, and the ruler on any page. `src/reading.js` saves them,
+with the choices and limits: `reading` for all websites and `reading:<website>` for one with its own.
+`src/content/main.js` finds the ones for a page and `src/content/reading.js` applies them. Most are only CSS
+in `src/content/main.css`; text size and the backgrounds first need marks on the page's elements.
+
+The sidebar (`src/sidebar/`) and the Reading page (`src/options/reading/`) use the same `<dp-reading-controls>`.
+The sidebar sends `preview-reading` to the page while a slider moves, and saves once it stops.
 
 ## Where fonts come from
 
@@ -90,6 +97,7 @@ Reusable parts are custom HTML elements. Each has a folder in `src/comp/` with o
 | `<dp-modal>` | A window over the page, such as for editing a font |
 | `<dp-menu>` | A button with three dots that opens a list of choices |
 | `<dp-font-card>` | A font with sample text and a switch to choose it. Add `compact`, `removable`, `built-in` or `previewable` |
+| `<dp-reading-controls>` | The sliders and choices for the reading settings. Its page saves them |
 | `<dp-reset-button>` | Asks first, runs the reset it is given, then reloads the settings |
 | `<dp-theme-select>` | The choice of theme for the popup and settings pages. Saves itself |
 | `<dp-to-top>` | A button that scrolls back to the top. Waits as a small tab at the right edge |

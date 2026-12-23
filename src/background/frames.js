@@ -17,6 +17,6 @@ dp.api.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
     if ( message.type === 'page-changed' ) {
         // Fails if the tab has just closed
-        dp.api.tabs.sendMessage(sender.tab.id, { type: 'set-frame-state', applied: message.applied, fontName: message.fontName }).catch(() => {});
+        dp.api.tabs.sendMessage(sender.tab.id, { ...message, type: 'set-frame-state' }).catch(() => {});
     }
 });

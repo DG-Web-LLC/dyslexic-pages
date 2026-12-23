@@ -41,6 +41,8 @@
         "scripts": [
             "src/main.js",
             "src/settings.js",
+            "src/pages.js",
+            "src/reading.js",
             "src/font/loader.js",
             "src/background/context-menu.js",
             "src/background/page-font.js",
@@ -58,7 +60,9 @@
             "js": [
                 "src/main.js",
                 "src/pages.js",
+                "src/reading.js",
                 "src/font/loader.js",
+                "src/content/reading.js",
                 "src/content/main.js"
             ],
             "run_at": "document_start",
