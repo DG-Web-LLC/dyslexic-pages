@@ -4,7 +4,7 @@
         "description": "This extension's name"
     },
     "desc": {
-        "message": "An accessibility suite for users with visual issues related to dyslexia.",
+        "message": "Read web pages in a font that suits you, with text spacing, high contrast and a reading ruler. Made for people with dyslexia.",
         "description": "This extension's description"
     },
     "context_menu_side_open": {

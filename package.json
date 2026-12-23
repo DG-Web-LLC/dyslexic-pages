@@ -1,7 +1,7 @@
 {
   "name": "dyslexic-pages-web-plugin",
   "version": "2.0.0",
-  "description": "An accessibility suite for users with visual issues related to dyslexia.",
+  "description": "Read web pages in a font that suits you, with text spacing, high contrast and a reading ruler. Made for people with dyslexia.",
   "main": "src/main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
