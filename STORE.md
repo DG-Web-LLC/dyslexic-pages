@@ -99,3 +99,18 @@ page's appearance. It does not collect the page's text or send anything from the
 
 No. All code is in the package. If the user adds a font from Google Fonts or Bunny Fonts, only the
 font's stylesheet and files are downloaded. The stylesheet is only read to find the font files.
+
+## Test instructions
+
+For the store reviewers: paste into Chrome's *Test instructions* or Edge's *Notes for certification*.
+Chrome allows 500 characters. Leave the username and password empty, as there are no accounts.
+
+```text
+No account or setup is needed.
+
+1. Open any article, such as on wikipedia.org. Reload it if it was open before installing.
+2. Click the Dyslexic Pages toolbar button, open This Website and click Apply to This Page. The font changes.
+3. Click the first button at the top of the popup to open the sidebar. Change the text size, spacing or contrast, and turn on Show ruler. The page updates.
+
+The settings (gear button) include a guide to every feature.
+```
