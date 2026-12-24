@@ -124,8 +124,8 @@ English for anything missing.
 ## Browsers
 
 One codebase and one `manifest.json` cover every browser. It is plain JavaScript that
-runs directly in the browser: no build step, no Node.js and no dependencies. Each browser ignores the manifest keys it does not use. Firefox lists them
-as warnings in `about:debugging` when you load this folder; the packaged version has none.
+runs directly in the browser: no build step, no Node.js and no dependencies. Each browser ignores the manifest keys it does not use, but lists some of them
+as warnings when you load this folder. The packaged versions leave them out.
 
 | Browser | Minimum | Background | Sidebar |
 |---|---|---|---|
@@ -141,7 +141,7 @@ as warnings in `about:debugging` when you load this folder; the packaged version
 - **Safari (Mac with Xcode):** run
   `xcrun safari-web-extension-packager <this folder>` and run the generated project in Xcode.
   Without a Mac, Apple's [web-based packager](https://developer.apple.com/documentation/safariservices/packaging-and-distributing-safari-web-extensions-with-app-store-connect)
-  accepts the Chrome zip described below through App Store Connect.
+  accepts the Safari zip described below through App Store Connect.
 
 ### Package for the stores
 
@@ -151,13 +151,15 @@ This zips the last commit, so commit first. It needs only git (2.38 or later) an
 ./package.sh
 ```
 
-It makes two files in `dist/`:
+It makes three files in `dist/`, each with only the manifest entries its browser uses:
 
-- `dyslexic-pages-<version>-chrome.zip` for Chrome, Edge and Safari
-- `dyslexic-pages-<version>-firefox.zip` for Firefox, without the manifest entries that only
-  Chrome and Edge use, so Firefox shows no warnings
+- `dyslexic-pages-<version>-chrome.zip` for Chrome and Edge
+- `dyslexic-pages-<version>-firefox.zip` for Firefox
+- `dyslexic-pages-<version>-safari.zip` for Safari
 
-To test without warnings in Firefox, load the Firefox zip in `about:debugging` instead of this folder.
+To test without warnings, load the browser's zip instead of this folder. Chrome and Edge need it
+unzipped first; Firefox takes the zip itself. When `manifest.json` gets an entry that not every
+browser uses, add it to the lists in `package.sh`.
 
 The answers for the stores' forms, such as why each permission is needed, are in [STORE.md](STORE.md).
 
